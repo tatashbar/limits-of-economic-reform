@@ -1,0 +1,12 @@
+tau =  0.0: kink at T = 0.2500 (closed form 0.2500)
+tau =  2.0: kink at T = 0.3466 (closed form 0.3466)
+tau =  6.0: kink at T = 0.7310 (closed form 0.7310)
+tau = 12.0: kink at T = 0.8655 (closed form 0.8655)
+no checks, T = 0.85: share 0.0080000000 (1/125 = 0.0080000000)
+T = 0.3: tau=0 0.8130, tau=2 1.0000, tau=6 1.0000, tau=12 1.0000
+T = 0.5: tau=0 0.2963, tau=2 0.6607, tau=6 1.0000, tau=12 1.0000
+T = 0.7: tau=0 0.0640, tau=2 0.2325, tau=6 1.0000, tau=12 1.0000
+T = 0.9: tau=0 0.0024, tau=2 0.0139, tau=6 0.1873, tau=12 0.7152
+wrote paper/minimax_share.pdf
+checks (kinks, 1/125, monotone in T and tau, limit zero): True (20)
+RESULT: PASS

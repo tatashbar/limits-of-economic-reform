@@ -1,0 +1,12 @@
+
+=== Bracket of the history example
+stationary share 3873/6023 0.6430350323758924
+lower LP depth 6: variables 9834, inequalities 4368, equalities 6558, share 0.65164878038
+exact lower witness: violations 0, share 0.65164878038
+upper LP depth 8: variables 88566, inequalities 59043, equalities 19680, share 0.65165438053
+exact upper bound by weak duality: 0.65165438935
+bracket (certificates of this program): 0.651648780 <= rho* <= 0.651654389
+difference from stationary share in percentage points: 0.8614
+part PASS: Bracket of the history example
+
+RESULT: PASS

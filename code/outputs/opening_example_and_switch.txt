@@ -1,0 +1,16 @@
+
+=== Opening example, conclusion and switch example
+PASS recursion gives (1, 2/3, 1/3, 0)
+PASS 3 x1 = 2 x0 and 2 x2 = x1 hold with equality
+PASS full information 9/2, private 5/2, loss share 4/9
+PASS all-high state costs 3/8, reporting costs 13/8
+PASS public-loss value 33/8 overstates private value by 13/8
+PASS all-high state is 1 of 8 equally likely states
+vertices: [(Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)), (Fraction(1, 1), Fraction(7, 16), Fraction(7, 64)), (Fraction(1, 1), Fraction(7, 16), Fraction(7, 44)), (Fraction(1, 1), Fraction(1, 2), Fraction(1, 8)), (Fraction(1, 1), Fraction(11, 19), Fraction(4, 19)), (Fraction(1, 1), Fraction(3, 5), Fraction(1, 5))]
+max x1 = 3/5 at [(Fraction(1, 1), Fraction(3, 5), Fraction(1, 5))] ; max x2 = 4/19
+PASS no feasible rule attains max x1 and max x2 together
+PASS optimum at p=1/2 is (1, Fraction(3, 5), Fraction(1, 5))
+PASS optimum at p=3/4 is (1, Fraction(11, 19), Fraction(4, 19))
+part PASS: Opening example, conclusion and switch example
+
+RESULT: PASS

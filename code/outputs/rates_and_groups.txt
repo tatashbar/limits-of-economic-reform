@@ -1,0 +1,48 @@
+
+=== Corollary 4.9 and Theorems 5.1 to 5.3
+1. Corollary 4.9 (g=2, s=3/5, t=4/5):
+   n=  5  P0(A)=0.775000  lower/ref=1.262339  upper/ref=1.290323  W^G/(n(g-1/2))=1.033453
+   n= 10  P0(A)=0.861098  lower/ref=1.158832  upper/ref=1.161307  W^G/(n(g-1/2))=1.015632
+   n= 20  P0(A)=0.939044  lower/ref=1.064885  upper/ref=1.064913  W^G/(n(g-1/2))=1.005507
+   n= 40  P0(A)=0.985952  lower/ref=1.014248  upper/ref=1.014248  W^G/(n(g-1/2))=1.001099
+   n= 80  P0(A)=0.999069  lower/ref=1.000932  upper/ref=1.000932  W^G/(n(g-1/2))=1.000068
+   n=160  P0(A)=0.999995  lower/ref=1.000005  upper/ref=1.000005  W^G/(n(g-1/2))=1.000000
+2. Theorem 5.1:
+   t=3/5: max over n<=60 of P0(S<=nu)/exp(-2n(1/2-u)^2) = 0.4081 (<= 1)
+   t=4/5: max over n<=60 of P0(S<=nu)/exp(-2n(1/2-u)^2) = 0.4523 (<= 1)
+   t=9/10: max over n<=60 of P0(S<=nu)/exp(-2n(1/2-u)^2) = 0.4756 (<= 1)
+   sinh(x)/x <= cosh(x) <= exp(x^2/2) on a grid: True
+   n=4 s=3/5 t=7/10: phi<0 near 0: True, decreasing below K/2: True, increasing above: True; unique root z = 1.795562 in (K/2, sn) = (1.400, 2.400)
+   n=10 s=3/5 t=7/10: phi<0 near 0: True, decreasing below K/2: True, increasing above: True; unique root z = 3.941771 in (K/2, sn) = (3.500, 6.000)
+   n=10 s=11/20 t=3/5: phi<0 near 0: True, decreasing below K/2: True, increasing above: True; unique root z = 3.338102 in (K/2, sn) = (3.000, 5.500)
+   n=30 s=3/5 t=9/10: phi<0 near 0: True, decreasing below K/2: True, increasing above: True; unique root z = 14.640735 in (K/2, sn) = (13.500, 18.000)
+3. Theorem 5.2:
+   t=0.30: I(t/2)=0.898431, -log t=1.203973, beta=6.60709, tilted mean - u = 5.7e-12: True
+   t=0.50: I(t/2)=0.408639, -log t=0.693147, beta=3.59351, tilted mean - u = -7.8e-10: True
+   t=0.70: I(t/2)=0.138867, -log t=0.356675, beta=1.90630, tilted mean - u = -4.0e-09: True
+   t=0.90: I(t/2)=0.015045, -log t=0.105361, beta=0.60363, tilted mean - u = -8.5e-11: True
+   t=0.99: I(t/2)=0.000150, -log t=0.010050, beta=0.06000, tilted mean - u = -2.4e-09: True
+   histogram rule n=10 m=3 N=(5, 3, 2) s=7/10 t=9/10: identities and envelope True
+   histogram rule n=12 m=4 N=(5, 3, 2, 2) s=7/10 t=19/20: identities and envelope True
+   histogram rule n=20 m=2 N=(16, 4) s=13/20 t=7/10: identities and envelope True
+   histogram rule n=6 m=2 N=(4, 2) s=3/4 t=9/10: identities and envelope True
+   beta'=2.00161: binned entropy (m=1000) = 0.151818 >= I(u) = 0.138867, binned mean < u: True
+   beta'=1.92536: binned entropy (m=1000) = 0.141424 >= I(u) = 0.138867, binned mean < u: True
+   beta'=1.90821: binned entropy (m=1000) = 0.139122 >= I(u) = 0.138867, binned mean < u: True
+4. Theorem 5.3:
+   f=3/2-c: E phi = 1, psi correct True, phi(psi(y)) = d/dy[y psi(y)]: True
+   bill identity sum N_j p_j = sum N_j (j b_j - (j-1) b_{j-1}): True
+   example f = 1 + 0.9 cos(6 pi c): integral 1, virtual cost not monotone: True
+   envelope with nonuniform bins: True
+   t=0.60: I_B=0.203361 < I_E=0.412138; uniform-only I_B=0.25284556 vs I(t/2)=0.25284556: True
+   t=0.75: I_B=0.074277 < I_E=0.215762; uniform-only I_B=0.09558041 vs I(t/2)=0.09558041: True
+   t=0.90: I_B=0.011284 < I_E=0.063917; uniform-only I_B=0.01504529 vs I(t/2)=0.01504529: True
+part PASS: Corollary 4.9 and Theorems 5.1 to 5.3
+
+=== Table of rates (ex post and Bayesian columns)
+t = 0.60: ex post 0.51082562 (printed 0.510826), Bayesian I(t/2) = 0.25284556 (printed 0.252846): True
+t = 0.75: ex post 0.28768207 (printed 0.287682), Bayesian I(t/2) = 0.095580413 (printed 0.095580): True
+t = 0.90: ex post 0.10536052 (printed 0.105361), Bayesian I(t/2) = 0.015045285 (printed 0.015045): True
+part PASS: Table of rates (ex post and Bayesian columns)
+
+RESULT: PASS

@@ -1,0 +1,9 @@
+
+=== Theorems 2.4 and 2.5
+Theorem 2.4 (N): 7200 deviation comparisons, deviation >= a*D in all
+Theorem 2.4 (S): 7200 deviation comparisons, deviation <= a*D in all (227 strict); the hull inequality held for 30 of 300 canonical mechanisms, each therefore truthful
+Theorem 2.5: min-max equals max-min and lies in [0, 1] on random instances
+Theorem 2.5: mixing rule for convexity of D verified exactly
+part PASS: Theorems 2.4 and 2.5
+
+RESULT: PASS

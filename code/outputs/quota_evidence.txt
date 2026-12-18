@@ -1,0 +1,134 @@
+
+=== Theorem 8.2, Corollary 8.3 and examples
+1(a) Theorem 8.2: reduced program = full ballot program, exact
+ok   48 exact comparisons finished (any disagreement is listed above)
+1(b) Theorem 8.2: floating-point scan with n up to 5
+ok   150 floating-point comparisons, 0 disagreements
+2. Sum of the two layer inequalities of the proof of Theorem 8.2
+ok   first + second = d (x_k - x_{k+1}) - D_k/(n-k)
+3. Corollary 8.3: interval test against the reduced program
+ok   4080 instances, cutoff attainable in 946; printed test agrees in 4080, exact projection in 4080
+4. Printed examples
+ok   n=3: high payment at k=1 at most 5/3, test fails
+ok   n=4: first update [31/36,17/12], whole high group at k=2 at most 17/6 < 3
+ok   n=5: intervals [3/5,1],[2/3,11/10],[34/45,11/9],[1,1]; terminal [3/4,1] meets at 1
+ok   n=3, G=12, p=1/2: optimum 65/12 attained by ['1', '1', '8/9', '0'] (solver vector ['1', '1', '8/9', '0'])
+ok   n=3: the optimal adoption vector is unique
+ok   n=4, G=16, p=1/2: optimum 371/48 attained by ['1', '1', '1', '71/72', '0'] (solver vector ['1', '1', '1', '71/72', '0'])
+ok   n=4: the optimal adoption vector is unique
+ok   n=5: every affordable layer (k<=4) passes at the optimum
+ok   n=4, q=3, K=5, p=9/10: reduced and full optimum 563/625
+ok   layer averages (1,1,6/7,3/7,0) are attained by an optimal full contract
+part PASS: Theorem 8.2, Corollary 8.3 and examples
+
+=== Corollary 8.3, interval update
+instances 20000 accepted 2313
+verdict differences 0 interval differences 0 key inequality failures 0
+part PASS: Corollary 8.3, interval update
+
+=== Examples of Theorems 8.4 and 8.5
+1. Unequal increments, q = 2 of 3
+   none       value 959/81 (upper bound 959/81), share 959/1863 = 0.5148, corners 58, nondegenerate edges 0
+ok   none: exact optimum certified by the Lagrangian bound
+ok   none: value 959/81, benchmark 23
+   binary     value 365/27 (upper bound 365/27), share 365/621 = 0.5878, corners 62, nondegenerate edges 0
+ok   binary: exact optimum certified by the Lagrangian bound
+   optional   value 365/27 (upper bound 365/27), share 365/621 = 0.5878, corners 69, nondegenerate edges 11
+ok   optional: exact optimum certified by the Lagrangian bound
+ok   optional: value 365/27, benchmark 23
+   compulsory value 259/81 (upper bound 259/81), share 259/1863 = 0.1390, corners 25, nondegenerate edges 0
+ok   compulsory: exact optimum certified by the Lagrangian bound
+ok   compulsory: value 259/81, benchmark 23
+ok   shares 365/621 about 59 percent, 259/1863 about 14 percent
+ok   there are 19 nonempty downward closed families of subsets of three voters
+ok   each Q conditioned on a downward closed set satisfies the conditional odds bound
+ok   none: an optimal contract clears share 959/1863 on all 19 laws (equality at Q)
+ok   optional: an optimal contract clears share 365/621 on all 19 laws (equality at Q)
+ok   compulsory: an optimal contract clears share 259/1863 on all 19 laws (equality at Q)
+ok   printed net gain vector has expected value 365/27 at Q
+ok   it is at least 29(3-|s|)/3 in every state
+ok   a feasible optional contract has exactly this net gain vector
+ok   perfectly correlated law: optimum 29/3 of 23, share 29/69
+2. Intermediate intensities
+ok   none: exact optimum 1037/66
+ok   binary: exact optimum 1037/66
+ok   optional: exact optimum 197/12
+ok   benchmark 26
+ok   printed contract: every bill is 7, supporters certified, fee within escrow
+ok   printed contract: all 24 truth margins nonnegative
+ok   printed contract: expected net gain 197/12
+ok   at all lows voter one earns 1, equal to the gain from inflating
+ok   a full check on voter one (cost 2) leaves 5 < 6 for (4,2,0)
+3. Recovering Theorem 8.2
+ok   identical voters, n=4, q=3, K=5, p=9/10: value 563/625 in the program of Theorem 8.4
+part PASS: Examples of Theorems 8.4 and 8.5
+
+=== Theorem 8.7
+Theorem 8.7: contract and certificate
+ok   r=1/3: every approved bill equals seven, fee within escrow
+ok   r=1/3: 24 truth margins, only voter one at report 1 nonzero (=2r)
+ok   r=1/3: expected net gain 289/18 = 46/3+13r/6
+ok   r=2/5: every approved bill equals seven, fee within escrow
+ok   r=2/5: 24 truth margins, only voter one at report 1 nonzero (=2r)
+ok   r=2/5: expected net gain 81/5 = 46/3+13r/6
+ok   r=1/2: every approved bill equals seven, fee within escrow
+ok   r=1/2: 24 truth margins, only voter one at report 1 nonzero (=2r)
+ok   r=1/2: expected net gain 197/12 = 46/3+13r/6
+ok   r=2/3: every approved bill equals seven, fee within escrow
+ok   r=2/3: 24 truth margins, only voter one at report 1 nonzero (=2r)
+ok   r=2/3: expected net gain 151/9 = 46/3+13r/6
+ok   r=3/4: every approved bill equals seven, fee within escrow
+ok   r=3/4: 24 truth margins, only voter one at report 1 nonzero (=2r)
+ok   r=3/4: expected net gain 407/24 = 46/3+13r/6
+ok   r=9/10: every approved bill equals seven, fee within escrow
+ok   r=9/10: 24 truth margins, only voter one at report 1 nonzero (=2r)
+ok   r=9/10: expected net gain 1037/60 = 46/3+13r/6
+ok   r=1: every approved bill equals seven, fee within escrow
+ok   r=1: 24 truth margins, only voter one at report 1 nonzero (=2r)
+ok   r=1: expected net gain 35/2 = 46/3+13r/6
+no-check maxima of the weighted contributions
+    ['121/12', '26/5', '0', '0', '2/3', '0', '0', '0']
+ok   no-check vector as printed
+ok   r=1/3: C1=209/40, C5=29/360 as printed
+ok   r=1/3: C1, C5 dominate the no-check entries
+ok   r=1/3: certificate sum equals the contract value
+ok   r=2/5: C1=211/40, C5=7/40 as printed
+ok   r=2/5: C1, C5 dominate the no-check entries
+ok   r=2/5: certificate sum equals the contract value
+ok   r=1/2: C1=107/20, C5=19/60 as printed
+ok   r=1/2: C1, C5 dominate the no-check entries
+ok   r=1/2: certificate sum equals the contract value
+ok   r=2/3: C1=219/40, C5=199/360 as printed
+ok   r=2/3: C1, C5 dominate the no-check entries
+ok   r=2/3: certificate sum equals the contract value
+ok   r=3/4: C1=443/80, C5=161/240 as printed
+ok   r=3/4: C1, C5 dominate the no-check entries
+ok   r=3/4: certificate sum equals the contract value
+ok   r=9/10: C1=113/20, C5=53/60 as printed
+ok   r=9/10: C1, C5 dominate the no-check entries
+ok   r=9/10: certificate sum equals the contract value
+ok   r=1: C1=229/40, C5=41/40 as printed
+ok   r=1: C1, C5 dominate the no-check entries
+ok   r=1: certificate sum equals the contract value
+ok   coefficient 6(1/8+b)-2a = 0 <= 0
+ok   coefficient 6(1/8+b)-2a = -1/15 <= 0
+ok   marginal value of the third payment at reports 1 and 5 (no third check): 0 and 1/10
+grid search over check intensities (numerical evidence for the continuous bound)
+ok   r=1/3: no grid branch exceeds its certificate entry (max excess 0)
+ok   r=1/2: no grid branch exceeds its certificate entry (max excess 0)
+ok   r=1: no grid branch exceeds its certificate entry (max excess 0)
+ok   1-(e1/r)^2 = (r-e1)(r+e1)/r^2
+ok   r=1/3: 1-F(e) <= 6(r-e1) whenever F(e) <= 1 (grid)
+ok   r=2/5: 1-F(e) <= 6(r-e1) whenever F(e) <= 1 (grid)
+ok   r=1/2: 1-F(e) <= 6(r-e1) whenever F(e) <= 1 (grid)
+ok   r=2/3: 1-F(e) <= 6(r-e1) whenever F(e) <= 1 (grid)
+ok   r=3/4: 1-F(e) <= 6(r-e1) whenever F(e) <= 1 (grid)
+ok   r=9/10: 1-F(e) <= 6(r-e1) whenever F(e) <= 1 (grid)
+ok   r=1: 1-F(e) <= 6(r-e1) whenever F(e) <= 1 (grid)
+values at r=1/2 and r=1/3: 197/12 289/18
+ok   197/12 and 289/18
+ok   289/18 > 1037/66
+ok   full check of voter one at r=1/3 costs 9
+part PASS: Theorem 8.7
+
+RESULT: PASS

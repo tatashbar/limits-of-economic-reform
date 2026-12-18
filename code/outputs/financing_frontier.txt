@@ -1,0 +1,9 @@
+full-adoption budget per voter M(T)/V(T) = 1873/2265 = 0.826932
+equal fixed offers at t = 0.8: 2004/2461 = 0.814303
+cutoff at t = 0.8: z = 1.240701519262 (cubic residual 0.0e+00)
+claims rule at t = 0.8: share 0.954375700242
+passage probability at t = 0.8: 0.942692594138
+claims rule at t = 0.65: share 0.680811 (cutoff 0.975000); fixed offers 0.605166
+wrote paper/financing_frontier.pdf
+checks (1873/2265, 2004/2461, 2461/1500, cutoff, 0.954375700242, passage, monotone, order, full adoption): True (10)
+RESULT: PASS

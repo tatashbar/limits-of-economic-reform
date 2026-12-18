@@ -1,0 +1,10 @@
+
+=== Theorems 13.2 to 13.4
+13.2 capacity without halting = 2; halting at step T: 2 - 4/2**T
+13.2 political gain at capacity 2: 1.000000000 (loss 0.666666667); at capacity 2-1e-6: -0.000000000 (loss 1.000000000)
+13.3 present value of 9/2 next date = 9/4 > 2: True; budget 9 = 2 * 9/2
+13.3 Bellman value of default equals best nonempty-word return in 12/12 random automata (horizon 4); positive in 8
+13.4 tail bound M delta^(j-t)/(1-delta), a_j - a_{j+1} = M delta^j, earlier tests: checked
+part PASS: Theorems 13.2 to 13.4
+
+RESULT: PASS

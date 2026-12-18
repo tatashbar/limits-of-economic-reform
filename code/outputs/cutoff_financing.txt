@@ -1,0 +1,212 @@
+
+=== Theorem 7.4 and the two-voter example
+PASS  A(u) = u^2/2 for u<=1
+PASS  A(u) = 1-(2-u)^2/2 for u>1
+PASS  M(u) = u^3/3 for u<=1
+PASS  M(u) = 1-(2-u)^2+(2-u)^3/3 for u>1
+PASS  15(2M - K A) = -2(5z^3-21z^2+24z-7)
+PASS  2 mu_2(1.3) = 1.65386313465784 > K = 1.6 (full adoption infeasible)
+      full budget per voter 2mu_2(L)/2 = 0.826931567328918 (table: 0.826932)
+PASS  full budget per voter rounds to 0.826932
+PASS  exactly one root of the cubic in (1, 1.3)
+PASS  2M-KA < 0 just below root and > 0 on (root, 1.3]
+      cutoff in [1.240701519261550, 1.240701519261550]
+PASS  cutoff = 1.240701519262 to 12 places
+      passage probability in [0.942692594137934, 0.942692594137934]
+      expected gain in [2.073923707103456, 2.073923707103456], full gain 2.173068432671082
+      rho_2 in [0.954375700241634983, 0.954375700241634983]
+PASS  passage 0.942692594138
+PASS  expected gain 2.073923707103
+PASS  full gain 2.173068432671
+PASS  rho_2 = 0.954375700242
+PASS  0.954375700241634 < rho_2 < 0.954375700241635
+PASS  table entry 95.43757%
+      bill B = 2M(z)/A(z) at lower bracket = 1.600000000000000 (binding: = K = 1.6)
+PASS  binding budget B = K at the cutoff (|B-1.6| < 1e-20)
+PASS  D = (2-z)(z^2+2z-2)/(6A(z))
+PASS  H(a) = a D
+PASS  H(v) + H(z-v) = v (z-v) D
+PASS  k h(v) + v h(k) = D
+PASS  k h'(v) = 2h(v) + h(k) - 1
+PASS  0 < D(z) < 1 for z in (1,2) (grid of 999 points)
+PASS  z^2+2z-2 > 0 on (1,2)
+PASS  z<=1: B = 4z/3
+PASS  z<=1: equal row totals
+PASS  z<=1: p(v, z-v) = v + (z-v)/3
+      z=1.2407015 L=1.3: B=1.6 min(p-v)=0.0 min(1-p)=0.0 max|bal|=1.97e-31 max|row diff|=9.86e-32 min(truth-dev)=0.0
+PASS  payment rule at z=1.2407015: coverage, cap 1, balance, rows, deviations
+      z=0.75 L=1.3: B=1.0 min(p-v)=0.010417 min(1-p)=0.26042 max|bal|=0 max|row diff|=0 min(truth-dev)=0.0
+PASS  payment rule at z=0.75: coverage, cap 1, balance, rows, deviations
+      z=1.1 L=1.2: B=1.455462185 min(p-v)=0.0 min(1-p)=0.0 max|bal|=1.97e-31 max|row diff|=9.86e-32 min(truth-dev)=-1.1938e-33
+PASS  payment rule at z=1.1: coverage, cap 1, balance, rows, deviations
+      z=1.5 L=1.7: B=1.80952381 min(p-v)=0.0 min(1-p)=0.0 max|bal|=0 max|row diff|=9.86e-32 min(truth-dev)=0.0
+PASS  payment rule at z=1.5: coverage, cap 1, balance, rows, deviations
+      z=1.9 L=1.9: B=1.990619765 min(p-v)=0.0 min(1-p)=0.0 max|bal|=0 max|row diff|=9.86e-32 min(truth-dev)=0.0
+PASS  payment rule at z=1.9: coverage, cap 1, balance, rows, deviations
+      equal-price share = 2004/2461 = 0.814303128809427
+PASS  equal-price share = 2004/2461
+PASS  2004/2461 = 81.43%
+PASS  1873/2265 = mu_2(1.3) = full-adoption budget per voter
+part PASS: Theorem 7.4 and the two-voter example
+
+=== Theorem 7.2 table and Corollary 7.5
+   n   cutoff z (lower)        share %% (lo .. hi)                 full budget/voter
+   2   1.240701519261550   9.543757002416e+01 .. 9.543757002416e+01   0.826931567
+PASS  n=2: share 95.43757%
+PASS  n=2: full budget per voter 0.826932
+PASS  n=2: full budget per voter < 1 (not full adoption: True)
+   3   1.683822566483572   8.199611816307e+01 .. 8.199611816307e+01   0.886478499
+   4   2.110513908313799   7.176246639281e+01 .. 7.176246639281e+01   0.918291084
+PASS  n=4: share 71.76247%
+PASS  n=4: full budget per voter 0.918291
+PASS  n=4: full budget per voter < 1 (not full adoption: True)
+   5   2.532983175883698   6.353347769751e+01 .. 6.353347769751e+01   0.938691497
+   8   3.779423888207075   4.618015142706e+01 .. 4.618015142706e+01   0.970063059
+PASS  n=8: share 46.18015%
+PASS  n=8: full budget per voter 0.970063
+PASS  n=8: full budget per voter < 1 (not full adoption: True)
+  12   5.418171190600390   3.201762732609e+01 .. 3.201762732609e+01   0.986530728
+  16   7.044236682269362   2.296932339816e+01 .. 2.296932339816e+01   0.993432451
+PASS  n=16: share 22.96932%
+PASS  n=16: full budget per voter 0.993432
+PASS  n=16: full budget per voter < 1 (not full adoption: True)
+  24   10.278157045684784   1.242249782619e+01 .. 1.242249782619e+01   0.998259900
+  32   13.499814863719212   6.947206984981e+00 .. 6.947206984981e+00   0.999505916
+PASS  n=32: share 6.94721%
+PASS  n=32: full budget per voter 0.999506
+PASS  n=32: full budget per voter < 1 (not full adoption: True)
+  48   19.926515809313440   2.278815840991e+00 .. 2.278815840991e+00   0.999956351
+  64   26.342634707152879   7.736679793716e-01 .. 7.736679793716e-01   0.999995904
+PASS  n=64: share 0.77367%
+PASS  n=64: full budget per voter 0.999996
+PASS  n=64: full budget per voter < 1 (not full adoption: True)
+  96   39.161441768211830   9.415617726941e-02 .. 9.415617726941e-02   0.999999961
+ 128   51.972191155080239   1.193972458777e-02 .. 1.193972458777e-02   1.000000000
+PASS  n=128: share 0.01194%
+PASS  n=128: full budget per voter 1.000000
+PASS  n=128: full budget per voter < 1 (not full adoption: True)
+PASS  share brackets narrower than 1e-15 for all n
+other budgets (s=0.65, g=1.5):
+  n=2 t=7/10: share in [0.772601608586093, 0.772601608586093]
+  n=2 t=3/4: share in [0.865065077410164, 0.865065077410164]
+  n=2 t=17/20: share in [1.000000000000000, 1.000000000000000]
+  n=2 t=19/20: share in [1.000000000000000, 1.000000000000000]
+  n=4 t=7/10: share in [0.479451030604028, 0.479451030604028]
+  n=4 t=3/4: share in [0.595100646309379, 0.595100646309379]
+  n=4 t=17/20: share in [0.841513178504544, 0.841513178504544]
+  n=4 t=19/20: share in [1.000000000000000, 1.000000000000000]
+  n=8 t=7/10: share in [0.215456641292390, 0.215456641292390]
+  n=8 t=3/4: share in [0.325005127635416, 0.325005127635416]
+  n=8 t=17/20: share in [0.619856995136664, 0.619856995136664]
+  n=8 t=19/20: share in [0.945185368809453, 0.945185368809453]
+beta = 1.2299332, sigma = 0.2781897605, I = 0.06073868557, coefficient = 3.486378763, 1/beta = 0.8130522858
+PASS  variance formula agrees with quadrature
+PASS  beta = 1.22993
+PASS  sigma = 0.27819
+PASS  I = 0.06074
+PASS  coefficient 3.4864
+PASS  ex post exponent -log 0.8 = 0.22314
+asymptotic prediction at n=128: 0.012951637 %
+PASS  prediction at n=128 = 0.01295%
+  n    z_n - n u    (1/beta = 0.81305229)    exact/asymptotic share
+   8   0.5794238882   0.6090508961
+  16   0.6442366823   0.6964488763
+  32   0.6998148637   0.7872667173
+  64   0.7426347072   0.8659493785
+ 128   0.7721911551   0.9218699357
+ 256   0.7906255177   0.9570410373
+PASS  exact/asymptotic ratio moves toward 1 as n doubles (n >= 64)
+part PASS: Theorem 7.2 table and Corollary 7.5
+
+=== Lemma 7.3 for three voters
+---- n = 3, cutoff z = 0.8000, true-type ceiling T = 0.9500
+   B = 2 mu_3(z) = 1.2000000000
+   iterations 30, final change 3.89e-15, residual constant of the averaging equations 7.81e-08
+PASS  0 <= dw <= -dd (w increasing, d+w decreasing)
+PASS  0 <= du <= -db/2 (u increasing, b+u decreasing)
+PASS  constant of the averaging equations vanishes (|kappa| < 1e-5)
+   min(P - v) = 0.00e+00, min(1 - P) = 2.00e-01
+PASS  v <= P <= 1 on D_z
+   voter 1: max |section mean difference| 1.40e-08, max convex-order excess 0.00e+00
+PASS  voter 1: equal section means and convex order
+   voter 1: min(truthful - deviation) numerator 0.00e+00
+PASS  voter 1: interim truth (Theorem 7.1) holds (tolerance 1e-5)
+   voters 2,3: max kernel row sum 0.459599, max |mean of R before shift| 7.81e-08, max increase of Q 0.00e+00
+   voters 2,3: min coverage margin 0.00e+00, min cap margin 2.00e-01, max bill error 1.01e-15
+   voter 2: max |section mean difference| 1.19e-05, max convex-order excess 0.00e+00
+PASS  kernel row sums <= 1
+PASS  Q = B - P weakly decreasing in v
+PASS  coverage p_j >= y_j and p_j <= 1 for voters 2,3
+PASS  exact bill P + p2 + p3 = B (up to the discretization shift of mean R, < 5e-4)
+PASS  voter 2: equal section means and convex order (tolerance 1e-4)
+   voter 2: min(truthful - deviation) numerator 0.00e+00
+PASS  voter 2: interim truth (Theorem 7.1) holds (tolerance 2e-3, coarse grid)
+---- n = 3, cutoff z = 1.6000, true-type ceiling T = 1.7500
+   B = 2 mu_3(z) = 2.3060324826
+   iterations 21, final change 6.49e-15, residual constant of the averaging equations 1.66e-07
+PASS  0 <= dw <= -dd (w increasing, d+w decreasing)
+PASS  0 <= du <= -db/2 (u increasing, b+u decreasing)
+PASS  constant of the averaging equations vanishes (|kappa| < 1e-5)
+   min(P - v) = -6.66e-16, min(1 - P) = -1.35e-07
+PASS  v <= P <= 1 on D_z
+   voter 1: max |section mean difference| 3.47e-08, max convex-order excess 3.36e-08
+PASS  voter 1: equal section means and convex order
+   voter 1: min(truthful - deviation) numerator -1.20e-16
+PASS  voter 1: interim truth (Theorem 7.1) holds (tolerance 1e-5)
+   voters 2,3: max kernel row sum 0.550778, max |mean of R before shift| 1.00e-06, max increase of Q 0.00e+00
+   voters 2,3: min coverage margin -7.77e-16, min cap margin -6.66e-16, max bill error 1.71e-15
+   voter 2: max |section mean difference| 1.12e-05, max convex-order excess 4.78e-06
+PASS  kernel row sums <= 1
+PASS  Q = B - P weakly decreasing in v
+PASS  coverage p_j >= y_j and p_j <= 1 for voters 2,3
+PASS  exact bill P + p2 + p3 = B (up to the discretization shift of mean R, < 5e-4)
+PASS  voter 2: equal section means and convex order (tolerance 1e-4)
+   voter 2: min(truthful - deviation) numerator -1.10e-17
+PASS  voter 2: interim truth (Theorem 7.1) holds (tolerance 2e-3, coarse grid)
+---- n = 3, cutoff z = 1.9500, true-type ceiling T = 1.9500
+   B = 2 mu_3(z) = 2.6594354964
+   iterations 15, final change 8.55e-15, residual constant of the averaging equations 6.82e-07
+PASS  0 <= dw <= -dd (w increasing, d+w decreasing)
+PASS  0 <= du <= -db/2 (u increasing, b+u decreasing)
+PASS  constant of the averaging equations vanishes (|kappa| < 1e-5)
+   min(P - v) = 1.74e-07, min(1 - P) = -1.74e-07
+PASS  v <= P <= 1 on D_z
+   voter 1: max |section mean difference| 8.26e-07, max convex-order excess 7.83e-08
+PASS  voter 1: equal section means and convex order
+   voter 1: min(truthful - deviation) numerator -6.73e-08
+PASS  voter 1: interim truth (Theorem 7.1) holds (tolerance 1e-5)
+   voters 2,3: max kernel row sum 0.596600, max |mean of R before shift| 1.19e-04, max increase of Q 0.00e+00
+   voters 2,3: min coverage margin -6.66e-16, min cap margin -6.66e-16, max bill error 1.50e-15
+   voter 2: max |section mean difference| 2.13e-05, max convex-order excess 2.13e-05
+PASS  kernel row sums <= 1
+PASS  Q = B - P weakly decreasing in v
+PASS  coverage p_j >= y_j and p_j <= 1 for voters 2,3
+PASS  exact bill P + p2 + p3 = B (up to the discretization shift of mean R, < 5e-4)
+PASS  voter 2: equal section means and convex order (tolerance 1e-4)
+   voter 2: min(truthful - deviation) numerator -2.82e-17
+PASS  voter 2: interim truth (Theorem 7.1) holds (tolerance 2e-3, coarse grid)
+---- n = 3, cutoff z = 2.3000, true-type ceiling T = 2.4500
+   B = 2 mu_3(z) = 2.8817659537
+   iterations 11, final change 3.61e-16, residual constant of the averaging equations 5.80e-10
+PASS  0 <= dw <= -dd (w increasing, d+w decreasing)
+PASS  0 <= du <= -db/2 (u increasing, b+u decreasing)
+PASS  constant of the averaging equations vanishes (|kappa| < 1e-5)
+   min(P - v) = 2.22e-16, min(1 - P) = -2.22e-16
+PASS  v <= P <= 1 on D_z
+   voter 1: max |section mean difference| 1.46e-07, max convex-order excess 1.46e-07
+PASS  voter 1: equal section means and convex order
+   voter 1: min(truthful - deviation) numerator -1.11e-16
+PASS  voter 1: interim truth (Theorem 7.1) holds (tolerance 1e-5)
+   voters 2,3: max kernel row sum 0.697886, max |mean of R before shift| 7.20e-07, max increase of Q 0.00e+00
+   voters 2,3: min coverage margin -8.88e-16, min cap margin -1.11e-15, max bill error 2.15e-15
+   voter 2: max |section mean difference| 1.66e-05, max convex-order excess 1.66e-05
+PASS  kernel row sums <= 1
+PASS  Q = B - P weakly decreasing in v
+PASS  coverage p_j >= y_j and p_j <= 1 for voters 2,3
+PASS  exact bill P + p2 + p3 = B (up to the discretization shift of mean R, < 5e-4)
+PASS  voter 2: equal section means and convex order (tolerance 1e-4)
+   voter 2: min(truthful - deviation) numerator -5.34e-17
+PASS  voter 2: interim truth (Theorem 7.1) holds (tolerance 2e-3, coarse grid)
+part PASS: Lemma 7.3 for three voters
+
+RESULT: PASS

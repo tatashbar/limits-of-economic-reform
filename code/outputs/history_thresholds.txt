@@ -1,0 +1,10 @@
+b1 on the grid: smallest value 0.937218 at r = 1/14 (b1 is not monotone near r = 0)
+b1(0) = 15/16, b1(1) = 1, b2(0) = 7/4, b2(1) = 2, b2(4/7) = 15/8
+r = 0    b1 = 0.937500  b2 = 1.750000
+r = 1/4  b1 = 0.939024  b2 = 1.800000
+r = 1/2  b1 = 0.948276  b2 = 1.857143
+r = 3/4  b1 = 0.967290  b2 = 1.923077
+r = 1    b1 = 1.000000  b2 = 2.000000
+wrote paper/history_thresholds.pdf
+checks (end values, order, b2 increasing, closed form of b2, crossing at 4/7): True (5)
+RESULT: PASS

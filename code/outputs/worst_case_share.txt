@@ -1,0 +1,93 @@
+
+=== Example "Overpaying a high type"
+profile (0, 0): x = 1/2, payments (1, 3), bill 4 <= K = 4: True
+profile (0, 1): x = 1, payments (1, 5/2), bill 7/2 <= K = 4: True
+true (0, 0), voter 1: truth 0, report 1: deviation 0
+true (0, 0), voter 2: truth 1, report 1: deviation 1
+true (0, 1), voter 1: truth 0, report 1: deviation 0
+true (0, 1), voter 2: truth 1/2, report 0: deviation 1/2
+true (1, 0), voter 1: truth 0, report 0: deviation 0
+true (1, 0), voter 2: truth 0, report 1: deviation 0
+true (1, 1), voter 1: truth 0, report 0: deviation 0
+true (1, 1), voter 2: truth 0, report 0: deviation 0
+voter 2 low rent 1 = (2/3)(5/2-1) = 1
+voter 2 high rent 1/2 = (3-2)/2 = 1/2
+x_empty < a x_{2}: 1/2 < 2/3
+edge rents: H_2({2}) = 1/2  L_2(empty) = 1
+budget condition at empty: 2 <= 2 ; at {2}: 7/2 <= 4
+part PASS: Example "Overpaying a high type"
+
+=== Theorem 4.3
+1. benchmark rho = 1/125 (text: 1/125 = 0.8%)
+2. ODE residuals: 0 0
+   identity n-1-tau r0 = n e^{-tau(r0-D)} - 1 at the root: verified
+3. construction of Theorem 4.3
+   taus=(0, 0), K=1.0, T=0.7: r0=0.600000, R=1.000000, rho=1/z(K)=0.60000000; max(Jz - r z)=-2.72e-14, active-segment |Jz - r z|=3.6e-13, kernel mass error=2.2e-13, z nondecreasing=True
+   taus=(0.5, 2), K=1.0, T=0.9: r0=0.215692, R=0.923790, rho=1/z(K)=0.52596195; max(Jz - r z)=3.70e-12, active-segment |Jz - r z|=3.7e-12, kernel mass error=3.2e-12, z nondecreasing=True
+   taus=(0, 0, 0), K=1.0, T=0.6: r0=0.600000, R=1.000000, rho=1/z(K)=0.36000000; max(Jz - r z)=0.00e+00, active-segment |Jz - r z|=7.6e-13, kernel mass error=2.8e-13, z nondecreasing=True
+   taus=(2, 2, 2, 2), K=1.0, T=0.6: r0=0.566522, R=1.000000, rho=1/z(K)=0.43267721; max(Jz - r z)=2.95e-14, active-segment |Jz - r z|=1.5e-12, kernel mass error=6.5e-13, z nondecreasing=True
+   taus=(0.5, 2, 6, 12), K=1.0, T=0.8: r0=0.287137, R=1.000000, rho=1/z(K)=0.25760192; max(Jz - r z)=5.73e-14, active-segment |Jz - r z|=1.1e-13, kernel mass error=1.6e-13, z nondecreasing=True
+   taus=(6, 6, 6, 6), K=1.0, T=0.9: r0=0.138957, R=0.500000, rho=1/z(K)=0.18729592; max(Jz - r z)=1.62e-12, active-segment |Jz - r z|=2.4e-12, kernel mass error=1.6e-12, z nondecreasing=True
+   taus=(0, 0, 0, 0), K=1.0, T=0.85: r0=0.200000, R=1.000000, rho=1/z(K)=0.00800000; max(Jz - r z)=-2.59e-14, active-segment |Jz - r z|=2.8e-11, kernel mass error=3.1e-13, z nondecreasing=True
+   taus=(3, 0), K=1.4, T=1.0: inactive, rho = 1
+   common precision closed form, tau=2, n=4, T=0.6: rho = 0.43267721 vs construction 0.43267721
+4. finite-type grid LPs (floating point) against 1/z(K)
+   n=2, taus=(0, 0), K=1.0, T=0.7, m=10: grid value 0.636364  (continuum 1/z(K) = 0.600000)
+   n=2, taus=(0, 0), K=1.0, T=0.7, m=20: grid value 0.619048  (continuum 1/z(K) = 0.600000)
+   n=2, taus=(0, 0), K=1.0, T=0.7, m=40: grid value 0.609756  (continuum 1/z(K) = 0.600000)
+   n=2, taus=(0.5, 2), K=1.0, T=0.9, m=10: grid value 0.702624  (continuum 1/z(K) = 0.525962)
+   n=2, taus=(0.5, 2), K=1.0, T=0.9, m=20: grid value 0.621817  (continuum 1/z(K) = 0.525962)
+   n=2, taus=(0.5, 2), K=1.0, T=0.9, m=40: grid value 0.576645  (continuum 1/z(K) = 0.525962)
+   n=3, taus=(0, 0, 0), K=1.0, T=0.6, m=5: grid value 0.476190  (continuum 1/z(K) = 0.360000)
+   n=3, taus=(0, 0, 0), K=1.0, T=0.6, m=10: grid value 0.424242  (continuum 1/z(K) = 0.360000)
+part PASS: Theorem 4.3
+
+=== Threshold K*(T, tau), Figure 3 and the variants
+1. K*(T, tau)
+   maximizer formula, strict decrease in tau, K* > T: checked;  K*(1, 60) for n=4: 1.026895
+   zero-loss test of Theorem 4.3 equals K >= K* in 400 random cases
+2. Figure 3 kinks (n = 4, K = 1)
+   tau =  0.0: zero loss exactly for T <= 0.2500
+   tau =  2.0: zero loss exactly for T <= 0.3466
+   tau =  6.0: zero loss exactly for T <= 0.7310
+   tau = 12.0: zero loss exactly for T <= 0.8655
+   tau = 0, T = 1/2: rho = 8/27
+   tau = 0, T = 17/20: rho = 1/125
+3. regions without checks (exact)
+   Lambda = 0 iff K >= nT, 0 < Lambda < 1 iff T < K < nT: checked
+4. first root as D -> 0
+   n=2, tau=3, D=0.01: r0 / (nD/(n-1)) = 1.015800, z(R) = 6.415
+   n=2, tau=3, D=0.0001: r0 / (nD/(n-1)) = 1.000150, z(R) = 613.4
+   n=2, tau=3, D=1e-06: r0 / (nD/(n-1)) = 1.000002, z(R) = 6.131e+04
+   n=4, tau=3, D=0.01: r0 / (nD/(n-1)) = 1.001684, z(R) = 2.175e+04
+   n=4, tau=3, D=0.0001: r0 / (nD/(n-1)) = 1.000017, z(R) = 2.101e+10
+   n=4, tau=3, D=1e-06: r0 / (nD/(n-1)) = 1.000000, z(R) = 2.1e+16
+5. Theorem 4.4 necessity details
+   step factor, restricted kernel mass one, slack contraction: checked
+6. general pass functions
+   equality at I = x/tau, I-coefficient <= 0, random tests: checked
+7. lotteries over deterministic rules
+   n=2, T=2/3: smaller payment 1/3 >= T/2, worst passage over the grid of S_T = 1/2
+   n=2, T=7/12: smaller payment 5/12 >= T/2, worst passage over the grid of S_T = 1/2
+   n=3, T=2/5: smaller payment 1/5 >= T/2, worst passage over the grid of S_T = 2/3
+   n=3, T=11/30: smaller payment 4/15 >= T/2, worst passage over the grid of S_T = 2/3
+   n=4, T=2/7: smaller payment 1/7 >= T/2, worst passage over the grid of S_T = 3/4
+   n=4, T=15/56: smaller payment 11/56 >= T/2, worst passage over the grid of S_T = 3/4
+   n=5, T=2/9: smaller payment 1/9 >= T/2, worst passage over the grid of S_T = 4/5
+   n=5, T=19/90: smaller payment 7/45 >= T/2, worst passage over the grid of S_T = 4/5
+part PASS: Threshold K*(T, tau), Figure 3 and the variants
+
+=== Theorem 4.4
+tau = 0, exact arithmetic
+   n=2, K=1, taus=[0, 0], 5 targets: max S on grid = 1.000000000000, 4056 deviations, min(truth - deviation) = 0
+   n=2, K=3/2, taus=[0, 0], 5 targets: max S on grid = 1.000000000000, 4056 deviations, min(truth - deviation) = 0
+   n=3, K=1, taus=[0, 0, 0], 6 targets: max S on grid = 1.000000000000, 17496 deviations, min(truth - deviation) = 0
+   n=3, K=2, taus=[0, 0, 0], 6 targets: max S on grid = 1.000000000000, 17496 deviations, min(truth - deviation) = 0
+tau > 0, floating point
+   n=2, K=1, taus=[1.0, 3.0], 5 targets: max S on grid = 1.000000000000, 4056 deviations, min(truth - deviation) = -1.11e-16
+   n=2, K=3/2, taus=[0.5, 0.0], 5 targets: max S on grid = 1.000000000000, 4056 deviations, min(truth - deviation) = -1.11e-16
+   n=3, K=1, taus=[2.0, 0.7, 5.0], 6 targets: max S on grid = 1.000000000000, 17496 deviations, min(truth - deviation) = -5.55e-17
+   n=3, K=2, taus=[1.0, 1.0, 1.0], 6 targets: max S on grid = 1.000000000000, 17496 deviations, min(truth - deviation) = -1.11e-16
+part PASS: Theorem 4.4
+
+RESULT: PASS

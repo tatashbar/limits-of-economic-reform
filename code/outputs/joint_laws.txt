@@ -1,0 +1,55 @@
+
+=== Theorem 6.1, the priced formula
+instances: 95; with retained share strictly between 0 and 1: 65
+largest |primal share - priced formula share| = 4.441e-16
+part PASS: Theorem 6.1, the priced formula
+
+=== Counterexample without domination
+eta = 0: Borel bound (1+eta)/3 = 1/3, finite limit (1+eta/2)/2 = 1/2
+  depth  1: optimal guarantee ~ 0.750000000000   (LP 0.750000000000)
+  depth  2: optimal guarantee ~ 0.583333333333   (LP 0.583333333333)
+  depth  3: optimal guarantee ~ 0.535714285714   (LP 0.535714285714)
+  depth  4: optimal guarantee ~ 0.516666666667   (LP 0.516666666667)
+  depth  5: optimal guarantee ~ 0.508064516129   (LP 0.508064516129)
+  depth  6: optimal guarantee ~ 0.503968253968   (LP 0.503968253968)
+  depth  7: optimal guarantee ~ 0.501968503937   (LP 0.501968503937)
+  depth  8: optimal guarantee ~ 0.500980392157
+  depth  9: optimal guarantee ~ 0.500489236791
+  depth 10: optimal guarantee ~ 0.500244379277
+  depth 11: optimal guarantee ~ 0.500122129946
+  depth 12: optimal guarantee ~ 0.500061050061
+  r = 2w = 1001/1000: infeasible from depth 9
+  construction of the text on 516 vertices: vertex sums fit = True, edge values = [Fraction(1, 2)]
+  K4: LP optimum 0.333333333333 vs (1+eta)/3 = 0.333333333333
+  3-cube: LP optimum 0.333333333333 vs (1+eta)/3 = 0.333333333333
+eta = 1/5: Borel bound (1+eta)/3 = 2/5, finite limit (1+eta/2)/2 = 11/20
+  depth  1: optimal guarantee ~ 0.800000000000   (LP 0.800000000000)
+  depth  2: optimal guarantee ~ 0.633333333333   (LP 0.633333333333)
+  depth  3: optimal guarantee ~ 0.585714285714   (LP 0.585714285714)
+  depth  4: optimal guarantee ~ 0.566666666667   (LP 0.566666666667)
+  depth  5: optimal guarantee ~ 0.558064516129   (LP 0.558064516129)
+  depth  6: optimal guarantee ~ 0.553968253968   (LP 0.553968253968)
+  depth  7: optimal guarantee ~ 0.551968503937   (LP 0.551968503937)
+  depth  8: optimal guarantee ~ 0.550980392157
+  depth  9: optimal guarantee ~ 0.550489236791
+  depth 10: optimal guarantee ~ 0.550244379277
+  depth 11: optimal guarantee ~ 0.550122129946
+  depth 12: optimal guarantee ~ 0.550061050061
+  r = 2w = 1101/1000: infeasible from depth 9
+  construction of the text on 516 vertices: vertex sums fit = True, edge values = [Fraction(11, 20)]
+  K4: LP optimum 0.400000000000 vs (1+eta)/3 = 0.400000000000
+  3-cube: LP optimum 0.400000000000 vs (1+eta)/3 = 0.400000000000
+matching rule: 17640 exact unilateral deviation checks done
+part PASS: Counterexample without domination
+
+=== The singular law
+theta = e/(2-3e) = 1/17
+individual share = -32*log(2)/135 + 32*log(3)/135 + 19/27 ~ 0.799813951552; matches text: True
+pair share       = 16*log(2)/153 + 19/27 ~ 0.776189683370; matches text: True
+individual bound x <= 1 on [1/2,1]: 0.75 <= 1
+construction (individual truth) on 17 labels: 2448 unilateral and 0 pair comparisons, all hold: True
+construction (pair contract) on 17 labels: 2448 unilateral and 2601 pair comparisons, all hold: True
+finite-label linear programs vs per-label formulas: largest gap 8.88e-16
+part PASS: The singular law
+
+RESULT: PASS

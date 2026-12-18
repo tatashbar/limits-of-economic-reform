@@ -1,0 +1,179 @@
+
+=== Two-voter example, 95.43757 percent
+PASS 15(2M - K A) = -2(5z^3-21z^2+24z-7) on [1,2]
+   15(2M-KA) = -10*z**3 + 42*z**2 - 48*z + 14
+PASS sign change on [1, 13/10]
+   z in [1.240701519261550, 1.240701519261550]
+PASS z = 1.240701519262 to 12 places
+PASS 2M > K A on (z, T] (400 rational points)
+PASS 2M <= K A at lower bracket
+PASS cubic has no other root in (z, T]: f' < 0 there and f(T) < 0
+PASS passage probability 0.942692594138
+   rho_2 in [0.954375700241635, 0.954375700241635]
+PASS rho_2 = 0.954375700242 (12 places)
+PASS rounded 95.43757 percent
+PASS conditional expected gain 2.073923707103
+PASS benchmark conditional gain 2.173068432671
+PASS 1 < T < K < n and G > n
+PASS budget binds: B = 2 mu(z) equals K up to bracket
+   a = 1, b = 0.240701519262, D = B-(n-1)a = 0.600000000000
+PASS z < B < n a
+PASS beta > 0
+PASS adjusted coefficient > 0 below z, < 0 above z
+PASS coefficient vanishes at the exact root (|coef(z)| tiny)
+part PASS: Two-voter example, 95.43757 percent
+
+=== Proposition 9.6
+n=2 T=13/10 K=8/5 eps=3/40 eta=3/128
+n=3 T=17/10 K=5/2 eps=7/60 eta=7/300
+n=4 T=5/2 K=7/2 eps=1/8 eta=1/56
+     3  P0 parameter conditions
+  6092  P1 offers nonnegative, bill <= K
+  7195  P2 a false claim gives at most eta K < eps
+  7200  P2 truth gives at least eps
+ 12000  P3 skip payoff >= check payoff for the controller
+ 12000  P4 strict gain with all costs <= eps/2
+  3599  P5 controller gains strictly
+  1799  P5 every offer exceeds the cost
+  1799  P5 reports supported
+  1799  P5 target receives more than one
+ 10800  P6 truthful offers pass
+part PASS: Proposition 9.6
+
+=== Finite steps of the proof of Theorem 9.7
+     1  S1 limit of n*gain as N->oo equals U_test - U_reg
+     1  S1 truthful opponents: (1-1/N) U_test <= U_truth when U_test <= U_truth
+ 20000  S2 mean preserved
+ 40000  S2 never loses
+ 20000  S2 ratio in (0,1)
+  3799  S2 strict gain when Q_i > u and rivals approve
+ 20000  S3 gain equals (1-ratio)(u-s0) > 0
+     1  S4 room identity
+ 20000  S5 (n-1)b <= z - a
+ 20000  S5 open interval of opponent sums nonempty
+ 20000  S5 z - a < T - u
+ 20000  S5 z - v < (n-1)a
+ 20000  S5 z - v < T - u
+  5286  S6 b < 1 = a
+  5286  S6 sum < z
+  2400  S7 gamma_s in (0,1]
+  2400  S7 truthful utility of u < s exceeds the option's maximal pay
+part PASS: Finite steps of the proof of Theorem 9.7
+
+=== Strict room to vary prices (numerical)
+n=2 p=1.0 z=1.2407 B=1.600001
+PASS   K0 E[d+b]=B  err=1.10e-06
+PASS   K1 kappa = 0  kappa=9.63e-07
+PASS   K2 w flat where d flat, nondecreasing  flat dev=0.0e+00 min dw=0.0e+00
+PASS   K2 d+w strictly decreasing where d falls  max step=-2.14e-04
+PASS   K3 l(v) < P < a  min P-l=0.0386, min a-P=0.0047
+PASS   K4 first-position gap > 0 for v <= a-1/20, s in [l+0.02(a-l), a-0.02(a-l)]  min normalised gap=2.89e-06
+PASS   K4 gap -> 0 at the ends  max end gap=3.2e-08
+PASS   K5 z < B < n a
+n=2 p=1.0 z=0.9000 B=1.200000
+PASS   K0 E[d+b]=B  err=1.60e-07
+PASS   K1 kappa = 0  kappa=1.57e-07
+PASS   K2 w flat where d flat, nondecreasing  flat dev=0.0e+00 min dw=1.0e-04
+PASS   K2 d+w strictly decreasing where d falls  max step=-2.00e-04
+PASS   K3 l(v) < P < a  min P-l=0.0200, min a-P=0.0200
+PASS   K4 first-position gap > 0 for v <= a-1/20, s in [l+0.02(a-l), a-0.02(a-l)]  min normalised gap=1.20e-05
+PASS   K4 gap -> 0 at the ends  max end gap=1.9e-12
+PASS   K5 z < B < n a
+n=2 p=0.5 z=1.3000 B=1.770873
+PASS   K0 E[d+b]=B  err=4.88e-07
+PASS   K1 kappa = 0  kappa=6.71e-07
+PASS   K2 w flat where d flat, nondecreasing  flat dev=0.0e+00 min dw=0.0e+00
+PASS   K2 d+w strictly decreasing where d falls  max step=-2.55e-04
+PASS   K3 l(v) < P < a  min P-l=0.0489, min a-P=0.0024
+PASS   K4 first-position gap > 0 for v <= a-1/20, s in [l+0.02(a-l), a-0.02(a-l)]  min normalised gap=1.21e-06
+PASS   K4 gap -> 0 at the ends  max end gap=2.2e-08
+PASS   K5 z < B < n a
+n=2 p=2.0 z=1.5000 B=1.723809
+PASS   K0 E[d+b]=B  err=1.53e-07
+PASS   K1 kappa = 0  kappa=1.30e-07
+PASS   K2 w flat where d flat, nondecreasing  flat dev=0.0e+00 min dw=0.0e+00
+PASS   K2 d+w strictly decreasing where d falls  max step=-1.84e-04
+PASS   K3 l(v) < P < a  min P-l=0.0339, min a-P=0.0043
+PASS   K4 first-position gap > 0 for v <= a-1/20, s in [l+0.02(a-l), a-0.02(a-l)]  min normalised gap=3.13e-06
+PASS   K4 gap -> 0 at the ends  max end gap=3.7e-08
+PASS   K5 z < B < n a
+n=2 p=2.0 z=0.7000 B=0.840000
+PASS   K0 E[d+b]=B  err=1.81e-07
+PASS   K1 kappa = 0  kappa=3.54e-09
+PASS   K2 w flat where d flat, nondecreasing  flat dev=0.0e+00 min dw=9.3e-05
+PASS   K2 d+w strictly decreasing where d falls  max step=-1.40e-04
+PASS   K3 l(v) < P < a  min P-l=0.0117, min a-P=0.0233
+PASS   K4 first-position gap > 0 for v <= a-1/20, s in [l+0.02(a-l), a-0.02(a-l)]  min normalised gap=1.56e-07
+PASS   K4 gap -> 0 at the ends  max end gap=4.1e-09
+PASS   K5 z < B < n a
+n=3 p=1.0 z=1.2000 B=1.792958
+PASS   K0 E[d+b]=B  err=1.32e-07
+PASS   K1 kappa = 0  kappa=1.36e-07
+PASS   K2 w flat where d flat, nondecreasing  flat dev=0.0e+00 min dw=0.0e+00
+PASS   K2 d+w strictly decreasing where d falls  max step=-1.90e-04
+PASS   K3 l(v) < P < a  min P-l=0.0247, min a-P=0.0073
+PASS   K4 first-position gap > 0 for v <= a-1/20, s in [l+0.02(a-l), a-0.02(a-l)]  min normalised gap=6.66e-06
+PASS   K4 gap -> 0 at the ends  max end gap=2.4e-08
+PASS   K5 z < B < n a
+n=3 p=1.0 z=2.4000 B=2.921577
+PASS   K0 E[d+b]=B  err=1.29e-07
+PASS   K1 kappa = 0  kappa=9.89e-08
+PASS   K2 w flat where d flat, nondecreasing  flat dev=0.0e+00 min dw=0.0e+00
+PASS   K2 d+w strictly decreasing where d falls  max step=-5.44e-04
+PASS   K3 l(v) < P < a  min P-l=0.0540, min a-P=0.0012
+PASS   K4 first-position gap > 0 for v <= a-1/20, s in [l+0.02(a-l), a-0.02(a-l)]  min normalised gap=2.88e-07
+PASS   K4 gap -> 0 at the ends  max end gap=6.0e-08
+PASS   K5 z < B < n a
+n=3 p=0.5 z=2.2000 B=2.934565
+PASS   K0 E[d+b]=B  err=4.18e-08
+PASS   K1 kappa = 0  kappa=3.35e-09
+PASS   K2 w flat where d flat, nondecreasing  flat dev=0.0e+00 min dw=0.0e+00
+PASS   K2 d+w strictly decreasing where d falls  max step=-5.88e-04
+PASS   K3 l(v) < P < a  min P-l=0.0586, min a-P=0.0007
+PASS   K4 first-position gap > 0 for v <= a-1/20, s in [l+0.02(a-l), a-0.02(a-l)]  min normalised gap=1.71e-07
+PASS   K4 gap -> 0 at the ends  max end gap=3.1e-08
+PASS   K5 z < B < n a
+n=3 p=2.0 z=1.6000 B=2.037459
+PASS   K0 E[d+b]=B  err=1.60e-08
+PASS   K1 kappa = 0  kappa=1.62e-07
+PASS   K2 w flat where d flat, nondecreasing  flat dev=0.0e+00 min dw=0.0e+00
+PASS   K2 d+w strictly decreasing where d falls  max step=-1.95e-04
+PASS   K3 l(v) < P < a  min P-l=0.0208, min a-P=0.0045
+PASS   K4 first-position gap > 0 for v <= a-1/20, s in [l+0.02(a-l), a-0.02(a-l)]  min normalised gap=5.32e-06
+PASS   K4 gap -> 0 at the ends  max end gap=6.8e-08
+PASS   K5 z < B < n a
+n=4 p=1.0 z=2.0000 B=3.066667
+PASS   K0 E[d+b]=B  err=7.64e-08
+PASS   K1 kappa = 0  kappa=7.50e-08
+PASS   K2 w flat where d flat, nondecreasing  flat dev=0.0e+00 min dw=0.0e+00
+PASS   K2 d+w strictly decreasing where d falls  max step=-2.89e-04
+PASS   K3 l(v) < P < a  min P-l=0.0271, min a-P=0.0026
+PASS   K4 first-position gap > 0 for v <= a-1/20, s in [l+0.02(a-l), a-0.02(a-l)]  min normalised gap=2.47e-06
+PASS   K4 gap -> 0 at the ends  max end gap=7.8e-08
+PASS   K5 z < B < n a
+n=4 p=1.0 z=3.3000 B=3.970897
+PASS   K0 E[d+b]=B  err=4.16e-08
+PASS   K1 kappa = 0  kappa=4.06e-08
+PASS   K2 w flat where d flat, nondecreasing  flat dev=3.6e-17 min dw=0.0e+00
+PASS   K2 d+w strictly decreasing where d falls  max step=-9.11e-04
+PASS   K3 l(v) < P < a  min P-l=0.0608, min a-P=0.0005
+PASS   K4 first-position gap > 0 for v <= a-1/20, s in [l+0.02(a-l), a-0.02(a-l)]  min normalised gap=1.60e-09
+PASS   K4 gap -> 0 at the ends  max end gap=5.4e-08
+PASS   K5 z < B < n a
+n=2 p=1.0 z=1.2407 order-averaged offer
+PASS   K6 l(v) < P* < a  min P*-l=0.0296 min a-P*=0.0028
+PASS   K6 L(v,s) > 0 for v <= a-1/20, s in [l+0.05(a-l), a-0.05(a-l)]  min L=3.00e-06
+PASS   K7 P* equals the Theorem 7.4 closed form  max diff=2.5e-05
+n=2 p=1.0 z=0.9000 order-averaged offer
+PASS   K6 l(v) < P* < a  min P*-l=0.0167 min a-P*=0.0167
+PASS   K6 L(v,s) > 0 for v <= a-1/20, s in [l+0.05(a-l), a-0.05(a-l)]  min L=3.12e-06
+PASS   K7 P* equals the Theorem 7.4 closed form  max diff=5.0e-05
+n=2 p=0.5 z=1.3000 order-averaged offer
+PASS   K6 l(v) < P* < a  min P*-l=0.0370 min a-P*=0.0014
+PASS   K6 L(v,s) > 0 for v <= a-1/20, s in [l+0.05(a-l), a-0.05(a-l)]  min L=2.47e-06
+n=2 p=2.0 z=1.5000 order-averaged offer
+PASS   K6 l(v) < P* < a  min P*-l=0.0259 min a-P*=0.0025
+PASS   K6 L(v,s) > 0 for v <= a-1/20, s in [l+0.05(a-l), a-0.05(a-l)]  min L=3.45e-06
+part PASS: Strict room to vary prices (numerical)
+
+RESULT: PASS

@@ -1,0 +1,280 @@
+
+=== Theorems 9.1 to 9.3 and the binary examples
+Section 9, binary losses: exact equilibrium checks
+
+Theorem 9.1, construction for 1<b<n (n=2): every equilibrium is truthful
+  ok   b=3/2, a=1: low premia c_k=[Fraction(2767, 4000), Fraction(1, 100), None] below d
+  ok   b=3/2, a=1: truth is an ex post equilibrium
+  [b=3/2,a=1,p=1/2] equilibrium vertices found: 1; worst share 78737/121200 ; best share 78737/121200
+  ok   unique equilibrium outcome (worst = best)
+  ok   worst share 0.649645 in [(1-eta)^(n+1) R_Q(X), R_Q(X)=0.708333]
+  [b=3/2,a=1,p=1/4] equilibrium vertices found: 1; worst share 68373/80800 ; best share 68373/80800
+  ok   unique equilibrium outcome (worst = best)
+  ok   worst share 0.846200 in [(1-eta)^(n+1) R_Q(X), R_Q(X)=0.883929]
+  [b=3/2,a=1,prior without HH] equilibrium vertices found: 1; worst share 199937/222200 ; best share 199937/222200
+  ok   unique equilibrium outcome at a prior without full support
+  ok   b=3/2, a=1/2: low premia c_k=[Fraction(929, 2000), Fraction(1, 100), None] below d
+  ok   b=3/2, a=1/2: truth is an ex post equilibrium
+  [b=3/2,a=1/2,p=1/2] equilibrium vertices found: 1; worst share 182017/242400 ; best share 182017/242400
+  ok   unique equilibrium outcome (worst = best)
+  ok   worst share 0.750895 in [(1-eta)^(n+1) R_Q(X), R_Q(X)=0.833333]
+  [b=3/2,a=1/2,p=1/4] equilibrium vertices found: 1; worst share 1030851/1131200 ; best share 1030851/1131200
+  ok   unique equilibrium outcome (worst = best)
+  ok   worst share 0.911290 in [(1-eta)^(n+1) R_Q(X), R_Q(X)=0.964286]
+  [b=3/2,a=1/2,prior without HH] equilibrium vertices found: 1; worst share 424417/444400 ; best share 424417/444400
+  ok   unique equilibrium outcome at a prior without full support
+  ok   b=5/4, a=9/10: low premia c_k=[Fraction(37, 64), Fraction(1, 100), None] below d
+  ok   b=5/4, a=9/10: truth is an ex post equilibrium
+  [b=5/4,a=9/10,p=1/2] equilibrium vertices found: 1; worst share 7601/12120 ; best share 7601/12120
+  ok   unique equilibrium outcome (worst = best)
+  ok   worst share 0.627145 in [(1-eta)^(n+1) R_Q(X), R_Q(X)=0.680556]
+  [b=5/4,a=9/10,p=1/4] equilibrium vertices found: 1; worst share 47043/56560 ; best share 47043/56560
+  ok   unique equilibrium outcome (worst = best)
+  ok   worst share 0.831736 in [(1-eta)^(n+1) R_Q(X), R_Q(X)=0.866071]
+  [b=5/4,a=9/10,prior without HH] equilibrium vertices found: 1; worst share 19721/22220 ; best share 19721/22220
+  ok   unique equilibrium outcome at a prior without full support
+  ok   b=7/4, a=1/3: low premia c_k=[Fraction(313, 1000), Fraction(1, 100), None] below d
+  ok   b=7/4, a=1/3: truth is an ex post equilibrium
+  [b=7/4,a=1/3,p=1/2] equilibrium vertices found: 1; worst share 182017/242400 ; best share 182017/242400
+  ok   unique equilibrium outcome (worst = best)
+  ok   worst share 0.750895 in [(1-eta)^(n+1) R_Q(X), R_Q(X)=0.833333]
+  [b=7/4,a=1/3,p=1/4] equilibrium vertices found: 1; worst share 1030851/1131200 ; best share 1030851/1131200
+  ok   unique equilibrium outcome (worst = best)
+  ok   worst share 0.911290 in [(1-eta)^(n+1) R_Q(X), R_Q(X)=0.964286]
+  [b=7/4,a=1/3,prior without HH] equilibrium vertices found: 1; worst share 424417/444400 ; best share 424417/444400
+  ok   unique equilibrium outcome at a prior without full support
+  worst shares as eta falls: [0.6496452145214522, 0.7021214577089577, 0.7077087145827083]  target 17/24 = 0.7083333333333334
+  ok   worst shares increase to R_Q(X)=17/24 at b=3/2, a=1, p=1/2
+
+Theorem 9.1 construction, three voters: truth strictly dominant (unique equilibrium)
+  ok   b=3/2, a=1/2: truth ex post
+  ok   b=3/2, a=1/2: truth strictly dominant for every supported type
+  ok   b=3/2, a=1/2: truth strictly dominant for every supported type
+  ok   b=3/2, a=1/2: exactly one pure equilibrium (truth)
+  ok   b=2, a=1: truth ex post
+  ok   b=2, a=1: truth strictly dominant for every supported type
+  ok   b=2, a=1: truth strictly dominant for every supported type
+  ok   b=2, a=1: exactly one pure equilibrium (truth)
+  ok   b=5/2, a=2/3: truth ex post
+  ok   b=5/2, a=2/3: truth strictly dominant for every supported type
+  ok   b=5/2, a=2/3: truth strictly dominant for every supported type
+  ok   b=5/2, a=2/3: exactly one pure equilibrium (truth)
+  ok   b=2, a=1/3: truth ex post
+  ok   b=2, a=1/3: truth strictly dominant for every supported type
+  ok   b=2, a=1/3: truth strictly dominant for every supported type
+  ok   b=2, a=1/3: exactly one pure equilibrium (truth)
+
+Theorem 9.1, exceptional budget b=1
+  ok   two-voter example rule (b=1, a=1/2): truth is ex post
+  ok   two-voter example rule: selected (truthful) share = 5/6 = 5/6
+  ok   two-voter example rule: pooling on the low claim is an equilibrium
+  [two-voter example rule] equilibrium vertices found: 256; worst share 0 ; best share 5/6
+  ok   two-voter example rule: best share 5/6; its own worst equilibrium (all claim high) gives 0 (text claims only 5/6 for selected truth)
+  [draw one name, tests off] equilibrium vertices found: 256; worst share 7/12 ; best share 7/12
+  ok   draw-one-name rule: every equilibrium gives 7/12
+  ok   R_Q(1,1/n,0) = 7/12 (Theorem 9.1 exception)
+  ok   share formula (4+6x)/12
+  [strict ballots, b=1, fixed increments 2/5] equilibrium vertices found: 256; worst share 1/3 ; best share 1/3
+  ok   strict ballots at b=1: every equilibrium gives 1/3 = R_Q(Y)
+  ok   R_Q(Y)=1/3 at b=1
+  ok   n=3, b=1, a=1/4: Theorem 3.2 contract truthful ex post
+  ok   n=3, b=1, a=1/4: pooling on low is an equilibrium
+  ok      pooling share 1/6 <= R_Q(1,1/3,0,0) = 11/36
+  ok   n=3, b=1, a=1/2: Theorem 3.2 contract truthful ex post
+  ok   n=3, b=1, a=1/2: pooling on low is an equilibrium
+  ok      pooling share 1/6 <= R_Q(1,1/3,0,0) = 11/36
+  ok   n=3, b=1, a=1: Theorem 3.2 contract truthful ex post
+  ok   n=3, b=1, a=1: pooling on low is an equilibrium
+  ok      pooling share 1/6 <= R_Q(1,1/3,0,0) = 11/36
+  ok   n=3, b=1: draw-one-name rule gives R_Q(1,1/3,0,0) in every pure equilibrium (claims ignored)
+  [fixed low offers, b=1/2, tests a=1/2] equilibrium vertices found: 256; worst share 1/12 ; best share 1/3
+  ok   tests on (a=1/2), no premium: an equilibrium with false high claims gives 1/12 < 1/3
+  [fixed low offers, b=1/2, tests a=1] equilibrium vertices found: 256; worst share 1/3 ; best share 1/3
+  ok   tests off: every equilibrium gives R_Q(1,0,0) = 1/3
+
+After Theorem 9.2: a=1, integer b: drawing b names implements C(b,k)/C(n,k)
+  ok   n=2, b=0: X_k = C(b,k)/C(n,k)
+  ok   n=2, b=1: X_k = C(b,k)/C(n,k)
+  ok   n=2, b=2: X_k = C(b,k)/C(n,k)
+  ok   n=3, b=0: X_k = C(b,k)/C(n,k)
+  ok   n=3, b=1: X_k = C(b,k)/C(n,k)
+  ok   n=3, b=2: X_k = C(b,k)/C(n,k)
+  ok   n=3, b=3: X_k = C(b,k)/C(n,k)
+  ok   n=4, b=0: X_k = C(b,k)/C(n,k)
+  ok   n=4, b=1: X_k = C(b,k)/C(n,k)
+  ok   n=4, b=2: X_k = C(b,k)/C(n,k)
+  ok   n=4, b=3: X_k = C(b,k)/C(n,k)
+  ok   n=4, b=4: X_k = C(b,k)/C(n,k)
+  ok   n=5, b=0: X_k = C(b,k)/C(n,k)
+  ok   n=5, b=1: X_k = C(b,k)/C(n,k)
+  ok   n=5, b=2: X_k = C(b,k)/C(n,k)
+  ok   n=5, b=3: X_k = C(b,k)/C(n,k)
+  ok   n=5, b=4: X_k = C(b,k)/C(n,k)
+  ok   n=5, b=5: X_k = C(b,k)/C(n,k)
+
+Direct claims at b=3/2 (two voters)
+  ok   Theorem 3.2 contract at b=3/2, a=1: truthful ex post
+  ok   its truthful share is 17/24
+  ok   pooling on low is an equilibrium of that contract
+  [Theorem 3.2 contract, b=3/2] equilibrium vertices found: 256; worst share 0 ; best share 17/24
+  ok   its worst equilibrium share 0 is below 17/24
+  ok   two-voter example rule (e=1/10, q=2/3, strict=False): truth ex post
+  [two-voter example rule, strict=False] equilibrium vertices found: 1; worst share 2/3 ; best share 2/3
+  ok   every equilibrium gives (4+6q)/12 = 2/3
+  ok   two-voter example rule (e=1/10, q=2/3, strict=True): truth ex post
+  [two-voter example rule, strict=True] equilibrium vertices found: 1; worst share 2/3 ; best share 2/3
+  ok   every equilibrium gives (4+6q)/12 = 2/3
+  ok   256 random direct rules attaining 17/24 at truth: pooling is an equilibrium in each
+
+Theorem 9.2 (rejection at equality)
+  ok   n=2, b=3/2, a=1/2: truth ex post (strict ballots)
+  [Thm 9.2 construction n=2 b=3/2 a=1/2] equilibrium vertices found: 1; worst share 120739/160800 ; best share 120739/160800
+  ok   unique equilibrium outcome
+  ok   truthful share 0.750864 within (1-eta)^(n+1) of R_Q(Y)=0.833333
+  ok   n=2, b=7/4, a=1: truth ex post (strict ballots)
+  [Thm 9.2 construction n=2 b=7/4 a=1] equilibrium vertices found: 1; worst share 225197/321600 ; best share 225197/321600
+  ok   unique equilibrium outcome
+  ok   truthful share 0.700239 within (1-eta)^(n+1) of R_Q(Y)=0.770833
+  ok   n=3, b=5/2, a=1/2: truth ex post (strict ballots)
+  ok   truth strictly dominant (unique equilibrium)
+  ok   truthful share 0.763873 within (1-eta)^(n+1) of R_Q(Y)=0.916667
+  ok   n=3, b=2, a=1/2: truth ex post (strict ballots)
+  ok   truth strictly dominant (unique equilibrium)
+  ok   truthful share 0.513437 within (1-eta)^(n+1) of R_Q(Y)=0.583333
+  ok   n=3, b=3, a=9/10: truth ex post (strict ballots)
+  ok   truth strictly dominant (unique equilibrium)
+  ok   truthful share 0.763873 within (1-eta)^(n+1) of R_Q(Y)=0.916667
+  ok   n=2, b=3/2, a=1/2: no critical edge
+  ok      converse rule: truth ex post
+  [converse rule n=2 b=3/2] equilibrium vertices found: 1; worst share 5/6 ; best share 5/6
+  ok      every equilibrium attains R_Q(Y)=5/6
+  ok   n=3, b=5/2, a=1/2: no critical edge
+  ok      converse rule: truth ex post
+  ok      truth forced by iterated strict dominance
+  ok      truth attains R_Q(Y)=11/12
+  ok   n=3, b=2, a=1/2: no critical edge
+  ok      converse rule: truth ex post
+  ok      truth forced by iterated strict dominance
+  ok      truth attains R_Q(Y)=7/12
+  ok   n=3, b=3, a=1/3: no critical edge
+  ok      converse rule: truth ex post
+  ok      truth forced by iterated strict dominance
+  ok      truth attains R_Q(Y)=11/12
+  (nonattainment at a critical edge is an inequality argument; see report)
+
+Theorem 9.3 (perfect tests a=0 or none)
+  ok   n=2, b=3/2: F rule truthful ex post under perfect tests
+  [F rule n=2 b=3/2] equilibrium vertices found: 1; worst share 5/6 ; best share 5/6
+  ok   every equilibrium implements F
+   n=2, b=3/2: R_Q-(N) = 1 (1.000000), R_Q(F) = 5/6
+  ok   n=3, b=5/2: F rule truthful ex post under perfect tests
+  ok   truth forced by iterated strict dominance (full support)
+  ok   prior Q^- : universal high claims is an equilibrium with zero welfare
+   n=3, b=5/2: R_Q-(N) = 37/42 (0.880952), R_Q(F) = 11/12
+  ok   n=3, b=11/4: F rule truthful ex post under perfect tests
+  ok   truth forced by iterated strict dominance (full support)
+  ok   prior Q^- : universal high claims is an equilibrium with zero welfare
+   n=3, b=11/4: R_Q-(N) = 79/84 (0.940476), R_Q(F) = 11/12
+  ok   n=2, b=1, Thm 3.2 contract a=0: universal high claims is an equilibrium, welfare 0
+  ok   n=2, b=1, Thm 3.2 contract a=0: universal high claims is an equilibrium, welfare 0
+  ok   n=2, b=1, F-type rule: universal high claims is an equilibrium, welfare 0
+  ok   n=2, b=1, F-type rule: universal high claims is an equilibrium, welfare 0
+  ok   n=3, b=2, Thm 3.2 contract a=0: universal high claims is an equilibrium, welfare 0
+  ok   n=3, b=2, Thm 3.2 contract a=0: universal high claims is an equilibrium, welfare 0
+  ok   n=3, b=2, F-type rule: universal high claims is an equilibrium, welfare 0
+  ok   n=3, b=2, F-type rule: universal high claims is an equilibrium, welfare 0
+  ok   n=3, b=3/2, Thm 3.2 contract a=0: universal high claims is an equilibrium, welfare 0
+  ok   n=3, b=3/2, Thm 3.2 contract a=0: universal high claims is an equilibrium, welfare 0
+   n=3, b=3/2, F-type rule: rule not affordable, skipped
+  ok   n=3, b=1, Thm 3.2 contract a=0: universal high claims is an equilibrium, welfare 0
+  ok   n=3, b=1, Thm 3.2 contract a=0: universal high claims is an equilibrium, welfare 0
+   n=3, b=1, F-type rule: rule not affordable, skipped
+
+part PASS: Theorems 9.1 to 9.3 and the binary examples
+
+=== Theorem 9.4 and countable messages
+Theorem 9.4 and the two-voter example: exact checks
+  ok   n=2, b=3/2, a=1: every bill <= K, increments >= 0, low increments < 1 after one H
+  ok   n=2, b=3/2, a=1: truth (L with z=0 / H) is an ex post equilibrium
+  ok   n=2, b=3/2, a=1: for a low type L weakly beats H against all opponents
+  ok   n=2, b=3/2, a=1: a high type earns zero from every low claim
+  ok   n=2, b=3/2, a=1: no-H events: z gains exactly h z/n^2 with one hidden high, else 0
+  ok   n=2, b=3/2, a=1: one-H events cost between 0 and t z^2; other events 0
+  ok   n=2, b=3/2, a=1: truthful adoption equals X
+  ok   n=2, b=5/4, a=1/2: every bill <= K, increments >= 0, low increments < 1 after one H
+  ok   n=2, b=5/4, a=1/2: truth (L with z=0 / H) is an ex post equilibrium
+  ok   n=2, b=5/4, a=1/2: for a low type L weakly beats H against all opponents
+  ok   n=2, b=5/4, a=1/2: a high type earns zero from every low claim
+  ok   n=2, b=5/4, a=1/2: no-H events: z gains exactly h z/n^2 with one hidden high, else 0
+  ok   n=2, b=5/4, a=1/2: one-H events cost between 0 and t z^2; other events 0
+  ok   n=2, b=5/4, a=1/2: truthful adoption equals X
+  ok   n=3, b=3/2, a=1: every bill <= K, increments >= 0, low increments < 1 after one H
+  ok   n=3, b=3/2, a=1: truth (L with z=0 / H) is an ex post equilibrium
+  ok   n=3, b=3/2, a=1: for a low type L weakly beats H against all opponents
+  ok   n=3, b=3/2, a=1: a high type earns zero from every low claim
+  ok   n=3, b=3/2, a=1: no-H events: z gains exactly h z/n^2 with one hidden high, else 0
+  ok   n=3, b=3/2, a=1: one-H events cost between 0 and t z^2; other events 0
+  ok   n=3, b=3/2, a=1: truthful adoption equals X
+  ok   n=3, b=7/4, a=2/3: every bill <= K, increments >= 0, low increments < 1 after one H
+  ok   n=3, b=7/4, a=2/3: truth (L with z=0 / H) is an ex post equilibrium
+  ok   n=3, b=7/4, a=2/3: for a low type L weakly beats H against all opponents
+  ok   n=3, b=7/4, a=2/3: a high type earns zero from every low claim
+  ok   n=3, b=7/4, a=2/3: no-H events: z gains exactly h z/n^2 with one hidden high, else 0
+  ok   n=3, b=7/4, a=2/3: one-H events cost between 0 and t z^2; other events 0
+  ok   n=3, b=7/4, a=2/3: truthful adoption equals X
+  ok   n=3, b=6/5, a=1/3: every bill <= K, increments >= 0, low increments < 1 after one H
+  ok   n=3, b=6/5, a=1/3: truth (L with z=0 / H) is an ex post equilibrium
+  ok   n=3, b=6/5, a=1/3: for a low type L weakly beats H against all opponents
+  ok   n=3, b=6/5, a=1/3: a high type earns zero from every low claim
+  ok   n=3, b=6/5, a=1/3: no-H events: z gains exactly h z/n^2 with one hidden high, else 0
+  ok   n=3, b=6/5, a=1/3: one-H events cost between 0 and t z^2; other events 0
+  ok   n=3, b=6/5, a=1/3: truthful adoption equals X
+  ok   two-voter constants: D=1/2, r=x=3/4, h=1/2, t=3/32
+  ok   two-voter example: w(1/2-z/4) >= 3/32 on z in [0,1] (grid of 101 points)
+  ok   gain per unit z against a hidden high: h/n^2 = 1/8
+  ok   truncation z in ['1']: lows L, highs hide w.p. 1/10 is an equilibrium
+  ok   truncation z in ['1']: lows L, highs hide w.p. 2993/7000 is an equilibrium
+  ok      (alpha/(1-alpha) < 3m/4)
+  [truncation z in ['1']] equilibrium vertices found: 144; worst share 23/42 ; best share 17/24
+  ok   truncated rule: best share 17/24, worst strictly lower
+   hiding equilibria with alpha up to 3/7: share down to 23/42 (0.547619); enumerated worst 23/42 (0.547619)
+  ok   truncation z in ['1/2']: lows L, highs hide w.p. 1/10 is an equilibrium
+  ok   truncation z in ['1/2']: lows L, highs hide w.p. 2989/11000 is an equilibrium
+  ok      (alpha/(1-alpha) < 3m/4)
+  [truncation z in ['1/2']] equilibrium vertices found: 144; worst share 20/33 ; best share 17/24
+  ok   truncated rule: best share 17/24, worst strictly lower
+   hiding equilibria with alpha up to 3/11: share down to 20/33 (0.606061); enumerated worst 20/33 (0.606061)
+
+part PASS: Theorem 9.4 and countable messages
+
+=== Theorem 9.5 and the remarks after it
+Theorem 9.5: the extra branch
+  ok   n=2, s=13/20, t=4/5: against a truthful target the integer changes no passage and no payoff except the target's (600 draws, both branches, both ties)
+  ok   n=2: raising the integer never lowers the challenger's payoff (arbitrary claims)
+  ok   n=2: 1200 lies of the target, each with a rational witness draw giving a strict gain
+  ok   n=2: K - T = 3/10 > 0 (open witness sets have positive volume)
+  ok   n=3, s=3/5, t=7/10: against a truthful target the integer changes no passage and no payoff except the target's (600 draws, both branches, both ties)
+  ok   n=3: raising the integer never lowers the challenger's payoff (arbitrary claims)
+  ok   n=3: 1200 lies of the target, each with a rational witness draw giving a strict gain
+  ok   n=3: K - T = 3/10 > 0 (open witness sets have positive volume)
+  ok   n=4, s=11/20, t=3/5: against a truthful target the integer changes no passage and no payoff except the target's (600 draws, both branches, both ties)
+  ok   n=4: raising the integer never lowers the challenger's payoff (arbitrary claims)
+  ok   n=4: 1200 lies of the target, each with a rational witness draw giving a strict gain
+  ok   n=4: K - T = 1/5 > 0 (open witness sets have positive volume)
+
+Two-voter example (Theorem 7.4 numbers, used as rho_2 in Section 9)
+  ok   cubic changes sign on [1, 1.3]
+  ok   cutoff z = 1.240701519262
+  ok   rho_2 = 0.954375700242
+  ok   2M(u) - K A(u) = -2/15 * (5u^3-21u^2+24u-7) on (1,2)
+  ok   two-voter formula: p(v,y) - v > 0 on the grid inside D_z with v<1 (min 0.020915; numerical)
+
+After Theorem 9.5: everyone claiming one blocks every unilateral report when T < n-1
+  ok   n=3, T=9/5: any unilateral claim in [0,1] with the others at 1 leaves the support
+  ok   n=4, T=11/5: any unilateral claim in [0,1] with the others at 1 leaves the support
+  ok   n=5, T=13/4: any unilateral claim in [0,1] with the others at 1 leaves the support
+  ok   n=2: T < n-1 is impossible (T > 1), so the zero-welfare claim never applies at n=2
+
+part PASS: Theorem 9.5 and the remarks after it
+
+RESULT: PASS

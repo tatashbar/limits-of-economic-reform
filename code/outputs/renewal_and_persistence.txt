@@ -1,0 +1,137 @@
+
+=== Propositions 12.2 and 12.4, Theorem 12.3
+ok   official honours exactly when b' <= C_j(d) (744 feasible options on the bill grid)
+ok   C_j(d) column 5,4,4,2
+ok   two-high requirement 4 + delta sum T = 5
+ok   Prop 12.2 office A, d=0: threshold E = 5/2 feasible with fixed offers
+ok      and E + delta C = 5 exactly at the threshold
+ok   two-high requirement 4 + delta sum T = 5
+ok   Prop 12.2 office A, d=2: threshold E = 3 feasible with fixed offers
+ok      and E + delta C = 5 exactly at the threshold
+ok   two-high requirement 4 + delta sum T = 5
+ok   Prop 12.2 office B, d=0: threshold E = 3 feasible with fixed offers
+ok      and E + delta C = 5 exactly at the threshold
+ok   two-high requirement 4 + delta sum T = 5
+ok   Prop 12.2 office B, d=2: threshold E = 4 feasible with fixed offers
+ok      and E + delta C = 5 exactly at the threshold
+ok   p=29/50: max slope 1 <= 9/8
+ok   p=18/25: max slope 1 <= 9/8
+ok   p=3/5: max slope 1 <= 9/8
+ok   p=29/50: max slope 1 <= 9/8
+ok   p=33/50: max slope 1 <= 9/8
+ok   p=19/25: max slope 1 <= 9/8
+ok   p=1/4: max slope 9/8 <= 9/8
+ok   p=6/25: max slope 703/625 <= 9/8
+ok   p=33/50: max slope 1 <= 9/8
+ok   p=61/100: max slope 1 <= 9/8
+ok   p=81/100: max slope 1 <= 9/8
+ok   p=79/100: max slope 1 <= 9/8
+ok   p=6/25: max slope 703/625 <= 9/8
+ok   p=13/100: max slope 5481/5000 <= 9/8
+ok   p=29/50: max slope 1 <= 9/8
+ok   p=39/100: max slope 5429/5000 <= 9/8
+ok   p=19/100: max slope 5589/5000 <= 9/8
+ok   p=3/25: max slope 682/625 <= 9/8
+ok   p=69/100: max slope 1 <= 9/8
+ok   p=89/100: max slope 1 <= 9/8
+ok   max of 1+p-2p^2 is 9/8 at p = 1/4
+ok   matching rule: budget, nonnegativity, continuation M*/2, 12096 deviation comparisons, welfare W*
+ok   b column 2, 3/2, 3/2, 1/2
+ok   one-pair column 5/2, 3, 3, 4
+ok   renewal column 9/4, 11/4, 11/4, 15/4
+ok   F(y) = y^2/4 on [1,2) at p = 1/2
+ok   y = 8 - 2 sqrt 10 = 1.675444680
+ok   optimal X_1 = 4 - sqrt 10
+ok   middle rows share 0.658658681509
+ok   last row y = 8/15
+ok   last row W* = 4/3, W^G = 16/3
+ok   first row retains all gains
+ok   beta F(8/15) = 1/30
+ok   offer (1.1,1.4): second voter vetoes (0.4 - 1 + 1/30 < 0); total 5/2 = E
+ok   bill capacity common to all histories = 2
+ok   worst levies 1 and 2
+ok   history-blind threshold 17/4
+ok   fixed offers 2 + delta max T - beta/2 use exactly E + delta*2
+ok   worst-tax continuation value 1/2
+ok   every type approves in its worst regime
+ok   public-state conditioning threshold 15/4
+ok   separate financing A, d=0: 0 <= C'-C = 0 <= m_j
+ok   separate financing A, d=2: 0 <= C'-C = 1 <= m_j
+ok   separate financing B, d=0: 0 <= C'-C = 1 <= m_j
+ok   separate financing B, d=2: 0 <= C'-C = 3 <= m_j
+ok   retry threshold p=1/10, A, d=0: 5/2
+ok      repeated fixed offers give each voter exactly (1-p)/(1-beta)
+ok   retry threshold p=1/10, A, d=2: 3
+ok      repeated fixed offers give each voter exactly (1-p)/(1-beta)
+ok   retry threshold p=1/10, B, d=0: 3
+ok      repeated fixed offers give each voter exactly (1-p)/(1-beta)
+ok   retry threshold p=1/10, B, d=2: 4
+ok      repeated fixed offers give each voter exactly (1-p)/(1-beta)
+ok   retry threshold p=1/2, A, d=0: 5/2
+ok      repeated fixed offers give each voter exactly (1-p)/(1-beta)
+ok   retry threshold p=1/2, A, d=2: 3
+ok      repeated fixed offers give each voter exactly (1-p)/(1-beta)
+ok   retry threshold p=1/2, B, d=0: 3
+ok      repeated fixed offers give each voter exactly (1-p)/(1-beta)
+ok   retry threshold p=1/2, B, d=2: 4
+ok      repeated fixed offers give each voter exactly (1-p)/(1-beta)
+ok   retry threshold p=9/10, A, d=0: 5/2
+ok      repeated fixed offers give each voter exactly (1-p)/(1-beta)
+ok   retry threshold p=9/10, A, d=2: 3
+ok      repeated fixed offers give each voter exactly (1-p)/(1-beta)
+ok   retry threshold p=9/10, B, d=0: 3
+ok      repeated fixed offers give each voter exactly (1-p)/(1-beta)
+ok   retry threshold p=9/10, B, d=2: 4
+ok      repeated fixed offers give each voter exactly (1-p)/(1-beta)
+ok   the extra quarter equals beta (2 - 2p)
+ok   p=0.198, b=1.286: LP fixed point M = 1.15654809, F(y) = 1.15654809
+ok      welfare fixed point 5.42651513 vs W* = 5.42651513
+ok   p=0.621, b=0.802: LP fixed point M = 0.11915405, F(y) = 0.11915405
+ok      welfare fixed point 0.74291954 vs W* = 0.74291954
+ok   p=0.244, b=1.523: LP fixed point M = 1.36079961, F(y) = 1.36079961
+ok      welfare fixed point 5.48584938 vs W* = 5.48584938
+ok   p=0.777, b=0.879: LP fixed point M = 0.04421674, F(y) = 0.04421674
+ok      welfare fixed point 0.25161768 vs W* = 0.25161768
+ok   p=0.505, b=0.243: LP fixed point M = 0.06352382, F(y) = 0.06352382
+ok      welfare fixed point 1.30745301 vs W* = 1.30745301
+ok   p=0.053, b=0.553: LP fixed point M = 0.63996891, F(y) = 0.63996891
+ok      welfare fixed point 5.78207770 vs W* = 5.78207770
+ok   p=0.577, b=-0.141: LP fixed point M = -0.00000000, F(y) = -0.00000000
+ok      welfare fixed point -0.00000000 vs W* = 0.00000000
+ok   p=0.764, b=0.234: LP fixed point M = 0.01318444, F(y) = 0.01318444
+ok      welfare fixed point 0.28150067 vs W* = 0.28150067
+ok   p=0.259, b=-0.203: LP fixed point M = -0.00000000, F(y) = -0.00000000
+ok      welfare fixed point -0.00000000 vs W* = 0.00000000
+ok   p=0.948, b=1.399: LP fixed point M = 0.03216452, F(y) = 0.03216452
+ok      welfare fixed point 0.29742487 vs W* = 0.29742487
+ok   p=0.838, b=1.117: LP fixed point M = 0.04960685, F(y) = 0.04960685
+ok      welfare fixed point 0.78161115 vs W* = 0.78161115
+ok   p=0.081, b=0.457: LP fixed point M = 0.48922805, F(y) = 0.48922805
+ok      welfare fixed point 5.35802698 vs W* = 5.35802698
+part PASS: Propositions 12.2 and 12.4, Theorem 12.3
+
+=== Theorem 12.7
+fresh-draw share at b = 3/2: 0.6586587
+grid points 63 constructions checked 63
+part PASS: Theorem 12.7
+
+=== Theorem 12.8
+exact stationary rules checked: 1008
+p=1/2 r=1/2 w=1/2: q* = 0.768000000, LP maximum q = 0.768000002
+p=1/4 r=3/4 w=1/3: q* = 0.708160443, LP maximum q = 0.708160443
+p=3/4 r=1/4 w=2/3: q* = 0.837148463, LP maximum q = 0.837148466
+p=1/2 r=1/8 w=1/10: q* = 0.554385274, LP maximum q = 0.554385280
+p=1/3 r=7/8 w=9/10: q* = 0.960063162, LP maximum q = 0.960063161
+stationary share at p=r=w=1/2: 3873/6023 0.6430350323758924
+part PASS: Theorem 12.8
+
+=== Theorem 12.9
+parameter points 245 ; smallest e needed 1/32
+part PASS: Theorem 12.9
+
+=== Theorem 12.10 on cases with known optimum
+r = 0: stationary leaf share 0.658658682, lower tree 0.658658682, known optimum 0.658658682, upper tree 0.658666438
+r = 1: stationary leaf share 0.687500000, lower tree 0.687500000, known optimum 0.687500000, upper tree 0.687637379
+part PASS: Theorem 12.10 on cases with known optimum
+
+RESULT: PASS

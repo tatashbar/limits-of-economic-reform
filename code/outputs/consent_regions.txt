@@ -1,0 +1,9 @@
+support area 151/200, fixed rule area 119/200, passage 119/151 = 0.7881
+fixed rule retains 2004/2461 = 0.8143
+cutoff z in [1.2407015192615, 1.2407015192616]
+Bayesian rule: passage 0.942693, share 0.954376
+A = (0.1, 0.9): fixed rule rejects, Bayesian rule passes
+B = (0.63, 0.64): fixed rule passes, Bayesian rule rejects
+wrote paper/consent_regions.pdf
+checks (areas, 78.81%, 2461/1500, 0.045, 2004/2461, cutoff bracket, 94.27% and 95.44%, points A and B): True (11)
+RESULT: PASS
