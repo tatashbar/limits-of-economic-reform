@@ -57,3 +57,6 @@ See the section of that name in the paper.
 ## Licence
 
 Text, data and saved outputs: CC BY 4.0. Programs: MIT.
+
+> [!IMPORTANT]
+> This repository is part of my **experiments** with my AI Studio, using different AI models ([summary of all repositories](https://github.com/tatashbar/tatashbar/blob/main/REPOSITORIES.md)). I choose each problem, suggest how to attack it, and guide the work step by step. I follow the main reasoning, and accept it, reject it, or suggest another way. I do not read every line of the texts or the code. So if you ask me later about a specific line, I will most probably need to go back and read it to refresh my memory. Any errors are mine. The results are not yet peer reviewed.
