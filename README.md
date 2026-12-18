@@ -5,7 +5,7 @@
 The Limits of Economic Policy — Research Series, Paper I. Paper II: [The Limits of Rational Expectations: Belief Misspecification, Equilibrium Robustness, and Welfare](https://github.com/tatashbar/limits-of-rational-expectations). Paper III: [The Limits of Policy Counterfactuals: Partial Identification, Strategic Interaction, and Optimal Experimentation](https://github.com/tatashbar/limits-of-policy-counterfactuals).
 
 Tohid Atashbar. Version 1.0, 18 December 2026. Not yet peer reviewed.
-DOI: (added after the first release)
+DOI: https://doi.org/10.5281/zenodo.25374272 (all versions). Version 1.0: https://doi.org/10.5281/zenodo.25374273
 
 ## What this is
 
