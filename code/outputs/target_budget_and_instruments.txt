@@ -1,0 +1,4 @@
+PASS (17) equals the bisection minimum of the full program on 45 cases (max error 1.0e-07)
+PASS information threshold [a - (b-t+1)/(n-t+1)]_+ and the condition b >= t (2000 exact cases)
+PASS (18): breakpoint scan with interpolation gives the least z (300 exact cases against a grid)
+RESULT: PASS

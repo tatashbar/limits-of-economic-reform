@@ -1,0 +1,4 @@
+2-of-3 majority, K=3, no checks: value with test (3) = 27/8; with positive parts everywhere = 3/4
+2-of-3 majority, K=4, no checks: value with test (3) = 9/2; with positive parts everywhere = 11/8
+brute force: the mechanism built from the optimum of test (3) at K=3 (value 27/8) is budget-feasible, passes with the stated probabilities and has no profitable report or ballot deviation: OK
+RESULT: PASS

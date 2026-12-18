@@ -1,0 +1,183 @@
+{
+  "title": "The Limits of Economic Reform: Political Implementability, Private Information, and Credible Compensation",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-18",
+  "creators": [
+    {
+      "name": "Atashbar, Tohid",
+      "orcid": "0009-0006-9907-2777"
+    }
+  ],
+  "description": "<p>The Limits of Economic Policy — Research Series, Paper I. A government that can afford to compensate every loser from a reform may still be unable to secure its passage when voters know their own losses: a voter with a small loss can claim a large one, so the offer that wins a high-loss voter sets the price of honesty for a low-loss voter. We study a single reform voted on by a finite electorate under a monotone voting rule, with compensation paid only on adoption and limited by what successor governments will credibly pay. For a selected equilibrium with truthful claims and sincere ballots, in which a truthful claim must be optimal against every profile of the other voters' losses, we give a linear test for which adoption probabilities can be implemented, allowing tests that let a known share of inflated claims pass. With binary losses, a common gap between high and low loss, a common pass rate for inflated claims and individual vetoes, a recursion gives the exact worst-case share of gains lost over all priors that bound the conditional odds of a high loss, and the worst prior has independent and identically distributed losses; with unequal gaps the independent prior need not be worst. In one growing economy this share has a sharp threshold in the pass rate of inflated claims. We give a program of linear size for quota votes, show that at the smallest feasible budget compulsory checks of more voters than the quota make every quota vote fail, give the minimum credible budget for a reliability target, and add a dynamic extension in which a reform changes the next agenda setter. In an example with three veto holders who lose 1 or 2 with equal independent probabilities, a public benefit of 9 and a credible capacity of 5 without checks, welfare falls from the full-information value 9/2 to 5/2. All results are conditional on the stated equilibrium selection, risk neutrality and the class of mechanisms. This is Paper I of the series \"The Limits of Economic Policy\"; Paper II is \"The Limits of Rational Expectations: Belief Misspecification, Equilibrium Robustness, and Welfare\" and Paper III is \"The Limits of Policy Counterfactuals: Partial Identification, Strategic Interaction, and Optimal Experimentation\". Not yet peer reviewed.</p><p>Repository with the programs and saved outputs: https://github.com/tatashbar/limits-of-economic-reform. The views expressed are those of the author and do not necessarily represent the views of the IMF, its Executive Board, or IMF management.</p><p>Licence: paper, saved outputs and text CC BY 4.0; programs MIT.</p>",
+  "keywords": [
+    "economic reform",
+    "compensation of losers",
+    "mechanism design",
+    "private information",
+    "credible commitment",
+    "voting rules",
+    "verification"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.1016/j.jce.2003.09.003",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1257/aer.102.4.1446",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1086/682679",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1111/j.1467-937X.2009.00587.x",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1162/0033553041382148",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1162/154247603322256765",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.3982/TE6266",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1257/aer.104.12.3779",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/j.jet.2019.104955",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/s00199-007-0221-z",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.3982/ECTA14165",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1162/qjec.2008.123.3.1197",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1080/1384128021000066107",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1086/466560",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.2307/2297994",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.3982/TE3101",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.32917/hmj/1206139508",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.2307/1911219",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.2307/2297639",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1257/aer.20230914",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1111/1467-937X.00257",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1257/000282803321455269",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.2307/2298018",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1257/000282806776157605",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1613/jair.1231",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/0022-0531(92)90088-Y",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1287/moor.6.1.58",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/0022-0531(83)90048-0",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/0022-0531(89)90022-7",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/j.orl.2025.107256",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1109/FOCS.2010.78",
+      "relation": "cites",
+      "scheme": "doi"
+    }
+  ],
+  "access_right": "open",
+  "language": "eng",
+  "license": "cc-by-4.0",
+  "version": "1.0"
+}

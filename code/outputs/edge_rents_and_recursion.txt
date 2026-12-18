@@ -1,0 +1,9 @@
+Theorem 4: {'finite': 84, 'impossible': 66} random targets, disagreements with the direct LP: 0
+Theorem 5 (i)-(iv) and uneven evidence: 60 random economies, disagreements: 0
+  (11): minimising vertex mu = {1: '1/2', 2: '1/2'}, value 14/27; direct LP optimum at layer-uniform witness = 14/27; independent-prior value 5/9
+Equation (11) example: OK
+  reveal: 18 feasible deterministic rules; best layer averages ['1', '1/2', '1/6', '0', '0']; bound C(t,k)/C(n,k) ['1', '1/2', '1/6', '0', '0']; recursion X ['1', '5/8', '5/16', '0', '0']
+Revealing the lottery before claims: OK
+  (6) under unanimity, no checks: retained share at the independent prior for K = 29/10, 3, 59/10, 6: ['0', '1/6', '197/225', '1']
+Equation (6) regions: OK
+RESULT: PASS

@@ -1,0 +1,4 @@
+A. full program optimum at Q versus formula (9): 320 instances, 0 mismatches
+B. fixed two-voter rules: 3240 tested, 605 feasible in the full program, 0 disagreements with (7)-(8)
+C. minimum budget (17): 84 cases, 0 mismatches
+RESULT: PASS

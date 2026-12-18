@@ -1,0 +1,8 @@
+Section 8 table, a = 1: X = ['1', '2/3', '1/3', '0']  low payments = ['5/3', '3/2', '1']  welfare = 5/2
+Section 8, a = 1/2: X = ['1', '1', '1', '0']  low payments = ['3/2', '3/2', '1']  welfare = 33/8  first best = 9/2
+Section 8 table and welfare levels reproduced: True
+instances (n = 2..6, b, a, p grid): 1608
+dual certificate failures: 0
+contract (budget or incentive) failures: 0
+Theorem 4 rent test failures at x = X: 0
+RESULT: PASS

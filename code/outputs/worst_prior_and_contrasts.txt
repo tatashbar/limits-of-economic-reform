@@ -1,0 +1,15 @@
+common d, K=5, a=1: min_P max_x = 5/9, max_x min_P = 5/9, Theorem 5 retained share = 5/9
+common d, K=5, a=1/2: min_P max_x = 11/12, max_x min_P = 11/12, Theorem 5 retained share = 11/12
+common d, K=4, a=1: min_P max_x = 11/36, max_x min_P = 11/36, Theorem 5 retained share = 11/36
+common d, K=9/2, a=2/3: min_P max_x = 23/48, max_x min_P = 23/48, Theorem 5 retained share = 23/48
+unequal d (h=2,3,3), K=6, a=1, p=1/2: min_P max_x = 39/68, max_x min_P = 39/68, retained share at independent prior = 15/26  -> independent prior worst: False
+   minimising prior P* = {(): '1/5', (1,): '1/20', (2,): '1/5', (3,): '1/5', (1, 2): '1/20', (1, 3): '1/20', (2, 3): '1/5', (1, 2, 3): '1/20'}; in class (4): True; optimum retained share at P* = 39/68
+unequal d (h=2,3,3), K=5, a=1, p=1/2: min_P max_x = 41/104, max_x min_P = 41/104, retained share at independent prior = 41/104  -> independent prior worst: True
+   minimising prior P* = {(): '1/8', (1,): '1/8', (2,): '1/8', (3,): '1/8', (1, 2): '1/8', (1, 3): '1/8', (2, 3): '1/8', (1, 2, 3): '1/8'}; in class (4): True; optimum retained share at P* = 41/104
+unequal d (h=2,3,3), K=13/2, a=1/2, p=1/3: min_P max_x = 64/69, max_x min_P = 64/69, retained share at independent prior = 92/99  -> independent prior worst: False
+   minimising prior P* = {(): '4/9', (1,): '0', (2,): '2/9', (3,): '2/9', (1, 2): '0', (1, 3): '0', (2, 3): '1/9', (1, 2, 3): '0'}; in class (4): True; optimum retained share at P* = 64/69
+row '5, no checks': optimum 5/2; largest x at profile {voter 1 high} among optimal mechanisms = 1
+   an optimal mechanism attaining it: {(): '1', (1,): '1', (2,): '1', (3,): '0', (1, 2): '1', (1, 3): '0', (2, 3): '0', (1, 2, 3): '0'}
+interim (Bayesian) IC, K=5, a=1: value 25/8; x = {(): '1', (1,): '1', (2,): '1', (3,): '1', (1, 2): '0', (1, 3): '0', (2, 3): '1', (1, 2, 3): '0'}
+interim (Bayesian) IC, K=5, a=1/2: value 33/8; x = {(): '1', (1,): '1', (2,): '1', (3,): '1', (1, 2): '1', (1, 3): '1', (2, 3): '1', (1, 2, 3): '0'}
+RESULT: PASS

@@ -1,0 +1,731 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{graphicx}
+\usepackage[hidelinks,hyperfootnotes=false,pdftitle={The Limits of Economic Reform: Political Implementability, Private Information, and Credible Compensation},pdfauthor={Tohid Atashbar}]{hyperref}
+\setlength{\emergencystretch}{3em}
+\makeatletter\g@addto@macro\UrlBreaks{\do\_}\makeatother
+\urlstyle{tt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\theoremstyle{definition}
+\newtheorem{assumption}{Assumption}
+\newtheorem{definition}{Definition}
+\newcommand{\prog}[1]{\nolinkurl{#1}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\cV}{\mathcal{V}}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Bin}{Bin}
+
+\title{{\normalsize The Limits of Economic Policy --- Research Series, Paper I}\\[1.2ex] The Limits of Economic Reform\\[0.6ex] \large Political Implementability, Private Information, and Credible Compensation}
+\author{Tohid Atashbar\thanks{ORCID 0009-0006-9907-2777. The views expressed in this paper are those of the author and do not necessarily represent the views of the IMF, its Executive Board, or IMF management.}}
+\date{Version 1.0, 18 December 2026\\[1.2ex] {\normalsize This is ongoing work. For the most recent version, check \url{https://github.com/tatashbar/limits-of-economic-reform}.}}
+
+\makeatletter
+\renewcommand{\@fnsymbol}[1]{\ensuremath{\ifcase#1\or *\or \dagger\or \ddagger\else\@ctrerr\fi}}
+\makeatother
+
+\begin{document}
+\lefthyphenmin=2 \righthyphenmin=3
+\maketitle
+
+\begin{abstract}
+\noindent A government that can afford to compensate every loser from a reform may still be unable to secure its passage when voters know their own losses: a voter with a small loss can claim a large one, so the offer that wins a high-loss voter sets the price of honesty for a low-loss voter. We study a single reform voted on by a finite electorate under a monotone voting rule, with compensation paid only on adoption and limited by what successor governments will credibly pay. For a selected equilibrium with truthful claims and sincere ballots, in which a truthful claim must be optimal against every profile of the other voters' losses, we give a linear test for which adoption probabilities can be implemented, allowing tests that let a known share of inflated claims pass. With binary losses, a common gap between high and low loss, a common pass rate for inflated claims and individual vetoes, a recursion gives the exact worst-case share of gains lost over all priors that bound the conditional odds of a high loss, and the worst prior has independent and identically distributed losses; with unequal gaps the independent prior need not be worst. In one growing economy this share has a sharp threshold in the pass rate of inflated claims. We give a program of linear size for quota votes, show that at the smallest feasible budget compulsory checks of more voters than the quota make every quota vote fail, give the minimum credible budget for a reliability target, and add a dynamic extension in which a reform changes the next agenda setter. In an example with three veto holders who lose 1 or 2 with equal independent probabilities, a public benefit of 9 and a credible capacity of 5 without checks, welfare falls from the full-information value 9/2 to 5/2. All results are conditional on the stated equilibrium selection, risk neutrality and the class of mechanisms. This is Paper I of the series ``The Limits of Economic Policy''; Paper II is ``The Limits of Rational Expectations: Belief Misspecification, Equilibrium Robustness, and Welfare'' and Paper III is ``The Limits of Policy Counterfactuals: Partial Identification, Strategic Interaction, and Optimal Experimentation''. The paper has not yet been peer reviewed.
+\end{abstract}
+
+\noindent\textbf{JEL:} D72, D78, D82, H23. \quad \textbf{Keywords:} economic reform, compensation of losers, mechanism design, private information, credible commitment, voting rules, verification
+
+\section{Introduction}\label{sec:intro}
+
+A government can afford to make everyone whole in a particular state and still be unable to promise passage in that state. A voter with a small loss can claim a large one. The offer needed to win consent from a high-loss voter also sets a price for getting a low-loss voter to report honestly. The resulting constraints link the adoption probabilities of neighboring states.
+
+For a finite electorate, a single reform and a monotone voting rule, a linear test accounts for both a false report and the ballot that follows it (Theorem~\ref{thm:test}). The test is ex post in the other voters' types: a truthful claim must be optimal against every profile of the others' losses, and the results do not apply to incentive constraints that hold only on average. The compensation that can be promised is bounded by a credible capacity, made of escrow and of the bills a successor government would rather honor than default on or reverse (Lemma~\ref{lem:deliver}). The worst-case welfare loss over a class of priors is the value of a finite program (Theorem~\ref{thm:program}). With binary private losses and individual vetoes, feasibility reduces to inequalities on the edges of the lattice of high-loss sets (Theorem~\ref{thm:vetoes}). With binary private losses that differ by a common amount, a common test for inflated claims and individual vetoes, a recursion gives the sharp worst-case share of gains lost over all priors that bound the conditional odds of a high loss (Theorem~\ref{thm:main}). Within this class, the matching economy has independent and identically distributed losses even though the class permits correlation and asymmetry; with unequal gaps between high and low losses the independent prior need not be worst (Remark~\ref{rem:gaps}). In one growing economy the retained share has a sharp threshold in the pass rate of inflated claims, with an explicit limit at the threshold and a local limiting law near it (Theorem~\ref{thm:threshold}). Quota votes, in which an uncompensated dissenter can be outvoted, reduce to a program that grows linearly in the electorate (Lemma~\ref{lem:quotaprior} and Theorem~\ref{thm:quota}); there, at the smallest feasible budget, compulsory checks of more voters than the quota close the whole feasible set except for the status quo (Proposition~\ref{prop:checks}). We also give the minimum credible budget for a reliability target (Proposition~\ref{prop:target}), a test for stationary political equilibria in which today's reform changes tomorrow's agenda setter (Theorem~\ref{thm:dynamic}), and a finite search for the best combination of escrow and evidence (Proposition~\ref{prop:design}).
+
+\paragraph{An example with three veto holders.} Each loses 1 or 2 with equal independent probabilities. The public benefit is 9. All gains are in a common unit. Each row of Table~\ref{tab:cover} is optimal under its stated constraints. Entries under $k$ are the adoption probabilities of the optimal symmetric mechanism when $k$ losses are high; every optimal mechanism has these averages over such profiles.
+
+\begin{table}[ht]
+\centering
+\caption{The example with three veto holders.}\label{tab:cover}
+\begin{tabular}{lccccc}
+\toprule
+Credible budget and evidence & $k=0$ & $k=1$ & $k=2$ & $k=3$ & Loss share \\
+\midrule
+6, private losses, any evidence & 1 & 1 & 1 & 1 & 0 \\
+5, publicly observed losses & 1 & 1 & 1 & 0 & 1/12 \\
+5, half of inflated claims caught & 1 & 1 & 1 & 0 & 1/12 \\
+5, no checks on reports & 1 & 2/3 & 1/3 & 0 & 4/9 \\
+Below 3, any evidence & 0 & 0 & 0 & 0 & 1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+With five units and no checks, welfare falls from the full-information value 9/2 to 5/2. Of the two units lost, 3/8 come from the unaffordable all-high state. The remaining 13/8 come from truthful reporting in affordable states.
+
+\paragraph{Scope.} These are conditional results. They use a selected truthful equilibrium with incentive constraints that hold for every profile of the other voters' types, risk neutrality, adoption-contingent transfers, and a specified test for inflated claims. The closed form of Theorem~\ref{thm:main} needs a common gap between high and low losses and a common test. A separate result treats majority votes with uncompensated dissenters. The dynamic extension lets today's reform change tomorrow's agenda setter.
+
+\paragraph{Relation to earlier work.} That private information can block efficient agreement goes back to Myerson and Satterthwaite (1983) for two parties and, for many, to Mailath and Postlewaite (1990), who show that agreement under unanimity can vanish as the group grows. Compensation of reform losers with privately known losses was studied by Mitchell and Moro (2006) and Brusco and Hopenhayn (2007), approval of reform by a privately informed group under unanimity or majority by Dewatripont and Roland (1992), redistributive promises and the adoption of reform by Jain and Mukand (2003), and the role of special interests and limited state capacity by Jain and Majumdar (2026). Our probabilistic test of claims is the reduced form of probabilistic verification of Ball and Kattwinkel (2025). What this paper adds is the separation of decisive from outvoted deviators under any monotone voting rule with a credible budget, the exact finite recursion for the worst-case loss with the independent prior as worst case over a class of correlated priors, the verification threshold in one growing economy with its local limiting law, the reduction of quota votes, and the effect of compulsory checks under a quota. Section~\ref{sec:earlier} compares these and other works in detail.
+
+\paragraph{Order of the text.} Sections~\ref{sec:promise}--\ref{sec:sharp} set out the model, the credible capacity and the implementation test. Sections~\ref{sec:vetoes}--\ref{sec:quotasol} give the sharp bounds for vetoes, large electorates and quotas. Sections~\ref{sec:intervention}--\ref{sec:reach} treat intervention, institutions and transitions. Section~\ref{sec:earlier} relates the results to earlier work and Section~\ref{sec:open} lists what is proved and what remains open. Appendix~A treats the continuous choice of evidence and escrow, Appendix~B the robustness of the conclusions, and Appendix~C a dual certificate, the large-electorate computations and the programs that check the text.
+
+\section{Who can make a binding promise?}\label{sec:promise}
+
+\paragraph{Primitives.} In $E=(N,\Theta,R,U,P,B,V,C,\delta)$, $R=\{r_0,r\}$ is the set of outcomes (the status quo $r_0$ and the reform $r$), with zero gains at $r_0$, and $U$ collects the voters' utilities described below. A state-contingent lottery is the allocation being tested. There are $n$ privately informed voters, a finite public electorate with known losses, and a residual treasury owned by beneficiaries. $N$ includes all of them. A private loss $c_i$ lies in a finite set, the profile $\theta$ has prior $P$, and $V$ specifies an upward-closed family $\cV$ of winning sets. The grand coalition wins. Empty support loses. A private veto, a weighted quota and a second chamber all fit this definition.
+
+Voters have risk-neutral quasilinear utility $t_i-c_i$ upon passage. Known losses may be negative. Here $t_i$ is expected discounted compensation conditional on the offer passing. The treasury is a constitutionally authorized payer and spends dollar for dollar from bounded resources. Its owners have no additional veto unless specified as voters. Equal welfare weights, a common numeraire and a common discount factor make transfers cancel. Define $G$ as the public benefit net of all real costs except private losses. This deducts known losses even for public dissenters. Thus $g_\theta=G-\sum_i c_i$, where the sum runs over the privately informed voters (known losses are already deducted in $G$). Political objectives need not enter citizen welfare. Benefits and losses in the baseline accrue on adoption, even if a successor later undoes the policy. Section~\ref{sec:reach} changes this timing.
+
+\subsection*{Funding and the successor's decision}
+
+$B$ specifies escrow capacity $U_0$ and future fiscal limits $B_s$. $C$ specifies public successor states $s$ of probabilities $\pi_s$ conditional on reform, enforcement costs $D_s\ge 0$ for default, and reversal costs $F_s\ge 0$. State $s$ becomes known after ratification. The reform can change these probabilities and parameters. A successor can honor a bill $T_s\le B_s$, retain the policy and default, or reverse the policy and cancel deferred payments. Its payoffs are respectively
+\[
+R_s-T_s,\qquad R_s-D_s,\qquad -F_s.
+\]
+Honor wins ties, followed by retention. At a zero bill the successor simply chooses whether to retain. Only credible bills may be scheduled. Escrow is locked before the vote and released on passage. For $0<\delta<1$, define
+\begin{equation}\label{eq:capacity}
+H_s=\max\{0,\min(B_s,D_s,R_s+F_s)\},\qquad K=U_0+\delta\sum_s\pi_sH_s.
+\end{equation}
+
+\begin{lemma}[Deliverable transfers]\label{lem:deliver}
+A nonnegative vector $t$ is deliverable exactly when $\sum_i t_i\le K$.
+\end{lemma}
+
+\begin{proof}
+Every honored positive bill satisfies the three upper bounds by the successor's best response and its budget. If $R_s+F_s<0$, schedule zero and expect reversal. For $K>0$, give voter $i$ the fraction $t_i/K$ of every capacity, including escrow. Aggregate fractions are at most one. The scheduled amounts are affordable in every state, the successor optimally honors positive bills, and the discounted value is $t_i$. For $K=0$ use zero transfers. This also specifies continuation behavior for every offer.
+\end{proof}
+
+\paragraph{Sunk payments.} An unconditional gift made before voting appears on both sides of the voter's comparison. It buys no marginal support in this model. An enforceable right contingent on passage changes the comparison. This distinction matters for the timing experiment in Section~\ref{sec:growth}.
+
+\section{A test for arbitrary voting rules}\label{sec:test}
+
+\paragraph{Admissible mechanisms.} Before costs are drawn, the authority commits to a rule. Each informed voter files a simultaneous claim $r_i$ and may send auxiliary cheap messages. A mandatory test passes a true claim surely. A false claim passes with probability $a_i(c_i,r_i)$ and otherwise cancels the vote with zero payoff. Passing generates no further signal. Given messages and passage, lottery and successor laws are independent of hidden types and test draws. Conditional on passage of the tests, any public lottery over cancellation or offers is allowed. Offers are public before the ballot, nonnegative, independent of individual ballots, paid only upon adoption and subject to~\eqref{eq:capacity}. Rejection pays zero. No fines, bribery outside the rule, joint reports or pre-vote exit rights are available. A finite menu of test regimes can be chosen publicly before reports, including no tests.
+
+\paragraph{Solution concept.} Require an equilibrium with truthful claims for every profile, even outside the prior support. For every profile of the other voters' types, a truthful claim must maximize a voter's expected payoff, given that the others report truthfully and that every voter then votes optimally; the expectation is over public lotteries, tests and successor draws only. A voter says yes iff $t_i\ge c_i$, a weakly dominant ballot under monotonicity, with ties resolved in favor. Auxiliary strategies can depend on own type. Ex post here refers to other types, before lotteries and successor draws. No claim is made about all equilibria or collusive deviations. With incentive constraints that hold only on average over the other voters' types the feasible set is larger and depends on the prior; the numbers in this paper do not apply to that case. For example, in the row ``5, no checks on reports'' of Table~\ref{tab:cover} such constraints would allow the value $25/8$ instead of $5/2$ (\prog{veto_bounds/worst_prior_and_contrasts.py}).
+
+\begin{theorem}[A linear test for implementability]\label{thm:test}
+Fix a test regime. A vector of passage probabilities $x$ is implementable iff the following linear constraints are feasible. For every profile $\theta$ and winning set $A$, choose mass $m_{\theta A}\ge 0$ and transfer first moments $y_{\theta Ai}\ge 0$ to all voters. Write $c_i(\theta)$ for known or reported losses. Require
+\begin{equation}\label{eq:masses}
+\sum_A m_{\theta A}=x_\theta\le 1,\qquad \sum_i y_{\theta Ai}\le Km_{\theta A},\qquad y_{\theta Ai}\ge c_i(\theta)m_{\theta A}\quad(i\in A).
+\end{equation}
+Set $u_i(\theta,A;c)=y_{\theta Ai}-cm_{\theta A}$. Put $D(A)=\{i\in A: A\setminus\{i\}\notin\cV\}$. For each informed $i$, true profile $\theta$ and alternative $\theta'=(r_i,\theta_{-i})$, impose
+\begin{equation}\label{eq:ic}
+\sum_A u_i(\theta,A;c_i)\ \ge\ a_i(c_i,r_i)\sum_A
+\begin{cases}
+[u_i(\theta',A;c_i)]_+, & i\in D(A),\\
+u_i(\theta',A;c_i), & i\notin D(A).
+\end{cases}
+\end{equation}
+\end{theorem}
+
+For a linear program, replace each positive part by a variable bounded below by zero and its argument. Thus $\mathcal{C}(x,E)$ can be the minimum common nonnegative violation of \eqref{eq:masses}--\eqref{eq:ic}, keeping masses, caps and nonnegativity hard and relaxing target equalities both ways. Infeasibility gives positive violation. A public draw over regimes gives the convex hull by scaling each system by its regime probability.
+
+\paragraph{Why the distinction matters.} When a decisive supporter lies and receives an offer below the true loss, a no vote prevents adoption. An outvoted dissenter may have to bear the loss. Replacing every deviation by its positive part would give a false test for majority rule.
+
+\paragraph{Several reforms.} If the same type report specifies a loss for each of finitely many possible reforms, index masses, labels and transfers by reform too. Use its own cap and losses, sum deviation utilities across these mutually exclusive branches and bound total probability by one. The proof in Section~\ref{sec:sharp} applies separately on each branch, with the same misreport across them. No independent report for each reform is required.
+
+\section{From ballots to a sharp bound}\label{sec:sharp}
+
+\begin{proof}[Proof of Theorem~\ref{thm:test}]
+For each report profile simulate the equilibrium auxiliary messages of those types. A deviator can mimic that strategy and then vote optimally. At a rejected offer the deviator can reproduce the reported ballot and secure rejection, so removing all such offers weakly lowers deviation payoffs. Truthful payoffs are unchanged. Label every adopted offer by its actual yes set $A$. The masses and first moments satisfy~\eqref{eq:masses}. A decisive mimicker's payoff is the positive part of the net offer. All other mimickers face passage regardless of their own vote. Averaging within each label and using convexity of the positive part yields~\eqref{eq:ic}. This proves necessity for all allowed message and lottery rules.
+
+Conversely, on passing claims draw $A$ with the prescribed mass, cancel on remaining probability and offer $y_{\theta A}/m_{\theta A}$ for positive masses. Lemma~\ref{lem:deliver} delivers it. The actual yes set contains $A$. Extra yes votes can only remove a mimicker's ability to block passage, lowering the payoff from the positive part to the signed amount. Truthful payoffs equal the left side of~\eqref{eq:ic}, so every report and ballot deviation is covered. Mixtures of deviations cannot do better.
+\end{proof}
+
+\paragraph{Welfare.} Set $W_0=0$, $W^G=\sum_\theta P_\theta[g_\theta]_+$, $W^P=\max_{x\in X}\sum_\theta P_\theta g_\theta x_\theta$ and $L=W^G-W^P$. The benchmark permits every physical lottery with the same costs and uses zero transfers. $X$ is the polytope from Theorem~\ref{thm:test}, contained in $[0,1]^{|\Theta|}$ and containing zero. The auxiliary positive parts can be bounded by $K+\max|c_i|$. Both optima are finite and attained. Given all primitives the program identifies their values. Observed votes alone need not identify losses, the prior or credible capacity. For $W^G>0$ the loss share at the prior $P$ is $L/W^G$; for a class of priors, $\Lambda$ denotes the supremum of the loss share over the class, the worst-case loss share. In Sections~\ref{sec:vetoes}--\ref{sec:quota} the class is $\mathcal{P}_p$ of~\eqref{eq:priors}.
+
+\begin{theorem}[The sharp worst-case loss as a finite program]\label{thm:program}
+Take binary losses $\ell_i<h_i$, $0<\ell_i$, and $G>\sum_i h_i$. Write $S$ for the set of high types and $Si=S\cup\{i\}$. Fix all scales and capacities. Allow every prior in
+\begin{equation}\label{eq:priors}
+\mathcal{P}_p=\{P:\ P_{Si}\le[p/(1-p)]P_S\ \ (i\notin S)\},\qquad 0<p<1.
+\end{equation}
+These are bounds on the conditional odds of a high loss. If $v$ ranges over the vertices of $X$, then the exact worst loss is $1-z^*$, where
+\begin{equation}\label{eq:program}
+z^*=\min_{w,z}\Bigl\{z:\ w\ge 0,\ \sum_S w_Sg_S=1,\ (1-p)w_{Si}\le pw_S,\ z\ge\sum_S w_Sg_Sv_S\text{ for every }v\Bigr\}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Change variables to $w=P/(P\cdot g)$. The feasible weights form a compact polytope and $P=w/\sum w$ inverts the map. At fixed $w$ a maximizing allocation is a vertex. Thus~\eqref{eq:program} is a finite algorithm giving both an upper bound and a matching prior. No exchange of the order of play is needed.
+\end{proof}
+
+The objective $\sum_S w_Sg_Sx_S$ is bilinear and both the set of normalized weights and $X$ are compact and convex. By the minimax theorem the order of the minimum and the maximum in~\eqref{eq:program} can therefore be exchanged, so a single mechanism guarantees the retained share $z^*$ at every prior in~\eqref{eq:priors}; dualizing the inner program turns~\eqref{eq:program} into one linear program. The change of variables $w=P/(P\cdot g)$ is the transformation of Charnes and Cooper (1962) for linear-fractional programs.
+
+\paragraph{Computing a certificate.} With rational primitives one may enumerate nonsingular active systems in the bounded formulation, retain feasible points and project them. Redundant projected points do not affect~\eqref{eq:program}. The dual of the finite linear program gives an independent certificate of the value. Enumeration can be exponential.
+
+\section{The cost of each truthful report}\label{sec:vetoes}
+
+\subsection*{Three regions under any monotone rule}
+
+For a loss vector $c$, let $Q(c)=\min_{A\in\cV}\sum_{i\in A}[c_i]_+$, including public voters. Allow a no-test regime. Write $\ell,h$ for the two extreme private profiles. Over the class~\eqref{eq:priors}, the worst-case loss share satisfies
+\begin{equation}\label{eq:regions}
+\Lambda=1\ \ (K<Q(\ell)),\qquad 0<\Lambda<1\ \ (Q(\ell)\le K<Q(h)),\qquad \Lambda=0\ \ (K\ge Q(h)).
+\end{equation}
+Indeed, no vote can pass in the first case. In the last, post a fixed offer covering a cheapest all-high coalition. In the middle, the independent Bernoulli-$p$ prior assigns positive probability to the impossible all-high state. Cover a cheapest all-low coalition with a fixed offer and ignore reports. Passage occurs at least at $\varnothing$, whose probability is at least $(1-p)^n$ by summing~\eqref{eq:priors} along chains. All gains are positive, giving a uniform positive welfare share. These arguments permit rotating coalitions and dissent.
+
+\subsection*{Private vetoes and a public chamber}
+
+Now all $n$ private voters must agree. In addition, a public coalition must win under any fixed monotone rule. Let $C_0$ be its minimum total positive loss, zero if there is no chamber. For a quota take the cheapest required supporters. A false high claim passes with probability $a_i\in[0,1]$. A high type claiming low always passes. Define $d_i=h_i-\ell_i$. Fix the test vector and a target $0\le x\le 1$. On each edge $(S,Si)$ let $L_i(S)$ and $H_i(Si)$ denote the following minimum \emph{unconditional} rents, including adoption probabilities:
+\begin{equation}\label{eq:rents}
+\begin{aligned}
+a_i<1:&\quad H_i(Si)=d_i\,\frac{[a_ix_{Si}-x_S]_+}{1-a_i},&& L_i(S)=a_i\{H_i(Si)+d_ix_{Si}\},\\
+a_i=1:&\quad x_S\ge x_{Si}\text{ required},\qquad H_i(Si)=0,&& L_i(S)=d_ix_{Si}.
+\end{aligned}
+\end{equation}
+
+\begin{theorem}[Private vetoes with a public chamber]\label{thm:vetoes}
+In this class a target $x\in[0,1]^{2^n}$ is implementable if and only if $x_S\ge x_{Si}$ whenever $a_i=1$, and, for every $S$ (summing private payments), with $H_i$ and $L_i$ given by~\eqref{eq:rents},
+\begin{equation}\label{eq:budget}
+\Bigl(C_0+\sum_i c_i(S)\Bigr)x_S+\sum_{i\in S}H_i(S)+\sum_{i\notin S}L_i(S)\ \le\ Kx_S.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Both actual rents $L,H$ are nonnegative by veto. Deviations require $L\ge a_i(H+d_ix_{Si})$ and $H\ge\max\{0,L-d_ix_S\}$, the latter by convexity and the option to veto. Substitution gives~\eqref{eq:rents} as componentwise lower bounds. They jointly satisfy both inequalities. Each payment position occurs on just one edge. Thus~\eqref{eq:budget} is necessary. For sufficiency, cancel when $x_S=0$ and otherwise propose with probability $x_S$, paying each its loss plus its rent divided by $x_S$, and buying the cheapest public coalition. Offers are constant conditional on passage, so the deviation bounds are exact.
+\end{proof}
+
+When $x_S=0$, \eqref{eq:budget} forces all rents at $S$ to vanish, so $x_{Si}=0$ for every $i$ with $a_i>0$.
+
+\paragraph{Optional tests.} Stronger checking weakly relaxes low-type incentives under vetoes, since mimicking a high type gives nonnegative utility. This permits use of the strongest available common test. Incomparable testing regimes still require the menu construction.
+
+\section{How much of the gain is lost?}\label{sec:main}
+
+Take $n\ge 2$, a common increment $d>0$, possibly different low losses $\ell_i>0$, and a common false-high pass probability $a$. Write $G>\sum_i\ell_i+nd$, $g_k=G-\sum_i\ell_i-kd$ and $k=|S|$. Normalize by setting $d=1$ in comparisons across economies, retaining $d$ in formulas for units. Fix $n,G,\ell,C_0$, the fiscal limits, enforcement, successor law and $a,p$. Vary all priors~\eqref{eq:priors}. Define
+\[
+b=\frac{K-C_0-\sum_i\ell_i}{d},\qquad B_k=\binom{n}{k}p^k(1-p)^{n-k}.
+\]
+The number $b$ measures how many extra high losses can be covered after buying basic consent.
+
+\begin{theorem}[The sharp worst loss under private vetoes]\label{thm:main}
+Set $X_0=\one\{b\ge 0\}$. For $0\le k<n$ use
+\[
+X_{k+1}=\begin{cases}
+0, & k+1>b,\\
+1, & k+1\le b,\ a=0,\\
+X_k\min\{1,(b-k)/[a(n-k)]\}, & k+1\le b,\ a>0.
+\end{cases}
+\]
+Then the sharp worst loss and its matching prior are
+\begin{equation}\label{eq:main}
+\Lambda=1-\frac{\sum_{k=0}^n B_kg_kX_k}{\sum_{k=0}^n B_kg_k},\qquad Q=\mathrm{Bernoulli}(p)^{\otimes n}.
+\end{equation}
+The same contract guarantees the bound for every allowed prior.
+\end{theorem}
+
+\paragraph{Upper limit on passage.} At each $S$, \eqref{eq:rents}--\eqref{eq:budget} imply $x_S=0$ for $k>b$ and $a\sum_{i\notin S}x_{Si}\le(b-k)x_S$. Each size-$(k+1)$ set has $k+1$ parents, so averaging over the size-$k$ layer gives
+\begin{equation}\label{eq:layers}
+a(n-k)\bar x_{k+1}\le(b-k)\bar x_k.
+\end{equation}
+For $0\le b<n$, the ratios $(b-k)/(n-k)$ decrease with $k$. Thus while the multiplier exceeds one the cap is one, and once below one it stays below one up to the support cutoff. For $b\ge n$ every layer can reach one. Induction proves $\bar x_k\le X_k$, also directly for $a=0$ or $b<0$. This step never assumes anonymous mechanisms.
+
+\paragraph{Construction.} Propose with probability $X_k$. When positive, pay each high type $h_i$ and each low type $\ell_i+adX_{k+1}/X_k$, with $X_{n+1}=0$. Buy a cheapest public coalition. Low types earn exactly their gain from inflating a claim. High types cannot profit by understating because the low offer is at most $h_i$. Equation~\eqref{eq:layers} budgets the contract in every realized proposal. The matching prior is uniform within each layer, proving optimality there. The proof for the full class follows in Section~\ref{sec:worst}.
+
+\section{Why the independent prior is worst}\label{sec:worst}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
+For any $P$ in~\eqref{eq:priors}, $f(S)=P_S/Q_S$ decreases under inclusion. Reveal a random permutation of the voters one name at a time. Its first $k$ names are a uniform $k$-set. Hence the layer averages $f_k$ decrease. Put $\nu_k=B_kg_k/\sum_j B_jg_j$. The guaranteed share at $P$ minus that at $Q$ equals
+\[
+\frac{\Cov_\nu(f_k,X_k)}{\E_\nu f_k}=\frac{\sum_{j,k}\nu_j\nu_k(f_j-f_k)(X_j-X_k)}{2\E_\nu f_k}\ge 0.
+\]
+This proves sharpness and attainment even if the planner learns the prior before designing the rule. For $b<0$ loss is complete. For $b\ge n$ it is zero. At every $0\le b<n$ the empty and all-high states have positive matching mass and opposite outcomes, so the guarantee is strictly intermediate.
+\end{proof}
+
+\begin{remark}[Unequal gaps]\label{rem:gaps}
+The common increment $d=h_i-\ell_i$ in Theorem~\ref{thm:main} is needed for the claim that the independent prior $Q$ is worst. Take three private vetoes with $\ell=(1,1,1)$, $h=(2,3,3)$, $G=12$, $K=6$, no checks and $p=1/2$. The worst retained share over~\eqref{eq:priors}, computed exactly as one linear program, is $39/68$; it is attained at the prior under which the voters are independent, voter~1 is high with probability $1/5$ and voters~2 and~3 with probability $1/2$. At the independent prior $Q$ the optimal retained share is $15/26>39/68$. With the same $\ell$, $h$ and $G$, $K=13/2$, $a=1/2$ and $p=1/3$, the worst retained share is $64/69$ and the optimal retained share at $Q$ is $92/99$. Both computations are in \prog{veto_bounds/worst_prior_and_contrasts.py}.
+\end{remark}
+
+\subsection*{Which constraint binds?}
+
+Under public losses the attainable probability is $\one\{k\le b\}$. Thus at $Q$, the exact loss decomposes into the welfare mass above $b$ and the sum of $B_kg_k(1-X_k)$ below or at $b$, both divided by first-best welfare. The second part is the cost of private reports. Reducing $K$ or increasing $C_0$ moves both terms. Perfect detection removes only the second term. At a noninteger $b$ the cutoff is essential. A positive product of multipliers cannot pay for even one proposal in the next unaffordable layer.
+
+\paragraph{Different prior restrictions.} If only $\E|S|\le np$ is known, the independent worst case need not survive. The exact minimum retained share becomes
+\begin{equation}\label{eq:mean}
+\min_{\mu\in\Delta\{0,\dots,n\},\ \sum_k k\mu_k\le np}\ \frac{\sum_k\mu_kg_kX_k}{\sum_k\mu_kg_k}.
+\end{equation}
+The contract guarantees this value. Uniformly distributing each minimizing layer's mass matches it by~\eqref{eq:layers}. A ratio of two positive-denominator linear forms at a mixture is a weighted mean of the component ratios. A minimizing vertex therefore suffices. These are single layers $k\le np$ or pairs straddling $np$ with mean $np$, since three positive masses admit a nonzero perturbation preserving both constraints. This proof also works for separate marginal bounds $\Pr(i\in S)\le p$, by symmetry of the witness. For $n=2$, $b=0$, $p=1/2$ choose exactly one high type uniformly. Loss is complete despite the strictly positive guarantee in~\eqref{eq:main}.
+
+\paragraph{Uneven evidence and surplus.} The guarantee still holds for any $a_i\le a$, using the same offers. It is sharp if the class includes all $a_i=a$. If some $g_k$ turn nonpositive, truncate passage at the last strictly positive layer and replace $g_k$ by $[g_k]_+$ in~\eqref{eq:main}. The sequence remains decreasing, \eqref{eq:layers} still bounds positive layers, and the covariance proof uses only positive welfare weights. This extension requires $g_0>0$.
+
+\paragraph{Revealing the lottery before claims.} Let $a=1$, $0\le b<n$ and $t=\lfloor b\rfloor$. In any deterministic rule that sometimes passes, monotonicity requires passage at the empty set. At most $t$ singleton high profiles can pass by~\eqref{eq:layers} at $k=0$. All passing sets must lie inside those names. Pay their high losses and everyone else's low losses, with a fixed public coalition. This implements the entire box. Under $Q$, a public lottery over such rules can therefore attain layer averages $\binom{t}{k}/\binom{n}{k}$ and no more. This equals $X_k$ for integral $b$. For nonintegral $1<b<n$, the post-report lottery strictly improves the first layer and weakly improves all others. For integral $b$ and $a=1$ the optimum is therefore attained by a fixed offer that ignores reports: pay the high loss to $b$ named voters and the low loss to the rest. The row ``5, no checks on reports'' of Table~\ref{tab:cover} is such a case.
+
+\section{Cash, promises and growth}\label{sec:growth}
+
+\subsection*{The same bill before and after the vote}
+
+Use the example of the introduction. With 5 units in escrow, payments are secured. Replace escrow with a future budget of $5/\delta$ in each of two equally likely states. Both have $R_s+F_s\ge 5/\delta$. In one state $D_s=5/\delta$ and in the other $D_s=0$. The discounted fiscal capacity is still 5. The credible value is only $5/2$, below the minimum 3. No report profile can pass. Raising the weak successor's $D_s$ to $1/\delta$ gives $K=3$, enough for the all-low profile. Full credibility of the five units returns at $5/\delta$.
+
+Restore $K=5$. Paying reported losses and passing whenever $k\le 2$ works for public losses. With private losses and no checks, a low type facing two other lows gets zero from truth and gains 1 by claiming high. The optimal rule in~\eqref{eq:main} instead pays as shown in Table~\ref{tab:payments}.
+
+\begin{table}[ht]
+\centering
+\caption{The optimal rule of the example with $K=5$ and no checks.}\label{tab:payments}
+\begin{tabular}{lccccc}
+\toprule
+High count & Probability & Each low & Each high & Bill if passed & Gain if passed \\
+\midrule
+0 & 1 & 5/3 & --- & 5 & 6 \\
+1 & 2/3 & 3/2 & 2 & 5 & 5 \\
+2 & 1/3 & 1 & 2 & 5 & 4 \\
+3 & 0 & --- & --- & --- & 3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At $a=1/2$, passage is certain for $k\le 2$ using the offers of the construction in Section~\ref{sec:main} (each low voter is paid $\ell_i+adX_{k+1}/X_k$). Truthful low payments are $3/2,3/2,1$ in these three layers. Expected welfare is $33/8$. The budget never has to cover six.
+
+\subsection*{Large gains with a bounded unit of account}
+
+For fixed $n$ and bounded gains, arbitrarily large absolute losses are impossible. For growth, replicate one voter with loss 1 or 2 and one beneficiary gaining 3 per district. The private voters hold vetoes, as in Theorem~\ref{thm:main}. The gain lies between $n$ and $2n$, total losses never exceed $2n$, so no bill above $2n$ is ever needed, and all parameters per district are bounded. If $K=(1-\epsilon)n$ for fixed $0<\epsilon<1$, every state is inaccessible. For example, a successor can honor the full amount with probability $(1-\epsilon)/2$ and zero otherwise, in present units.
+
+A stronger separation holds when $K=(1+\beta)n$, $0<p<\beta<1$, $a=1$ and the losses are independent with high probability $p$. The probability that actual losses are affordable tends to one by the law of large numbers. Yet $X_k\le\beta^k$ by decreasing ratios, so
+\begin{equation}\label{eq:growth}
+\frac{W^P}{W^G}\le 2\E_Q\beta^{|S|}=2(1-p+p\beta)^n\longrightarrow 0.
+\end{equation}
+Each finite economy has a strictly positive guarantee. Across unbounded sizes the supremum loss share is one and is never attained in this sequence. In contrast, if $a<(\beta-p)/(1-p)$, all ratios through some layer $(p+\eta)n$ exceed one for small $\eta>0$ (or $a=0$). The retained share then tends to one.
+
+\section{A threshold for checking claims}\label{sec:threshold}
+
+Keep the growing economy of Section~\ref{sec:growth} with $0<p<\beta<1$. A precise boundary separates the two limits. Define $a_*=(\beta-p)/(1-p)$, $\sigma^2=p(1-p)$ and $\gamma=(1-\beta)/[(\beta-p)(1-p)]$.
+
+\begin{theorem}[A threshold for checking claims in large electorates]\label{thm:threshold}
+In the growing economy of Section~\ref{sec:growth} (private vetoes, losses 1 or 2, a beneficiary gaining 3 per district, $K=(1+\beta)n$, $0<p<\beta<1$), with constant $a$, the sharp retained share $1-\Lambda$ converges to
+\begin{equation}\label{eq:threshold}
+\begin{cases}
+1, & a<a_*,\\[0.5ex]
+\dfrac12\left(1+\sqrt{\dfrac{\beta-p}{\beta(1-p)}}\right), & a=a_*,\\[2ex]
+0, & a>a_*.
+\end{cases}
+\end{equation}
+More generally, if $a_n=a_*+u/\sqrt{n}$ for a fixed real $u$ and sufficiently large $n$, the limit is
+\begin{equation}\label{eq:local}
+\E\exp\left[-\frac{\gamma}{2}\left(\sigma Z+\frac{u}{a_*\gamma}\right)_+^2\right],\qquad Z\sim N(0,1).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Write $\phi(t)=(\beta-t)/(1-t)$. For $k\le\beta n$ the recursion of Theorem~\ref{thm:main} gives $X_k=\prod_{j<k}\min\{1,\phi(j/n)/a\}$, and $X_k=0$ for $k>\beta n$. The function $\phi$ is decreasing on $[0,1)$, $\phi(p)=a_*$ and $(\log\phi)'(p)=-\gamma$. Let $J\sim\Bin(n,p)$. Since $g_k=2n-k$, the retained share is $R_n=\E[(2-J/n)X_J]/(2-p)$, and $|R_n-\E X_J|\le\E|J/n-p|/(2-p)\to 0$ because $0\le X_J\le 1$.
+
+(i) $a<a_*$ (including $a=0$). Take $\eta>0$ with $p+\eta<\beta$ and $\phi(p+\eta)>a$. Every multiplier with $j\le(p+\eta)n$ equals one, so $\E X_J\ge\Pr(J\le(p+\eta)n)\to 1$.
+
+(ii) $a>a_*$. Take $\eta>0$ with $\rho=\phi(p-2\eta)/a<1$. On the event $J\ge n(p-\eta)$ the product $X_J$ contains at least $n\eta-2$ factors with $n(p-2\eta)\le j<n(p-\eta)$, each at most $\rho$, or $X_J=0$. Hence $\E X_J\le\rho^{\,n\eta-2}+\Pr(J<n(p-\eta))\to 0$.
+
+(iii) $a_n=a_*+u/\sqrt{n}$. Put $c=u/(a_*\gamma)$ and $y_j=(j-np)/\sqrt{n}$. By Taylor's theorem, uniformly for $|y_j|\le Y$,
+\[
+\log\frac{\phi(j/n)}{a_n}=-\frac{\gamma y_j+u/a_*}{\sqrt{n}}+O_Y\!\left(n^{-1}\right).
+\]
+Fix $\varepsilon>0$. For large $n$ the right side is positive at $y_j=-c-\varepsilon$, so by the monotonicity of $\phi$ every multiplier with $y_j\le -c-\varepsilon$ equals one. For $k=np+z\sqrt{n}$ with $|z|\le Y$ the remaining $O(\sqrt{n})$ factors give a Riemann sum with mesh $1/\sqrt{n}$, and
+\[
+\log X_k\longrightarrow-\int_{-\infty}^{z}[\gamma y+u/a_*]_+\,dy=-\frac{\gamma}{2}\,(z+c)_+^2
+\]
+uniformly on $|z|\le Y$. Let $\Psi(z)=\exp(-\frac{\gamma}{2}(z+c)_+^2)$, continuous with values in $[0,1]$, and $Z_n=(J-np)/\sqrt{n}$, which converges in law to $\sigma Z$ and satisfies $\Pr(|Z_n|>Y)\le\sigma^2/Y^2$. Then
+\[
+|\E X_J-\E\Psi(Z_n)|\le\sup_{|z|\le Y}|X_{np+z\sqrt{n}}-\Psi(z)|+2\sigma^2/Y^2,
+\]
+and $\E\Psi(Z_n)\to\E\Psi(\sigma Z)$. Letting $n\to\infty$ and then $Y\to\infty$ gives~\eqref{eq:local}. At $u=0$, with $\varphi$ the standard normal density,
+$\E\Psi(\sigma Z)=\frac12+\int_0^\infty e^{-\gamma\sigma^2z^2/2}\varphi(z)\,dz=\frac12+\frac12(1+\gamma\sigma^2)^{-1/2}$, and $1+\gamma\sigma^2=\beta(1-p)/(\beta-p)$, which is the middle case of~\eqref{eq:threshold}. The other two cases of~\eqref{eq:threshold} are (i) and (ii).
+\end{proof}
+
+\paragraph{Example.} With $p=1/4$ and $\beta=1/2$, the critical false-claim pass rate is $1/3$. At that rate the limiting share of gains retained is approximately $0.9082$. A fixed increase above it drives the limiting share to zero.
+
+\section{When a losing voter can be outvoted}\label{sec:quota}
+
+Consider $q$ of $n$ private voters, $1\le q<n$, no public chamber, common losses $\ell$, $h=\ell+d$, and no tests. Write $m=n-q$. Assume $g_k=G-n\ell-kd>0$.
+
+\begin{lemma}[The independent prior is worst for quota votes]\label{lem:quotaprior}
+In the quota model without checks, with $g_k>0$ for all $k$ and any budget, the smallest value over priors $P$ in~\eqref{eq:priors} of $\max_{x\in X}\sum_SP_Sg_Sx_S/\sum_SP_Sg_S$ is attained at $P=Q$.
+\end{lemma}
+
+\begin{proof}
+Let $Y_i(\theta)=\sum_Ay_{\theta Ai}$. For $i\notin S$, condition~\eqref{eq:ic} with $a=1$ and $[\,\cdot\,]_+\ge\cdot$ gives $Y_i(S)-\ell x_S\ge Y_i(Si)-\ell x_{Si}$ for the low type and $Y_i(Si)-hx_{Si}\ge Y_i(S)-hx_S$ for the high type: with no tests each type can mimic the other and reproduce its ballot. Adding, $d(x_S-x_{Si})\ge 0$. The feasible set is convex and invariant under relabeling and $Q$ is exchangeable, so some $Q$-optimal rule $x^*$ is symmetric, and its layer values $x^*_k$ are nonincreasing. For $P$ in~\eqref{eq:priors} the covariance identity of Section~\ref{sec:worst}, which uses nothing about the layer vector except that it is nonincreasing, shows that the share of $x^*$ at $P$ is at least its share at $Q$.
+\end{proof}
+
+This argument extends to voting rules symmetric in private voters with any additional public chamber.
+
+\begin{theorem}[Quota votes without tests]\label{thm:quota}
+Let $K=q\ell+r$, $0\le r<\min\{\ell,d\}$. Then $x_k=0$ for $k>m$. For $0\le k<m$ set $\alpha_k=(m-k)/(n-k)$ and $\Delta_k=x_{k+1}-\alpha_kx_k$. Define
+\[
+u_0=v_m=0,\qquad u_{k+1}=h[\Delta_k]_+,\qquad v_k=\max\{d\Delta_k,-\ell\Delta_k\}.
+\]
+A symmetric adoption rule is feasible iff $0\le x_k\le 1$ and
+\begin{equation}\label{eq:quota}
+ku_k+(n-k)v_k\le rx_k,\qquad k=0,\dots,m.
+\end{equation}
+The sharp loss is one minus the maximum of $\sum_k B_kg_kx_k/\sum_k B_kg_k$ subject to these inequalities. This program grows linearly in $n$.
+\end{theorem}
+
+\begin{proof}
+Fix a symmetric rule with layer probabilities $x_k$. Averaging a mechanism that implements it over all relabelings of the private voters gives another one (the constraints of Theorem~\ref{thm:test} are linear and invariant under relabeling, and $x$ is unchanged), so masses and transfers may be taken symmetric.
+
+\emph{Labels.} If $|S|=k>m$, every winning set contains a high voter, so a label with positive mass would need $K\ge(q-1)\ell+h=q\ell+d$, impossible since $r<d$; hence $x_k=0$. If $k\le m$, a label with $q+1$ or more members costs at least $(q+1)\ell>K$ (as $r<\ell$) and a label with a high member costs at least $q\ell+d>K$. So every label with positive mass consists of exactly $q$ low voters, and each of its members is decisive.
+
+\emph{Notation.} At layer $k\le m$ each low voter lies in labels of total mass $qx_k/(n-k)$ and outside labels of mass $\alpha_kx_k$. Let $U_k$ be the transfer moment $\sum_Ay_{SAi}$ of a high voter and $q\ell x_k/(n-k)+V_k$ that of a low voter. By~\eqref{eq:masses}, $U_k\ge 0$, $V_k\ge 0$ and $kU_k+(n-k)V_k\le rx_k$.
+
+\emph{Necessity.} A low voter at $S$ with $|S|=k<m$ who reports high reaches $Si$, where it is in no label, so~\eqref{eq:ic} reads $q\ell x_k/(n-k)+V_k-\ell x_k\ge U_{k+1}-\ell x_{k+1}$, that is $V_k-\ell\alpha_kx_k\ge U_{k+1}-\ell x_{k+1}$. A high voter at $Si$ who reports low reaches $S$, where the right side of~\eqref{eq:ic} is $\sum_{A\ni i}[y_{SAi}-hm_{SA}]_++\sum_{A\not\ni i}(y_{SAi}-hm_{SA})\ge -h\alpha_kx_k$; so $U_{k+1}-hx_{k+1}\ge -h\alpha_kx_k$. With $U_{k+1}\ge 0$ this gives $U_{k+1}\ge h[\Delta_k]_+=u_{k+1}$, and then $V_k\ge u_{k+1}-\ell\Delta_k=\max\{d\Delta_k,-\ell\Delta_k\}=v_k$. Together with $V_m\ge 0=v_m$, $u_0=0$ and the budget inequality this proves~\eqref{eq:quota}.
+
+\emph{Sufficiency.} Let $0\le x_k\le 1$, $x_k=0$ for $k>m$, and~\eqref{eq:quota} hold. At a reported layer $k\le m$ with $x_k>0$, propose with probability $x_k$; choose $q$ reported low voters uniformly; offer each chosen voter $\ell+(n-k)v_k/(qx_k)$, each reported high voter $u_k/x_k$, everyone else zero; cancel otherwise. By~\eqref{eq:quota} the bill is at most $q\ell+r=K$, a chosen voter's extra is at most $r<\min\{\ell,d\}$, and a high voter's offer is at most $r/k<h$. Under truth exactly the $q$ chosen voters vote yes and the proposal passes. A low voter's truthful payoff is $v_k-\ell\alpha_kx_k$; if it reports high it is never chosen and its vote cannot change the outcome, so it gets $u_{k+1}-\ell x_{k+1}=v_k-\ell\alpha_kx_k$ (both sides are zero when $k=m$). A high voter at layer $k+1$ gets $u_{k+1}-hx_{k+1}$; if it reports low it is chosen with probability $q/(n-k)$, is then offered less than $h$ and vetoes, and otherwise bears $h$, so it gets $-h\alpha_kx_k\le u_{k+1}-hx_{k+1}$. For reported layers above $m$ nothing passes. No ballot deviation by a truthful voter helps. Hence $x$ is implementable.
+
+By Lemma~\ref{lem:quotaprior} the independent prior is the worst prior in~\eqref{eq:priors}, and symmetric rules are optimal against it, which gives the stated sharp loss.
+\end{proof}
+
+\paragraph{Why two report constraints survive.} An omitted low voter may prefer reporting high if that makes rejection more likely. A high voter may prefer to masquerade as a supporter and then veto. Those two incentives put a price on changes in passage probability in either direction. Only paying the reported costs of a minimum coalition misses both effects.
+
+\section{Explicit solutions for quota votes}\label{sec:quotasol}
+
+Let $b_k=\binom{m}{k}/\binom{n}{k}$ for $0\le k\le m$, and put $f_k=x_k/b_k$. Since $b_{k+1}=\alpha_kb_k$, \eqref{eq:quota} becomes
+\begin{equation}\label{eq:quotaf}
+kh[f_k-f_{k-1}]_++(m-k)\max\{d(f_{k+1}-f_k),\ell(f_k-f_{k+1})\}\le rf_k,
+\end{equation}
+omitting boundary terms. Replacing $f_k$ by its running maximum preserves feasibility. At a record, a positive incoming increase only shrinks, and a decline to the next value becomes zero. Below a record the incoming term vanishes and the outgoing increase cannot grow. The right side weakly increases and $b_k$ decreases, preserving the caps. Also~\eqref{eq:quota} implies $x_{k+1}\le(\alpha_k+r/[(n-k)d])x_k\le x_k$. Hence a positive optimum scales to $f_0=1$ and may be taken nondecreasing.
+
+\paragraph{No slack.} If $r=0$, \eqref{eq:quotaf} forces a constant $f$. The optimum $x_k=b_k$ is achieved by drawing $q$ voters uniformly and proceeding only when all selected voters report low. Give each selected voter $\ell$. For one possible dissenter ($m=1$) and general slack in~\eqref{eq:quota}, $f_1\le\min(1+r/d,h/(h-r))=h/(h-r)$, attained. Hence $x_1=h/[n(h-r)]$.
+
+\paragraph{Two possible dissenters.} For $m=2$ define
+\[
+A=\min\{1+r/(2d),h/(h-r)\},\qquad T=(1-r/(2h))^{-1},\qquad M=\min\{A,h/(\ell-r+dT)\}.
+\]
+Equation~\eqref{eq:quotaf} reduces to $1\le f_1\le A$ and
+\[
+f_1\le f_2\le\min\{Tf_1,\ (h-(\ell-r)f_1)/d\}.
+\]
+The minimum with $A$ in $M$ is never active, so $M=h/(\ell-r+dT)$. These inequalities suffice, since they imply decreasing $x$ and $x_0=1$. Maximize $f_2$ for a given $f_1$. The variable objective after removing common positive factors is $2p(1-p)g_1f_1+p^2g_2f_2$. It increases to the intersection, then its slope has the sign of $2(1-p)g_1d-pg_2(\ell-r)$. Choose $f_1=A$ for a nonnegative sign and $M$ otherwise. Thus even with all gains positive there can be a real tradeoff between two affordable layers.
+
+\paragraph{An extra supporter.} Suppose $d>(n-q)\ell$ and $K=n\ell$. Offering $\ell$ to everyone passes precisely for $k\le m$, the fiscal upper bound. With $m=1$ and $d>\ell$, as $K$ approaches $n\ell$ from below, $x_1$ approaches $h/[n(h-\ell)]<1$ and then jumps to one. A single voter can no longer block passage by changing an all-low ballot. For general quota computations, labels of size $q$ and $q+1$ suffice in~\eqref{eq:masses}. Whenever more than $q$ support, retain any $q+1$ to certify that nobody can block unilaterally.
+
+\subsection*{A switch in the optimal vote}
+
+With $n=4$, $q=2$, $\ell=2$, $d=1$, $K=9/2$ and $G=14$, the two candidates tie at $p=5/8$. At $p=1/2$ the optimal triple $(x_0,x_1,x_2)$ is $(1,3/5,1/5)$. At $p=3/4$ it changes to $(1,11/19,4/19)$. The second rule passes fewer proposals with one high claim and more with two. This is also a counterexample to extending the simultaneous layer maxima of the veto problem to every quota.
+
+\section{How much intervention is enough?}\label{sec:intervention}
+
+\begin{proposition}[Minimum credible budget for a reliability target]\label{prop:target}
+In the environment of Theorem~\ref{thm:main}, require certain adoption whenever at most $t$ losses are high, with no requirement elsewhere, and let $\underline{K}=C_0+\sum_i\ell_i$. The minimum credible budget is
+\begin{equation}\label{eq:target}
+K_t=\underline{K}+d\begin{cases}
+0, & t=0,\\
+\max\{t,\ t-1+a(n-t+1)\}, & 1\le t\le n.
+\end{cases}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+At layer $t$, covering actual losses is necessary, so $b\ge t$. At every $k<t$, \eqref{eq:layers} with $\bar x_k=\bar x_{k+1}=1$ requires $b\ge k+a(n-k)$, whose largest value occurs at $k=t-1$ since $a\le 1$. Conversely, set $x_k=\one\{k\le t\}$ and use the offers in Section~\ref{sec:main}: they cost $\underline{K}+kd+(n-k)ad$ at layers $k<t$ and $\underline{K}+td$ at layer $t$, so both bounds are attained. This proves~\eqref{eq:target} for all admissible rules.
+\end{proof}
+
+For a fully specified, possibly asymmetric target, use \eqref{eq:rents}--\eqref{eq:budget} instead. The largest required payment divided by $x_S$ over positive masses is the exact capacity, provided zero-mass rows and all edge conditions hold. Otherwise the target is impossible at any finite capacity.
+
+\subsection*{Separate instruments}
+
+Let $J=[K_t-K]_+$. Vary one instrument at a time. Its threshold $c^*$ is the infimum of the nonnegative increments that make the target feasible. Resource costs are distinct from units of legal authority or inspection intensity.
+
+\paragraph{Escrow and public votes.} The minimum added escrow is $J$. A change of public coalition reducing $C_0$ by at least $J$ suffices, if permitted. With fixed $K$ and $t\ge 1$, information alone works only when $b\ge t$. In that case the required reduction of the false pass probability is \mbox{$[a-(b-t+1)/(n-t+1)]_+$}. For $t=0$ information has no effect.
+
+\paragraph{Fiscal capacity and enforcement.} For a uniform increase $z$ in one future limit $L_s$, use $L_s=B_s$ for fiscal support, $D_s$ for enforcing payment, or $R_s+F_s$ for raising the cost of reversal. Denote by $M_s$ the minimum of the other two. The exact threshold is the least $z\ge 0$ with
+\begin{equation}\label{eq:instrument}
+\delta\sum_s\pi_s\bigl([\min(L_s+z,M_s)]_+-H_s\bigr)\ge J.
+\end{equation}
+The left side is continuous, nondecreasing and piecewise linear. Scan its breakpoints and interpolate, returning infinity if the final plateau falls short. Escrow and a higher default penalty differ even with the same headline amount.
+
+\paragraph{One common cost unit.} Fix nonnegative unit prices for increasing each limit and escrow (fiscal limits $B_s$ are nonnegative), and reducing $a$ down to zero. Minimize total cost subject to~\eqref{eq:target} with the new parameters. For each state split on $R_s+F_s$ after adjustment being nonnegative or nonpositive. In the first case use an auxiliary capacity between zero and all three limits. In the second use zero. Require total capacity to exceed or equal both affine bounds in~\eqref{eq:target}. Each sign pattern is a linear program. Enumerate permitted voting rules and sign patterns and take the cheapest feasible solution. Every feasible finite minimum is attained by linear programming. Without prices the instruments have no intrinsic cost ranking.
+
+\section{Better information can stop a vote}\label{sec:information}
+
+\begin{proposition}[Compulsory checks under a quota]\label{prop:checks}
+Take the quota setting of Section~\ref{sec:quota}: $q$ of $n$ private voters, $1\le q<n$, common losses $\ell$ and $h=\ell+d$, no public chamber, and budget $K=q\ell$. Require a fixed set $I$ of voters to undergo a one-sided check: a false high claim by a low member $i$ of $I$ passes with probability $a_i<1$ and otherwise cancels the vote; a false low claim always passes; voters outside $I$ have $a_i=1$. Some report profile has a positive passage probability if and only if $|I|\le q$. If $|I|\le q$, the maximum expected gain under the independent prior equals the maximum without checks, $\sum_{k=0}^{m}B_kg_k\binom{m}{k}/\binom{n}{k}$ with $m=n-q$.
+\end{proposition}
+
+\begin{proof}
+Exactly $q$ low voters must receive $\ell$ each, with zero for all others. For low $i$ at $S$, write $e_i(S)$ for the mass of adopted proposals omitting $i$. Truth gives $-\ell e_i(S)$. Claiming high yields $-a_i\ell x_{Si}$. A high type claiming low vetoes if selected, otherwise bears the loss. Thus
+\[
+x_{Si}\le e_i(S)\le a_ix_{Si}.
+\]
+Every tested voter must be low and funded whenever the proposal passes. More than $q$ such voters is impossible. Conversely pick $q$ names containing $I$, fund each at $\ell$ and propose only if all chosen names report low. Chosen high types can veto a false low claim. Unchosen voters cannot use a check to force cancellation. These choices satisfy all incentives.
+
+Every edge has $e_i(S)=x_{Si}$, even if both vanish. Sum over low $i$ to obtain
+\[
+\sum_{i\notin S}x_{Si}=(n-q-|S|)x_S
+\]
+on affordable layers. Averaging gives $\bar x_k=x_\varnothing\binom{m}{k}/\binom{n}{k}$. The fixed coalition attains $x_\varnothing=1$. This gives the claimed value.
+\end{proof}
+
+The reason is the remedy for a failed check. An uncompensated dissenter can exploit automatic cancellation by filing an inflated claim. If inspections are optional, the designer can preserve the previous mechanism. A constitutional obligation to use them can close the entire feasible set except for the status quo.
+
+\subsection*{Choosing a static institution}
+
+Keep the electorate, endowments, constitutional vetoes and legally allowed changes fixed. Let a finite menu list permitted coalitions or voting rules, public disclosure partitions, verification technologies, fiscal schedules and commitment devices, with real setup costs. A public signal is exogenous and arrives before claims. Apply \eqref{eq:masses}--\eqref{eq:ic} within each signal's type domain, restricting deviations to admissible claims and using the corresponding posterior. A partition of independent individual evidence sets gives product domains. The result here uses product domains.
+
+For each option maximize expected gains by its linear program, average over signals, deduct the setup cost and choose a maximizing option, including doing nothing. This constructs an optimal institution for the menu. If changing compensation alone is permitted, all improvements requiring a new voting rule lie outside that comparison. Equation~\eqref{eq:target} also handles continuous choices for a specified reliability target.
+
+\section{Who chooses the next reform?}\label{sec:dynamics}
+
+Use finitely many public states $s$ with fresh short-lived voters. Each state lists the current environment, agenda setter $j(s)$, fiscal capacity, inherited policy and political preferences. An adopted reform and its realized successor can change all these components. Each period's bill is settled separately under~\eqref{eq:capacity} with no competing claims on next period's resources. The payment executive has precisely the full payoff comparison in Section~\ref{sec:promise}, including any continuation effects. Its state law given a reform is independent of hidden losses. Political parties are long lived. The party selecting the agenda cannot override the ballot. Voters care only about their own period and promised bill. This restriction makes the local implementation test valid. The successor's payoffs $R_s$, $D_s$ and $F_s$ in~\eqref{eq:capacity}, which may include the successor's own continuation effects, are primitives of each state: they do not depend on the agenda equilibrium. Hence each local set $A^d_s$ below is fixed before the agenda game is played.
+
+Before private information is drawn, the controlling party chooses a local mechanism or status quo. Fix a constitution $d$ from a finite menu. Let $A^d_s$ be the convex hull of the feasible local polytopes projected onto actual outcome probabilities by profile and agenda, allowing public lotteries over agendas. Artificial supporter labels and auxiliary variables never enter payoffs or transitions. A branch specifies party payoffs $r_j$, citizen welfare $w$ and transition probabilities $\Pi_{ss'}$ as affine functions of the local outcome masses. For instance $\Pi_s=\sum_\theta P_\theta[x_\theta T^1_{s,\theta}+(1-x_\theta)T^0_{s,\theta}]$, where $T^1_{s,\theta}$ and $T^0_{s,\theta}$ give the distribution over next environments after adoption and after rejection. All objectives are bounded. The welfare criterion sums the flows to successive cohorts from date zero, discounted at $\delta$. A stationary political equilibrium is a profile in which the controller of each state chooses a mixture $\sigma_s$ over the vertices of the local set that depends only on the state, no party can raise its expected discounted payoff from any state by choosing, at any history at which it controls the agenda, any other local choice, and within each period voters and the successor play as in Sections~\ref{sec:promise} and~\ref{sec:test}.
+
+\begin{theorem}[Stationary political equilibrium]\label{thm:dynamic}
+Write $A_s$ for the finite set of vertices of $A^d_s$. A stationary political equilibrium exists. Its complete outcome test is to choose $\sigma_s\in\Delta(A_s)$, use bars for expectations over $\sigma_s$, and solve
+\begin{equation}\label{eq:bellman}
+\begin{aligned}
+V_j(s)&=\bar r_j(s)+\delta\bar \Pi_sV_j && \text{for all parties }j,\\
+V_{j(s)}(s)&\ge r_{j(s)}(s,v)+\delta \Pi_s(v)V_{j(s)} && (v\in A_s),\\
+Z(s)&=\bar w(s)+\delta\bar \Pi_sZ.
+\end{aligned}
+\end{equation}
+For each constitution, both extremal values of $Z(s_0)$ over these solutions are attained. Maximizing either extremum less the constitution's date-zero cost over the menu gives the optimal institution under favorable or adverse selection of stationary agenda equilibria. Voter and successor selection remains as in Section~\ref{sec:test}.
+\end{theorem}
+
+\begin{proof}
+Every local choice is a mixture of vertices and its payoffs and transitions are preserved by that mixture. Given a stationary profile, discounting makes each value unique and continuous by the uniformly convergent series $\sum_{t\ge 0}\delta^t\bar \Pi^t\bar r$. At each state take the simplex over maximizing vertices for the controller using those continuation values. This correspondence on a product of finite simplexes has nonempty compact convex values and a closed graph by continuity. Kakutani gives a fixed point. The inequalities hold there. Conversely~\eqref{eq:bellman} forces equality for all played vertices. By the one-shot deviation principle, iterating the inequalities over any history-dependent deviation and bounding the tail by a constant times $\delta^t$ proves optimality in every state. The solution set is closed and bounded by the payoff bounds divided by $1-\delta$. Compactness gives both extremes. For rational inputs, \eqref{eq:bellman} is a finite polynomial test and quantifier elimination over the reals is an exact, potentially expensive algorithm.
+\end{proof}
+
+\section{When a costly first step is necessary}\label{sec:reach}
+
+\paragraph{A path test.} For a fixed equilibrium draw an edge $s\to s'$ whenever $\bar \Pi_{ss'}>0$. A target is reached with positive probability iff a finite directed path exists, since products along such a path are positive. For a target set made absorbing on first entry, reaching it almost surely is equivalent to absence of a reachable closed communicating class outside it. In a finite chain every state outside the closed classes has a positive-probability path into one. Taking a common length bound and a minimum positive path probability gives a geometric upper bound on the probability of avoiding all such classes.
+
+Closed classes below the target are traps. An edge with no return path is irreversible. A return to a prior policy along a positive-probability path is a possible reversal. An improving chain that enters a closed class with a permanently expanded menu can sustain its own political gains. To test whether an inefficient intermediate step is unavoidable, split edges by realized action, remove negative-flow reform edges and check reachability again. Efficiency here means current net social gain relative to staying put, excluding continuation. For an across-equilibrium claim enumerate support patterns satisfying~\eqref{eq:bellman} and test each graph separately. Combining edges from incompatible equilibria can invent a path.
+
+\subsection*{A change in power with a strict sequencing result}
+
+Let $\delta=4/5$, two fresh veto voters lose 1 or 2 independently with equal chances, and states be $s,t,g$. Staying at $s$ or $t$ yields zero and repeats the state. In $g$ the policy is permanent and generates 4 per period. At $s$ party~1 controls the agenda. Direct reform to $g$ has gross benefit 8 and $K=1$, so even the cheapest vote fails. A bridge to $t$ has $K=4$ and gross benefit 1. It costs society 2 on average and has negative flow in every realization. At $t$ party~2 controls a final reform with $K=4$ and gross benefit 8, worth 5 on average, moving to $g$. Capacities can all be realized with escrow. The direct reform's lower limit is reform-specific.
+
+Suppose both parties value citizen welfare. Then $Z_g=20$, $Z_t=5+(4/5)20=21$ and $Z_s=-2+(4/5)21=74/5$. Passage in every profile maximizes value: the Bellman margins of passing over staying are $26/5$, $21/5$, $21/5$, $16/5$ at $t$ and $99/25$, $74/25$, $74/25$, $49/25$ at $s$ (\prog{institutions/sequencing_examples.py}). Even the most costly bridge realization yields $-3+(4/5)21>(4/5)(74/5)$. All successful paths require the negative bridge. If the direct route also has $K=4$, it yields 21 immediately and dominates sequencing. If party~2 instead gets $-1$ on passage and zero in $g$ and while waiting, it blocks the final step forever. Party~1, valuing citizens, then stays at $s$. With a constitutional option that assigns $t$ to the welfare-oriented party, paying a date-zero cost below $74/5$ restores the chain and is optimal among these two designs.
+
+\paragraph{Exposure to reversal.} Take two veto voters, each with low loss 1, incurred only if the successor retains the policy. Use two equiprobable successors, $R=(5,-1)$, $D=(3,0)$, $B=(2,0)$ and no escrow. With $F=0$ only the first retains and $K=\delta$, covering two low losses of expected present value $\delta/2$ each. Raising both $F$ to 2 forces both to retain, while $K=\delta$ still. Required consent now costs $2\delta$. Mandatory durability can eliminate adoption when it increases exposed losses.
+
+\section{Relation to earlier work}\label{sec:earlier}
+
+\subsection*{The bargaining and public finance benchmarks}
+
+Coase (1960) argues through examples that defined rights and costless transactions allow value-increasing rearrangements, and that search, negotiation and policing agreements can consume the gains. The institutions in \eqref{eq:capacity}--\eqref{eq:ic} give particular reasons why offers cannot be executed or trusted. Coase's examples supply no voting equivalence.
+
+Myerson and Satterthwaite (1983), Theorem~1, characterize feasible bilateral trade rules by interim monotonicity and an expected virtual-surplus inequality under independent values, Bayesian incentives and interim participation. Their Corollary~1 rules out efficient trade with overlapping interval interiors under the paper's density conditions, and their Theorem~3 and p.~279 give the minimum expected broker subsidy. Here a treasury can cover a deficit, but must meet each realized bill, and a deviator can change a subsequent ballot. Equation~\eqref{eq:target} prices that different guarantee.
+
+The Groves mechanisms characterized by Green and Laffont (1977) cannot in general balance the budget (Green and Laffont 1979; Walker 1980). The following standard illustration shows why. With binary project valuations $v_i$, Groves transfers and exact balance require
+\[
+\sum_i h_i(v_{-i})=-(n-1)\max\Bigl\{0,\sum_i v_i\Bigr\}.
+\]
+On $\{1,-n\}^n$ for $n\ge 2$, the alternating difference over every coordinate kills each left term. Only the all-ones corner contributes on the right. This contradiction uses a rich domain. In our model the treasury bears the cost and the design may forgo efficiency.
+
+Fern\'andez and Rodrik (1991) show that uncertainty about who will gain can block a reform ex ante even when it would receive adequate political support once adopted; Ciccone (2004) comments on their result. Here voters already know their own losses at the vote. Strategic inflation of claims and the government's willingness to honor them are separately testable.
+
+\subsection*{Verification of claims}
+
+Our test of claims, in which a false claim passes with probability $a_i(c_i,r_i)$ and otherwise returns the voter to the outside option, is the reduced form of probabilistic verification of Ball and Kattwinkel (2025): their constraints bound the payoff of a truthful type below by the probability that a false report passes times the value of that report, with the option to walk away. Green and Laffont (1986) introduced partially verifiable information. What Theorem~\ref{thm:test} adds is the distinction between decisive and outvoted deviators, with a positive part only for decisive ones, under an arbitrary monotone voting rule and a credible budget that binds on every realized bill. In collective decisions without transfers, Erlanson and Kleiner (2020) study costly verification; Ben-Porath, Dekel and Lipman (2014) and Mylovanov and Zapechelnyuk (2017) study allocation with costly verification and with limited penalties. There verification is a tool the designer may use; we did not find an earlier statement of the result of Proposition~\ref{prop:checks}, that compulsory checks can close the feasible set under a quota.
+
+\subsection*{Private losses, compensation and the size of the electorate}
+
+Rob (1989) studies settlements between a firm and residents with private damages. Mitchell and Moro (2006), in Proposition~1 and Appendix~A, Claim~1, of their manuscript of 1 March 2006, obtain a cutoff policy with a single transfer to privately informed losers; equal policy outcomes require equal transfers in that setting. Brusco and Hopenhayn (2007) study the elimination of an inefficient regulation that needs unanimous approval when firms' costs are private, through a mechanism of subsidies and exit dates; under full commitment some inefficient firms remain active and are subsidized. In their revision of December 2006, Proposition~1 under Assumption~1 gives a policy of a lump sum, a per-unit subsidy and an excise tax. Their commitment and time-consistency discussion is directly relevant. Dewatripont and Roland (1992) study a reform-minded government facing a privately informed group under unanimity or majority rule, and explain gradualism by adverse selection and time consistency; this is the closest precedent for the quota model of Section~\ref{sec:quota}. Jain and Mukand (2003) study redistributive promises and the adoption of economic reform. Jain and Majumdar (2026) study how special interest groups and a limited capacity of the state to tax and transfer affect the compensation of losers and the political support for reform: when voters expect the government to steer compensation to its supporters or to special interests, efficiency-enhancing reforms may lack popular support, above all where state capacity is low. In our model the limit on compensation is instead a credible budget, made of escrow and of the bills a successor government would rather honor than default on or reverse, the authority commits to its rule, and the obstacle studied is the voters' private information about their own losses. Rubinchik-Pessach and Wang (2005) show that good reforms can be blocked by private information about transition costs when transfers are limited. Compensation of the losers from trade liberalization is studied by Feenstra and Lewis (1994) and Davidson and Matusz (2006). Joint consent, compensation and information constraints thus have substantial precedents; we did not find an earlier treatment that combines binary private losses, probabilistic checks and a credible budget that binds on every realized bill.
+
+Haghpanah, Kuvalekar and Lipnowski (2024) show that, when owners share payments in fixed proportions, the optimal purchase from a group trades exactly when the buyer's value exceeds a weighted average of the sellers' virtual costs. Sarkar (2025) characterizes strategyproof, individually rational and budget-balanced mechanisms for assembly, and Kuzmics and Steg (2017) study dominant-strategy public good mechanisms with a balanced budget. The present lottery permits unequal conditional compensation. The quota model also allows unavoidable losses for nontrading dissenters.
+
+Mailath and Postlewaite (1990) show that under unanimity and independent private values the probability of efficient provision tends to zero as the group grows, even in an example in which efficiency is commonly known; Hellwig (2003) studies public-good provision with many participants. Bierbrauer and Winkelmann (2020) instead grow the bundle of public projects: in their revision of 27 May 2019, Proposition~2 gives convergence of full provision to one, and their Theorem~1 gives second-best optimality under symmetry, log-concavity, full interval support and their Assumption~1. Brooks and Du (2023) study proportional cost sharing and guarantees that are robust to information structures with interdependent values. Here agents know private losses, the prior set limits conditional odds and the fiscal constraint applies to each proposed bill. The threshold of Theorem~\ref{thm:threshold} is shown for one growing economy.
+
+Singer (2010), in Theorem~3.2 of the arXiv version, gives a factor of two for symmetric submodular valuations in budget-feasible procurement, in which the buyer can choose a subset of sellers. Robust mechanism design usually fixes the marginal distributions and lets the correlation vary (Carroll 2017), and worst cases there are typically correlated; we did not find the class~\eqref{eq:priors} of bounds on conditional odds, under which the independent prior is worst, in that literature. The quantity in~\eqref{eq:main} is the fraction of full-information social gains forgone on one collective decision. What this paper adds is the exact finite recursion with a matching correlated-prior class, the verification boundary and its local limiting law, and the quota reduction. The familiar qualitative failure of bargaining alone supplies none of these formulas.
+
+\subsection*{Standard tools}
+
+The change of variables in the proof of Theorem~\ref{thm:program} is the transformation of Charnes and Cooper (1962) for linear-fractional programs, and the two-point extreme distributions behind~\eqref{eq:mean} are a standard fact of moment problems. The existence part of Theorem~\ref{thm:dynamic} is the existence of stationary equilibria in finite discounted stochastic games (Fink 1964), combined with the one-shot deviation principle. The interval test~\eqref{eq:interval} is the monotonicity and envelope argument of Myerson (1981) and Mookherjee and Reichelstein (1992), with the budget imposed on every realized bill. Pricing a target by minimal payments, as in~\eqref{eq:target}, is the idea of $k$-implementation: Monderer and Tennenholtz (2004), Theorem~1, price a singleton in a finite complete-information game through the sum of maximal unilateral gains. Their reliable outside payer may promise off-target rewards. Here every offer, including after a false claim, must be credible and affordable, and~\eqref{eq:target} prices a whole set of type profiles.
+
+\subsection*{Commitment, institutions and power}
+
+Claussen (2002) studies the dynamic consistency of reform and compensation schemes, with compensation that decreases over time and rises sharply in the last period of the losers' influence. Section~\ref{sec:reach} supplies a different mechanism through changes in who bears a loss on retention.
+
+Acemoglu (2003) relates the failure of a political Coase theorem to social conflict and the limits of commitment. Acemoglu, Golosov and Tsyvinski (2010), Theorems~1--3 under their Assumptions~1--3, give truthful revelation on the equilibrium path, a program for the best sustainable mechanism, and a separation result. Those results already combine private incentives with government credibility. Our successor test is simpler. It enables exact conditional bills and a quota-specific welfare calculation.
+
+Aghion and Bolton (2003) show that majority rule can be preferred to unanimity when compensating transfers are costly. Caselli and Gennaioli (2008) show that, when a market for corporate control exists, financial reform compensates incumbents and meets less political opposition than deregulation, so that it can be used in the short run to open the way for later deregulation. Acemoglu, Egorov and Sonin (2012, 2015) study the dynamics and stability of constitutions, coalitions and clubs and political economy in a changing world. Section~\ref{sec:dynamics} instead inserts the local voting problem into a finite game with changing controllers. Its conclusion concerns computable stationary values, with no general convergence claim. Efficient policies can be rejected because they change future political power (Besley and Coate 1998; Acemoglu and Robinson 2000). Reforms can be sequenced to build constituencies (Dewatripont and Roland 1995), while Martinelli and Tommasi (1997) argue that when governments cannot precommit and interest groups hold vetoes, only far-reaching reforms can succeed. The example of Section~\ref{sec:reach}, in which every path to the efficient state passes through a step with negative current gains, shows these forces in the present setting.
+
+Aghion, Alesina and Trebbi (2004) study endogenous political institutions. In our model the public chamber cost $C_0$ is the cost of buying a cheapest coalition with observable losses; the private quota problem adds incentives for report and ballot deviations when a dissenter can lose even after voting no.
+
+\subsection*{The series}
+
+This text is Paper~I of the series ``The Limits of Economic Policy'' (\url{https://github.com/tatashbar/limits-of-economic-reform}). Paper~II (\url{https://github.com/tatashbar/limits-of-rational-expectations}) asks how far small errors in agents' conditional probabilities can move the equilibria of an economy and gives attainable bounds over a class of economies; where this text bounds what a reform can achieve when voters' losses are private, Paper~II bounds the effect of misspecified beliefs. Paper~III (\url{https://github.com/tatashbar/limits-of-policy-counterfactuals}) asks how far the prediction of an untried policy can be pinned down by exact data on the policies that have been tried, and gives the exact set of predictions and the least cost of the information that guarantees a prediction tolerance. In all three texts the bounds hold over a class of economies and are attained within it.
+
+\section{What is proved and what remains open}\label{sec:open}
+
+The results concern feasible reform, welfare losses, institutional choice, transitions and minimum intervention. They hold for the stated mechanism class, for a selected truthful equilibrium with incentive constraints that hold for every profile of the other voters' types, and for the narrower environments used for closed formulas: the recursion of Theorem~\ref{thm:main} needs a common gap between high and low losses and a common test, and without the common gap the independent prior need not be worst (Remark~\ref{rem:gaps}). In Table~\ref{tab:open}, ``solved under the stated restrictions'' means a proof under these restrictions; ``partly solved'' signals a broader design or transition problem that the proof leaves open.
+
+\begin{table}[ht]
+\centering
+\caption{What is proved and what remains open.}\label{tab:open}
+\small
+\begin{tabular}{p{0.17\linewidth}p{0.38\linewidth}p{0.37\linewidth}}
+\toprule
+\raggedright Question and status & \raggedright Strongest result and where it is proved & \raggedright Gap and next step \tabularnewline
+\midrule
+\raggedright Feasible reform\par\emph{solved under the stated restrictions} & \raggedright Sections~\ref{sec:promise}--\ref{sec:vetoes} give necessary and sufficient inequalities, explicit offers, votes and successor actions. Appendix~B allows interval losses with vetoes. & \raggedright A truthful equilibrium is selected. Test coalition deviations and seek implementation in all equilibria under a stated ballot refinement. \tabularnewline
+\addlinespace
+\raggedright Welfare losses\par\emph{solved under the stated restrictions} & \raggedright Sections~\ref{sec:sharp}--\ref{sec:quotasol} give a sharp program, three regions, matching priors, an explicit recursion for a common gap and a common test, and a sharp threshold for the rate at which inflated claims pass, in one growing economy. Appendix~C gives a dual certificate. & \raggedright The class restricts conditional odds. Seek the worst prior for unequal gaps and a closed formula at higher quota budgets with heterogeneous losses and strategic evidence. \tabularnewline
+\addlinespace
+\raggedright Institutional choice\par\emph{partly solved} & \raggedright Sections~\ref{sec:information}--\ref{sec:reach} and Appendix~A optimize finite constitutions, sequencing and continuous escrow and verification choices with linear prices. & \raggedright The designer has a specified technology menu. Extend to endogenous signals, coalition bargaining and shared borrowing limits. \tabularnewline
+\addlinespace
+\raggedright Transitions\par\emph{partly solved} & \raggedright Sections~\ref{sec:dynamics}--\ref{sec:reach} give an equilibrium test, a path criterion and an example in which every path to the efficient state passes through a step with negative current gains. & \raggedright Fresh cohorts, separate bills and successor payoffs that do not depend on the agenda equilibrium keep the local test valid. Give pivotal voters a stake in subsequent fiscal policy. \tabularnewline
+\addlinespace
+\raggedright Minimum intervention\par\emph{solved under the stated restrictions} & \raggedright Sections~\ref{sec:vetoes} and~\ref{sec:intervention} give the exact cost of a rule or of a reliability target in the environment of Theorem~\ref{thm:main}, including priced combinations, and through~\eqref{eq:rents}--\eqref{eq:budget} for asymmetric targets. Section~\ref{sec:information} and Appendix~B give counterexamples. & \raggedright Intervention prices are inputs. Solve for minimum intervention across several linked votes with a common fiscal stock. \tabularnewline
+\bottomrule
+\end{tabular}
+\end{table}
+
+The main results are the exact relationship between credible compensation, truthful reporting and the welfare guarantee in~\eqref{eq:main}, together with the threshold in \eqref{eq:threshold}--\eqref{eq:local}. The change in the effect of compulsory evidence between vetoes and quotas gives a separate institutional implication. Equilibrium selection, unrestricted bargaining and persistent political identities prevent a claim of a general solution.
+
+\section*{Appendix A: Optimizing evidence and escrow}
+
+\subsection*{A continuous design problem}
+
+In addition to the menu in Section~\ref{sec:information}, suppose a planner chooses escrow and evidence intensity before reports. At a fixed public rule these choices vary $b$ and $a$ continuously over a closed rectangle $[b_L,b_U]\times[a_L,a_U]$ with $0\le a_L\le a_U\le 1$. Increasing $b$ costs $c_b$ per unit and reducing $a$ costs $c_a$, both nonnegative. There are no hidden changes to the electorate or the outcome payoff $g_k>0$. Consider either the independent-prior optimum or the worst retained fraction over~\eqref{eq:priors} less linear setup costs in normalized units.
+
+\begin{proposition}[Finite search for evidence and escrow]\label{prop:design}
+A finite candidate search maximizes
+\begin{equation}\label{eq:design}
+\sum_k w_kX_k(b,a)-c_b(b-b_L)-c_a(a_U-a),
+\end{equation}
+where $w_k=B_kg_k$ or $B_kg_k/\sum B_jg_j$ as appropriate. For a fixed $b$ it suffices to compare the allowed endpoints and the feasible pass rates $(b-j)/(n-j)$ for $0\le j<n$, $j+1\le b$.
+\end{proposition}
+
+\begin{proof}
+At fixed $b$, between two consecutive changes of the binding factors, each nonzero $X_k$ is a nonnegative constant times $a^{-s}$ for an integer $s\ge 0$. The objective is convex on each such interval, and the recursion is continuous in $a$ there and at its endpoints, including zero by the support cutoff. This proves the one-dimensional claim.
+
+For joint choice, fix $a>0$. Split the $b$ interval at $0,1,\dots,n$ and at $b=j+a(n-j)$, $0\le j<n$. On each open piece every positive $X_k$ is a product of nonnegative increasing affine factors in $b$, hence convex by differentiating twice. The same conclusion holds for $a=0$ by constancy between cutoffs. At an integer the value takes its upper one-sided limit. Thus one of these lines or $b=b_L,b_U$ is optimal for each $a$.
+
+Restrict to each candidate line and split at its intersections with the others and the rectangle's edges. On each open segment with $a>0$ the objective is a rational function of $a$. Test its derivative's real zeros, after clearing the denominator, and both endpoints. If the derivative vanishes identically, endpoints suffice. Endpoint values dominate all feasible one-sided limits because the only jumps add affordable layers. The case $a=0$ is checked directly. For rational parameters polynomial root isolation and comparison finish the search.
+\end{proof}
+
+{\sloppy The maximizer can be irrational, so the derivative step is needed: \prog{institutions/evidence_escrow_search.py} gives an instance with $n=4$ whose joint maximum lies on the line $b=1+3a$ at an irrational $a\approx 0.7559$.\par}
+
+\paragraph{Example.} With the three-voter example of the introduction ($n=3$, losses 1 or 2 with $p=1/2$, public benefit 9) and fixed $K=5$, so $b=2$, the only evidence candidates on $[0,1]$ are $0,1/2,2/3,1$. Their gross welfare levels are $33/8,33/8,15/4,5/2$. At a price of 3 per unit of detection, the net levels are $9/8,21/8,11/4,5/2$. The optimum catches one third of inflated claims. At fixed evidence, voting rules and coalition choices can likewise be compared by their induced capacities and real costs.
+
+\section*{Appendix B: What changes the conclusions?}
+
+\subsection*{An interval of private costs}
+
+For private vetoes without checks, replace each binary loss by $c_i\in[\ell_i,h_i]$ and allow measurable rules. A measurable $x(c)\in[0,1]$ is implementable iff it is nonincreasing in each cost separately and for every $c$
+\begin{equation}\label{eq:interval}
+\Bigl(K-C_0-\sum_i c_i\Bigr)x(c)\ \ge\ \sum_i\int_{c_i}^{h_i}x(z,c_{-i})\,dz.
+\end{equation}
+Theorem~\ref{thm:test} was stated for finite type sets; the interval result uses its own mimicking argument, which is the monotonicity and envelope argument of Myerson (1981) and Mookherjee and Reichelstein (1992) with the budget imposed on every realized bill. For certainty about the meaning of measurability, take Borel rules on these intervals. Fix others and write $U(c)$ for a voter's truthful expected net rent as a function of own cost alone. For $s<t$, mimicking reports and ballots gives
+\[
+(t-s)x(t)\le U(s)-U(t)\le(t-s)x(s).
+\]
+Thus $x$ decreases weakly. Summing these inequalities over partitions and using integrability of a bounded monotone function gives $U(s)=U(h)+\int_s^hx(z)\,dz$. Veto implies $U(h)\ge 0$. This proves necessity. Set $U(h)=0$ and pay cost plus the integral divided by $x$ when proposing. When $x=0$ the integral vanishes and the mechanism cancels. The same inequalities prove truthful utility dominates accepting a false report's offer. Nonnegativity ensures it also dominates refusing. This proves sufficiency with constant conditional payments. Equation~\eqref{eq:interval} is an allocation test. The binary sharpness proof relies on discrete layers.
+
+\subsection*{Three failed shortcuts}
+
+\paragraph{Overpaying a high type.} With two vetoes, $\ell=1$, $h=2$, $K=4$, $a=2/3$, take $x_\varnothing=1/2$, $x_{\{2\}}=1$ and other entries zero. Pay $(1,3)$ or $(1,5/2)$ respectively when adopted. Voter 2's truthful low rent is $1=(2/3)(5/2-1)$. The high rent is $1/2=(3-2)/2$. Voter 1 breaks even and cannot gain by lying. This refutes the proposed necessity of $x_S\ge ax_{Si}$ when larger payments are legal. Equation~\eqref{eq:rents} accounts for them.
+
+\paragraph{All equilibria.} With two or more vetoes, all voting no is a Nash continuation at every offer if weakly dominated ballots are admitted. Given those ballots all reports yield zero. Requiring implementation in every unrestricted equilibrium can eliminate all positive passage. Truthful reporting can also involve ties even under the sincere ballot convention.
+
+\paragraph{Open constraints.} With one known loss $c>0$, a strict yes rule $t>c$ and transferable capacity $K$, the implementing capacities are $(c,\infty)$. Their infimum fails, approached by $c+1/j$. The same boundary issue arises if a successor defaults at exact indifference. The weak inequalities and stated selections in the main model are substantive.
+
+\section*{Appendix C: Certificates and numerical checks}
+
+\subsection*{Independent upper bound for the veto problem}
+
+For weights $w_j=B_jg_j$ consider the relaxation on layer means $x_j\ge 0$ with caps $c_j=\one\{j\le b\}$ and neighbor rows $\alpha_jx_{j+1}-\eta_jx_j\le 0$ for $j+1\le b$, where $\alpha_j=a(n-j)$ and $\eta_j=b-j$. Give these rows nonnegative multipliers $\mu_j$ and the caps multipliers $z_j$. Missing multipliers are zero.
+
+Work backwards. At $j$ set $v=w_j+\eta_j\mu_j$. If $j=0$, $j>b$ or $\alpha_{j-1}\le\eta_{j-1}$, put $z_j=v$. Otherwise set $\mu_{j-1}=v/\alpha_{j-1}$. All unassigned values are zero. Then
+\[
+z_j+\alpha_{j-1}\mu_{j-1}-\eta_j\mu_j=w_j.
+\]
+Consequently $\sum w_jx_j\le\sum z_jc_j$. Every row receiving positive price is tight for the constructed $X$. For cap rows this uses the decreasing ratios in Section~\ref{sec:main}, or $b\ge n$. Thus equality holds, giving a second proof of the matching upper bound at the independent prior $Q$; the bound for all priors in~\eqref{eq:priors} is the covariance argument of Section~\ref{sec:worst}.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.85\linewidth]{retained_share.pdf}
+\caption{The share of gains retained from~\eqref{eq:main} as the electorate grows, $p=1/4$, $\beta=1/2$. Lower $a$ means more inflated claims are caught. The dotted grey line marks the limit at $a=1/3$. The points show finite calculations. Equations~\eqref{eq:threshold}--\eqref{eq:local} establish the limits.}\label{fig:growth}
+\end{figure}
+
+\begin{table}[ht]
+\centering
+\caption{Values of the retained share plotted in Figure~\ref{fig:growth} (floating point, \prog{figures/retained_share_large_electorates.py}).}\label{tab:growth}
+\begin{tabular}{rcccc}
+\toprule
+$n$ & $a=1/5$ & $a=1/3$ & $a=2/5$ & $a=1$ \\
+\midrule
+20 & 0.9875 & 0.9343 & 0.8347 & 0.0603 \\
+100 & 0.9998 & 0.9197 & 0.5485 & 0.0000 \\
+500 & 1.0000 & 0.9133 & 0.0734 & 0.0000 \\
+2,000 & 1.0000 & 0.9107 & 0.0000 & 0.0000 \\
+10,000 & 1.0000 & 0.9094 & 0.0000 & 0.0000 \\
+50,000 & 1.0000 & 0.9087 & 0.0000 & 0.0000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Convergence at the critical rate is slow: at $a=1/3$ the share is about $0.9087$ at $n=50{,}000$, against the limit $\frac12(1+\sqrt{2/3})\approx 0.9082$ of~\eqref{eq:threshold}.
+
+\subsection*{What was checked}
+
+The programs in the folder \prog{code} of the repository check the claims of this text and print PASS or FAIL. Unless stated otherwise they use exact rational arithmetic. The counts below are those of the programs and their saved outputs.
+
+{\sloppy \paragraph{Implementation test and veto bounds.} \prog{implementation_test/linear_test_bruteforce.py} tests both halves of Theorem~\ref{thm:test} by brute force over reports and ballots for a 2-of-3 majority, unanimity of three and a 2-of-3 majority with a required public voter, at four pairs of capacity and test: 480 random mechanisms satisfy the necessity inequality and 12 mechanisms built from the linear program have no profitable report or ballot deviation. \prog{implementation_test/majority_positive_parts.py} shows that taking positive parts everywhere in~\eqref{eq:ic} gives a false test for majority rule (value $3/4$ instead of $27/8$ at $K=3$). \prog{veto_bounds/three_voter_example.py} recomputes every entry of Table~\ref{tab:cover} and the numbers $9/2$, $5/2$, $3/8$ and $13/8$ by solving the design program from first principles. \prog{veto_bounds/edge_rents_and_recursion.py} compares Theorem~\ref{thm:vetoes} with the direct program for 150 random targets and Theorem~\ref{thm:main} with it in 60 random economies, including uneven evidence, and checks~\eqref{eq:mean} and the paragraph on revealing the lottery. \prog{veto_bounds/worst_prior_and_contrasts.py} solves~\eqref{eq:program} as one linear program, checks the minimax exchange, and gives the numbers of Remark~\ref{rem:gaps} and the value $25/8$ of Section~\ref{sec:test}. \prog{veto_bounds/recursion_contract_certificate.py} builds, for 1{,}608 veto instances ($n=2,\dots,6$, grids of $b$, $a$ and $p$, unequal low losses, a public chamber), the recursion of Theorem~\ref{thm:main}, checks the contract of Section~\ref{sec:main} profile by profile (budget and every report deviation), checks~\eqref{eq:rents}--\eqref{eq:budget} and the dual certificate above, and reproduces Table~\ref{tab:payments}. \prog{veto_bounds/full_program_veto_checks.py} solves the program of Theorem~\ref{thm:test}, with separate payments at every profile: it equals~\eqref{eq:main} in 320 instances ($n=2,3$); for 3{,}240 fixed two-voter rules it agrees with Theorem~\ref{thm:vetoes} on feasibility (605 feasible); and in 84 cases its minimum budget equals~\eqref{eq:target}. \prog{veto_bounds/escrow_and_growth_examples.py} checks the examples of Section~\ref{sec:growth} profile by profile and the bound~\eqref{eq:growth}.\par}
+
+{\sloppy \paragraph{Large electorates.} \prog{large_electorates/threshold_limits.py} checks the identities used in the proof of Theorem~\ref{thm:threshold} symbolically and the limits~\eqref{eq:threshold}--\eqref{eq:local} numerically in floating point, up to $n=10^6$. \prog{large_electorates/figure1_values.py} computes the points of Figure~\ref{fig:growth} with high-precision floating point, the limit $0.9082$ and the closed form of~\eqref{eq:local} obtained by completing the square, compared with numerical integration at seven values of $u$.\par}
+
+{\sloppy \paragraph{Quota votes and targets.} \prog{full_program/full_program.py} is a floating-point implementation of the program of Theorem~\ref{thm:test} used by the next two programs. \prog{full_program/quota_against_full_program.py} shows that the reduced program~\eqref{eq:quota} equals the full program in 20 random instances and agrees with it on the feasibility of 120 symmetric targets, that random priors in~\eqref{eq:priors} never do worse than $Q$ (Lemma~\ref{lem:quotaprior}), that labels of sizes $q$ and $q+1$ suffice, and, in exact arithmetic, the equivalence of~\eqref{eq:quota} and~\eqref{eq:quotaf} and the running-maximum step on 3{,}000 random instances and the switch example. \prog{full_program/target_budget_and_instruments.py} matches~\eqref{eq:target} with the least budget of the full program in 45 cases and checks the instrument thresholds of Section~\ref{sec:intervention} (2{,}000 and 300 exact cases). \prog{quota_votes/quota_reduced_program.py} shows in exact arithmetic that~\eqref{eq:quota} equals the full program in 96 quota instances ($n=3,4$), that the closed forms of Section~\ref{sec:quotasol} equal the optimum of~\eqref{eq:quota} in 456 instances, reproduces the switch example (the six vertices of the feasible set of~\eqref{eq:quota}, the two optimal triples and the tie at $p=5/8$), and shows in three extra-support cases that labels of sizes $q$ and $q+1$ reach the fiscal upper bound while labels of size $q$ alone fall short. \prog{quota_votes/compulsory_checks.py} checks Proposition~\ref{prop:checks} in 123 cases.\par}
+
+{\sloppy \paragraph{Institutions and robustness.} \prog{institutions/evidence_escrow_search.py} reproduces the example of Appendix~A and compares the candidate search of Proposition~\ref{prop:design} with fine grids in 300 one-dimensional and 120 two-dimensional random instances. \prog{institutions/sequencing_examples.py} checks the examples of Section~\ref{sec:reach}, including the Bellman margins. \prog{robustness/interval_costs_examples.py} checks the test~\eqref{eq:interval} on random monotone step rules and the example ``Overpaying a high type'' of Appendix~B. \prog{figures/retained_share_large_electorates.py} draws Figure~\ref{fig:growth} in floating point.\par}
+
+Finite checks are diagnostics; the proofs carry the general statements.
+
+\section{How this work was carried out}\label{sec:how}
+
+{\sloppy The modeling work in this paper was carried out by the author with the use of two AI systems, \mbox{Astra~6.3} (OpenAI) and \mbox{Claude Fable~5.2} (Anthropic), along with his own AI modeling tool, Economic Modeling Studio (``The Studio''), \url{https://github.com/tatashbar/Economic-Modeling-Studio}, under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage, decided which results to pursue and set the standards of verification. Under that direction the results, their proofs and the first version of the text were obtained with Astra; separate checks, made with \mbox{Claude Fable~5.2}, went through the proofs, recomputed the examples and the numbers in exact arithmetic and compared the cited results with their sources, and led to corrections (the summary of the main closed-form result was restricted to the hypotheses its proof uses, with a counterexample for unequal gaps; the solution concept was stated as holding for every profile of the other voters' types; two statements were given their full setting and one theorem an explicit hypothesis on the successor's payoffs; two results proved in the running text became numbered statements and several proofs were written out in full; the account of computational checks was replaced by the programs published with the paper; credits to earlier work were added and two references that could not be verified were removed). The author has read the statements of the results and followed the overall structure of the proofs, but has not checked every argument line by line. The line-by-line verification was delegated to a second AI system, \mbox{Claude Fable~5.2}, which checked the arguments in separate readings and corrected them where needed. The author is responsible for the content and for any errors. The results have not yet been peer reviewed.\par}
+
+{\sloppy \textbf{Status of the claims:} All theorems, propositions and lemmas are proved in the text, and each proof was re-derived in a separate reading; Remark~\ref{rem:gaps} is an exact computation. Proved, with the printed numbers and examples recomputed and the statements tested on examples by programs in exact rational arithmetic: Theorem~\ref{thm:test} (\prog{implementation_test/linear_test_bruteforce.py}, \prog{implementation_test/majority_positive_parts.py}), Theorem~\ref{thm:program} (\prog{veto_bounds/worst_prior_and_contrasts.py}), Theorem~\ref{thm:vetoes} (\prog{veto_bounds/edge_rents_and_recursion.py}, \prog{veto_bounds/full_program_veto_checks.py}), Theorem~\ref{thm:main} (\prog{veto_bounds/three_voter_example.py}, \prog{veto_bounds/edge_rents_and_recursion.py}, \prog{veto_bounds/recursion_contract_certificate.py}, \prog{veto_bounds/full_program_veto_checks.py}, \prog{veto_bounds/escrow_and_growth_examples.py}), Theorem~\ref{thm:quota} (\prog{quota_votes/quota_reduced_program.py}), Proposition~\ref{prop:target} (\prog{veto_bounds/full_program_veto_checks.py}), Proposition~\ref{prop:checks} (\prog{quota_votes/compulsory_checks.py}), Proposition~\ref{prop:design} (\prog{institutions/evidence_escrow_search.py}; its two-dimensional comparison uses 40-digit floating point). Computed exactly, not proved by hand: Remark~\ref{rem:gaps} (\prog{veto_bounds/worst_prior_and_contrasts.py}). Proved, with comparisons against the full program of Theorem~\ref{thm:test} in floating point: Lemma~\ref{lem:quotaprior} (\prog{full_program/quota_against_full_program.py}) (the floating-point comparisons of Theorem~\ref{thm:quota} and Proposition~\ref{prop:target} with the full program in the same program and in \prog{full_program/target_budget_and_instruments.py} are additional checks). Proved, with the limits checked numerically in floating point only: Theorem~\ref{thm:threshold} (\prog{large_electorates/threshold_limits.py}, \prog{large_electorates/figure1_values.py}); Figure~\ref{fig:growth} and Table~\ref{tab:growth} are floating-point computations (\prog{figures/retained_share_large_electorates.py}). Proved, with only the example of Section~\ref{sec:reach} checked by a program: Theorem~\ref{thm:dynamic} (\prog{institutions/sequencing_examples.py}). Proved and not tested by a program: Lemma~\ref{lem:deliver}. The unnumbered claims~\eqref{eq:regions}, \eqref{eq:mean}, \eqref{eq:instrument} and~\eqref{eq:interval} are proved in the text and checked on examples (\prog{veto_bounds/edge_rents_and_recursion.py}, \prog{full_program/target_budget_and_instruments.py}, \prog{robustness/interval_costs_examples.py}). No numbered statement rests on a proof sketch or on an unproved hypothesis; the paragraph ``Several reforms'' of Section~\ref{sec:test} is argued only in outline. No result is quoted from earlier work as a step of a proof except standard facts (the minimax theorem, Kakutani's fixed point theorem, the central limit theorem and the existence and one-shot deviation results for discounted stochastic games).\par}
+
+{\sloppy \textbf{Earlier work:} That private information can block efficient collective decisions goes back to Myerson and Satterthwaite (1983) for two parties and, for many, to Mailath and Postlewaite (1990), who showed that agreement under unanimity can vanish as the group grows. Compensation of reform losers with privately known losses was studied by Mitchell and Moro (2006), who found a cutoff rule with a single transfer, and by Brusco and Hopenhayn (2007) for unanimous deregulation; Haghpanah, Kuvalekar and Lipnowski (2024) characterized optimal purchase from a group of privately informed owners. Dewatripont and Roland (1992) studied reform approved by unanimity or by a majority of a privately informed group, Fern\'andez and Rodrik (1991) the status-quo bias from individual uncertainty, Jain and Mukand (2003) redistributive promises and the adoption of reform, Jain and Majumdar (2026) how special interests and a limited capacity to tax and transfer can deprive efficiency-enhancing reform of popular support, and Claussen (2002) and Acemoglu (2003) the time consistency of compensation and the limits of political commitment. The probabilistic test in our mechanisms is the reduced form of Ball and Kattwinkel (2025); Green and Laffont (1986) introduced partial verifiability. Existence of stationary equilibria in finite discounted stochastic games is due to Fink (1964); the dynamic political setting follows Acemoglu, Egorov and Sonin (2012). What this paper adds: a linear test for implementability under any monotone voting rule that separates decisive from outvoted deviators and uses a credible budget set by a successor government; the exact worst-case share of gains lost with binary losses that differ by a common amount, a common test and vetoes, with the independent prior as the worst case over priors that bound the conditional odds of a high loss; a sharp threshold for the pass rate of inflated claims in one growing economy; a linear-size program for quota votes; and the result that compulsory checks can close the feasible set under a quota. We did not find an earlier statement of these results. Read at the source: Myerson and Satterthwaite (1983, journal version), Mitchell and Moro (manuscript of 1 March 2006), Brusco and Hopenhayn (revision of December 2006), Bierbrauer and Winkelmann (revision of 27 May 2019), Brooks and Du (draft of 16 June 2023), Caselli and Gennaioli (2008, journal version), Acemoglu, Golosov and Tsyvinski (2010, journal version), Monderer and Tennenholtz (2004, arXiv copy), Singer (2010, arXiv version) and Ball and Kattwinkel (2025, arXiv version). Known to us only through abstracts, bibliographic records or other works: all other cited works, among them Rob (1989), Green and Laffont (1977, 1979, 1986), Fern\'andez and Rodrik (1991), Claussen (2002), Acemoglu (2003), Aghion and Bolton (2003), Aghion, Alesina and Trebbi (2004), Acemoglu, Egorov and Sonin (2012, 2015), Haghpanah, Kuvalekar and Lipnowski (2024), Sarkar (2025), Dewatripont and Roland (1992, 1995), Jain and Mukand (2003, bibliographic record only), Jain and Majumdar (2026, abstract only), Hellwig (2003) and Besley and Coate (1998).\par}
+
+{\sloppy\textbf{Programs and saved outputs:} The programs are written in Python~3 and are public at \url{https://github.com/tatashbar/limits-of-economic-reform}. A program runs from the repository root with \texttt{python3 -I -B code/<folder>/<name>.py} and ends with the line \texttt{RESULT: PASS} or \texttt{RESULT: FAIL}; its saved output is in \prog{code/outputs} under the same base name. The programs of \prog{code/implementation_test} and \prog{code/veto_bounds} except \prog{full_program_veto_checks.py}, and the programs \prog{sequencing_examples.py} and \prog{interval_costs_examples.py}, use only the standard library; the others need numpy and scipy (\prog{full_program}, \prog{threshold_limits.py}), sympy (\prog{threshold_limits.py}, \prog{evidence_escrow_search.py}), mpmath (\prog{figure1_values.py}, \prog{evidence_escrow_search.py}), z3-solver (\prog{full_program_veto_checks.py}, \prog{quota_reduced_program.py}, \prog{compulsory_checks.py}) and numpy and matplotlib (\prog{retained_share_large_electorates.py}). \prog{implementation_test/linear_test_bruteforce.py} tests Theorem~\ref{thm:test} by brute force over reports and ballots (about 20 to 30 minutes); \prog{implementation_test/majority_positive_parts.py} shows that positive parts everywhere give a false test for majority rule; \prog{veto_bounds/three_voter_example.py} recomputes Table~\ref{tab:cover}; \prog{veto_bounds/edge_rents_and_recursion.py} tests Theorems~\ref{thm:vetoes} and~\ref{thm:main} and the claims of Section~\ref{sec:worst}; \prog{veto_bounds/worst_prior_and_contrasts.py} solves~\eqref{eq:program} as one linear program and gives Remark~\ref{rem:gaps} and the contrast with average incentive constraints; \prog{veto_bounds/recursion_contract_certificate.py} checks the contract and the dual certificate of Appendix~C; \prog{veto_bounds/full_program_veto_checks.py} solves the full program for vetoes exactly; \prog{veto_bounds/escrow_and_growth_examples.py} checks Section~\ref{sec:growth}; \prog{large_electorates/threshold_limits.py} and \prog{large_electorates/figure1_values.py} check Theorem~\ref{thm:threshold} and Figure~\ref{fig:growth}; \prog{full_program/full_program.py} is the floating-point full program used by \prog{full_program/quota_against_full_program.py} (Lemma~\ref{lem:quotaprior}, Theorem~\ref{thm:quota}, Section~\ref{sec:quotasol}) and \prog{full_program/target_budget_and_instruments.py} (Proposition~\ref{prop:target} and the instruments of Section~\ref{sec:intervention}); \prog{quota_votes/quota_reduced_program.py} checks Theorem~\ref{thm:quota} and Section~\ref{sec:quotasol} exactly; \prog{quota_votes/compulsory_checks.py} checks Proposition~\ref{prop:checks}; \prog{institutions/evidence_escrow_search.py} checks Proposition~\ref{prop:design}; \prog{institutions/sequencing_examples.py} checks the examples of Section~\ref{sec:reach}; \prog{robustness/interval_costs_examples.py} checks Appendix~B; \prog{figures/retained_share_large_electorates.py} draws Figure~\ref{fig:growth}. The proofs establish the results; the programs check the computed statements and test the theorems on examples.\par}
+
+\begin{thebibliography}{99}\small\raggedright
+\bibitem{Acemoglu2003} Acemoglu, D. (2003). Why not a political Coase theorem? Social conflict, commitment, and politics. \emph{Journal of Comparative Economics} 31(4), 620--652. \href{https://doi.org/10.1016/j.jce.2003.09.003}{doi:10.1016/j.jce.2003.09.003}.
+\bibitem{AcemogluEgorovSonin2012} Acemoglu, D., Egorov, G. and Sonin, K. (2012). Dynamics and stability of constitutions, coalitions, and clubs. \emph{American Economic Review} 102(4), 1446--1476. \href{https://doi.org/10.1257/aer.102.4.1446}{doi:10.1257/aer.102.4.1446}.
+\bibitem{AcemogluEgorovSonin2015} Acemoglu, D., Egorov, G. and Sonin, K. (2015). Political economy in a changing world. \emph{Journal of Political Economy} 123(5), 1038--1086. \href{https://doi.org/10.1086/682679}{doi:10.1086/682679}.
+\bibitem{AcemogluGolosovTsyvinski2010} Acemoglu, D., Golosov, M. and Tsyvinski, A. (2010). Dynamic Mirrlees taxation under political economy constraints. \emph{Review of Economic Studies} 77(3), 841--881. \href{https://doi.org/10.1111/j.1467-937X.2009.00587.x}{doi:10.1111/j.1467-937X.2009.00587.x}.
+\bibitem{AcemogluRobinson2000} Acemoglu, D. and Robinson, J. A. (2000). Political losers as a barrier to economic development. \emph{American Economic Review} 90(2), 126--130.
+\bibitem{AghionAlesinaTrebbi2004} Aghion, P., Alesina, A. and Trebbi, F. (2004). Endogenous political institutions. \emph{Quarterly Journal of Economics} 119(2), 565--611. \href{https://doi.org/10.1162/0033553041382148}{doi:10.1162/0033553041382148}.
+\bibitem{AghionBolton2003} Aghion, P. and Bolton, P. (2003). Incomplete social contracts. \emph{Journal of the European Economic Association} 1(1), 38--67. \href{https://doi.org/10.1162/154247603322256765}{doi:10.1162/154247603322256765}.
+\bibitem{BallKattwinkel2025} Ball, I. and Kattwinkel, D. (2025). Probabilistic verification in mechanism design. \emph{Theoretical Economics} 20(4), 1247--1284. \href{https://doi.org/10.3982/TE6266}{doi:10.3982/TE6266}.
+\bibitem{BenPorathDekelLipman2014} Ben-Porath, E., Dekel, E. and Lipman, B. L. (2014). Optimal allocation with costly verification. \emph{American Economic Review} 104(12), 3779--3813. \href{https://doi.org/10.1257/aer.104.12.3779}{doi:10.1257/aer.104.12.3779}.
+\bibitem{BesleyCoate1998} Besley, T. and Coate, S. (1998). Sources of inefficiency in a representative democracy: a dynamic analysis. \emph{American Economic Review} 88(1), 139--156.
+\bibitem{BierbrauerWinkelmann2020} Bierbrauer, F. and Winkelmann, J. (2020). All or nothing: state capacity and optimal public goods provision. \emph{Journal of Economic Theory} 185, 104955. \href{https://doi.org/10.1016/j.jet.2019.104955}{doi:10.1016/j.jet.2019.104955}.
+\bibitem{BrooksDu2023} Brooks, B. and Du, S. (2023). Robust mechanisms for the financing of public goods. Draft of 16 June 2023.
+\bibitem{BruscoHopenhayn2007} Brusco, S. and Hopenhayn, H. (2007). Deregulation with consensus. \emph{Economic Theory} 32(1), 223--250. \href{https://doi.org/10.1007/s00199-007-0221-z}{doi:10.1007/s00199-007-0221-z}.
+\bibitem{Carroll2017} Carroll, G. (2017). Robustness and separation in multidimensional screening. \emph{Econometrica} 85(2), 453--488. \href{https://doi.org/10.3982/ECTA14165}{doi:10.3982/ECTA14165}.
+\bibitem{CaselliGennaioli2008} Caselli, F. and Gennaioli, N. (2008). Economics and politics of alternative institutional reforms. \emph{Quarterly Journal of Economics} 123(3), 1197--1250. \href{https://doi.org/10.1162/qjec.2008.123.3.1197}{doi:10.1162/qjec.2008.123.3.1197}.
+\bibitem{CharnesCooper1962} Charnes, A. and Cooper, W. W. (1962). Programming with linear fractional functionals. \emph{Naval Research Logistics Quarterly} 9(3--4), 181--186.
+\bibitem{Ciccone2004} Ciccone, A. (2004). Resistance to reform: status quo bias in the presence of individual-specific uncertainty: comment. \emph{American Economic Review} 94(3), 785--795.
+\bibitem{Claussen2002} Claussen, C. A. (2002). On the dynamic consistency of reform and compensation schemes. \emph{Journal of Policy Reform} 5(3), 133--144. \href{https://doi.org/10.1080/1384128021000066107}{doi:10.1080/1384128021000066107}.
+\bibitem{Coase1960} Coase, R. H. (1960). The problem of social cost. \emph{Journal of Law and Economics} 3, 1--44. \href{https://doi.org/10.1086/466560}{doi:10.1086/466560}.
+\bibitem{DavidsonMatusz2006} Davidson, C. and Matusz, S. J. (2006). Trade liberalization and compensation. \emph{International Economic Review} 47(3), 723--747.
+\bibitem{DewatripontRoland1992} Dewatripont, M. and Roland, G. (1992). Economic reform and dynamic political constraints. \emph{Review of Economic Studies} 59(4), 703--730. \href{https://doi.org/10.2307/2297994}{doi:10.2307/2297994}.
+\bibitem{DewatripontRoland1995} Dewatripont, M. and Roland, G. (1995). The design of reform packages under uncertainty. \emph{American Economic Review} 85(5), 1207--1223.
+\bibitem{ErlansonKleiner2020} Erlanson, A. and Kleiner, A. (2020). Costly verification in collective decisions. \emph{Theoretical Economics} 15(3), 923--954. \href{https://doi.org/10.3982/TE3101}{doi:10.3982/TE3101}.
+\bibitem{FeenstraLewis1994} Feenstra, R. C. and Lewis, T. R. (1994). Trade adjustment assistance and Pareto gains from trade. \emph{Journal of International Economics} 36(3--4), 201--222.
+\bibitem{FernandezRodrik1991} Fern\'andez, R. and Rodrik, D. (1991). Resistance to reform: status quo bias in the presence of individual-specific uncertainty. \emph{American Economic Review} 81(5), 1146--1155.
+\bibitem{Fink1964} Fink, A. M. (1964). Equilibrium in a stochastic $n$-person game. \emph{Journal of Science of the Hiroshima University, Series A-I} 28(1), 89--93. \href{https://doi.org/10.32917/hmj/1206139508}{doi:10.32917/hmj/1206139508}.
+\bibitem{GreenLaffont1977} Green, J. and Laffont, J.-J. (1977). Characterization of satisfactory mechanisms for the revelation of preferences for public goods. \emph{Econometrica} 45(2), 427--438. \href{https://doi.org/10.2307/1911219}{doi:10.2307/1911219}.
+\bibitem{GreenLaffont1979} Green, J. and Laffont, J.-J. (1979). \emph{Incentives in Public Decision-Making}. North-Holland.
+\bibitem{GreenLaffont1986} Green, J. R. and Laffont, J.-J. (1986). Partially verifiable information and mechanism design. \emph{Review of Economic Studies} 53(3), 447--456. \href{https://doi.org/10.2307/2297639}{doi:10.2307/2297639}.
+\bibitem{HaghpanahKuvalekarLipnowski2024} Haghpanah, N., Kuvalekar, A. and Lipnowski, E. (2024). Buying from a group. \emph{American Economic Review} 114(8), 2596--2632. \href{https://doi.org/10.1257/aer.20230914}{doi:10.1257/aer.20230914}.
+\bibitem{Hellwig2003} Hellwig, M. F. (2003). Public-good provision with many participants. \emph{Review of Economic Studies} 70(3), 589--614. \href{https://doi.org/10.1111/1467-937X.00257}{doi:10.1111/1467-937X.00257}.
+\bibitem{JainMajumdar2026} Jain, S. and Majumdar, S. (2026). Redistributive promises, transfers to special interests, and the political economy of reform with limited state capacity. \emph{European Journal of Political Economy} 92, 102751.
+\bibitem{JainMukand2003} Jain, S. and Mukand, S. W. (2003). Redistributive promises and the adoption of economic reform. \emph{American Economic Review} 93(1), 256--264. \href{https://doi.org/10.1257/000282803321455269}{doi:10.1257/000282803321455269}.
+\bibitem{KuzmicsSteg2017} Kuzmics, C. and Steg, J.-H. (2017). On public good provision mechanisms with dominant strategies and balanced budget. \emph{Journal of Economic Theory} 170, 56--69.
+\bibitem{MailathPostlewaite1990} Mailath, G. J. and Postlewaite, A. (1990). Asymmetric information bargaining problems with many agents. \emph{Review of Economic Studies} 57(3), 351--367. \href{https://doi.org/10.2307/2298018}{doi:10.2307/2298018}.
+\bibitem{MartinelliTommasi1997} Martinelli, C. and Tommasi, M. (1997). Sequencing of economic reforms in the presence of political constraints. \emph{Economics \& Politics} 9(2), 115--131.
+\bibitem{MitchellMoro2006} Mitchell, M. F. and Moro, A. (2006). Persistent distortionary policies with asymmetric information. \emph{American Economic Review} 96(1), 387--393. \href{https://doi.org/10.1257/000282806776157605}{doi:10.1257/000282806776157605}.
+\bibitem{MondererTennenholtz2004} Monderer, D. and Tennenholtz, M. (2004). K-implementation. \emph{Journal of Artificial Intelligence Research} 21, 37--62. \href{https://doi.org/10.1613/jair.1231}{doi:10.1613/jair.1231}.
+\bibitem{MookherjeeReichelstein1992} Mookherjee, D. and Reichelstein, S. (1992). Dominant strategy implementation of Bayesian incentive compatible allocation rules. \emph{Journal of Economic Theory} 56(2), 378--399. \href{https://doi.org/10.1016/0022-0531(92)90088-Y}{doi:10.1016/0022-0531(92)90088-Y}.
+\bibitem{Myerson1981} Myerson, R. B. (1981). Optimal auction design. \emph{Mathematics of Operations Research} 6(1), 58--73. \href{https://doi.org/10.1287/moor.6.1.58}{doi:10.1287/moor.6.1.58}.
+\bibitem{MyersonSatterthwaite1983} Myerson, R. B. and Satterthwaite, M. A. (1983). Efficient mechanisms for bilateral trading. \emph{Journal of Economic Theory} 29(2), 265--281. \href{https://doi.org/10.1016/0022-0531(83)90048-0}{doi:10.1016/0022-0531(83)90048-0}.
+\bibitem{MylovanovZapechelnyuk2017} Mylovanov, T. and Zapechelnyuk, A. (2017). Optimal allocation with ex post verification and limited penalties. \emph{American Economic Review} 107(9), 2666--2694.
+\bibitem{Rob1989} Rob, R. (1989). Pollution claim settlements under private information. \emph{Journal of Economic Theory} 47(2), 307--333. \href{https://doi.org/10.1016/0022-0531(89)90022-7}{doi:10.1016/0022-0531(89)90022-7}.
+\bibitem{RubinchikPessachWang2005} Rubinchik-Pessach, A. and Wang, R. (2005). Does it take a tyrant to carry out a good reform? Department of Economics, University of Colorado at Boulder, paper 05-12.
+\bibitem{Sarkar2025} Sarkar, S. (2025). Strategyproof and budget-balanced mechanisms for assembly. \emph{Operations Research Letters} 60, 107256. \href{https://doi.org/10.1016/j.orl.2025.107256}{doi:10.1016/j.orl.2025.107256}.
+\bibitem{Singer2010} Singer, Y. (2010). Budget feasible mechanisms. In \emph{Proceedings of the 51st Annual IEEE Symposium on Foundations of Computer Science}, 765--774. \href{https://doi.org/10.1109/FOCS.2010.78}{doi:10.1109/FOCS.2010.78}.
+\bibitem{Walker1980} Walker, M. (1980). On the nonexistence of a dominant strategy mechanism for making optimal public decisions. \emph{Econometrica} 48(6), 1521--1540.
+\end{thebibliography}
+
+\end{document}

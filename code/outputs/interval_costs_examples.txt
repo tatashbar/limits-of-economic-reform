@@ -1,0 +1,6 @@
+  voter 2 low at profile 00: truthful rent 1, best deviation 1
+  voter 2 high at profile 10: truthful rent 1/2, best deviation 1/2
+  H_2({2}) = 1/2  L_2(empty) = 1
+Overpaying a high type: feasible, satisfies (7)-(8), and x_empty = 1/2 < a x_{2} = 2/3 : True
+Interval costs: 60 random monotone step rules; incentive failures 0; rules violating (21) on the grid 43; over-budget proposals among rules satisfying (21) 0
+RESULT: PASS

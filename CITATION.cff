@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "The Limits of Economic Reform: Political Implementability, Private Information, and Credible Compensation"
+authors:
+  - family-names: "Atashbar"
+    given-names: "Tohid"
+    orcid: "https://orcid.org/0009-0006-9907-2777"
+version: "1.0"
+date-released: "2026-12-18"
+license: CC-BY-4.0
+repository-code: "https://github.com/tatashbar/limits-of-economic-reform"
+abstract: "The Limits of Economic Policy — Research Series, Paper I. A government that can afford to compensate every loser from a reform may still be unable to secure its passage when voters know their own losses: a voter with a small loss can claim a large one, so the offer that wins a high-loss voter sets the price of honesty for a low-loss voter. We study a single reform voted on by a finite electorate under a monotone voting rule, with compensation paid only on adoption and limited by what successor governments will credibly pay. For a selected equilibrium with truthful claims and sincere ballots, in which a truthful claim must be optimal against every profile of the other voters' losses, we give a linear test for which adoption probabilities can be implemented, allowing tests that let a known share of inflated claims pass. With binary losses, a common gap between high and low loss, a common pass rate for inflated claims and individual vetoes, a recursion gives the exact worst-case share of gains lost over all priors that bound the conditional odds of a high loss, and the worst prior has independent and identically distributed losses; with unequal gaps the independent prior need not be worst. In one growing economy this share has a sharp threshold in the pass rate of inflated claims. We give a program of linear size for quota votes, show that at the smallest feasible budget compulsory checks of more voters than the quota make every quota vote fail, give the minimum credible budget for a reliability target, and add a dynamic extension in which a reform changes the next agenda setter. In an example with three veto holders who lose 1 or 2 with equal independent probabilities, a public benefit of 9 and a credible capacity of 5 without checks, welfare falls from the full-information value 9/2 to 5/2. All results are conditional on the stated equilibrium selection, risk neutrality and the class of mechanisms. This is Paper I of the series 'The Limits of Economic Policy'; Paper II is 'The Limits of Rational Expectations: Belief Misspecification, Equilibrium Robustness, and Welfare' and Paper III is 'The Limits of Policy Counterfactuals: Partial Identification, Strategic Interaction, and Optimal Experimentation'. Not yet peer reviewed."
+keywords:
+  - "economic reform"
+  - "compensation of losers"
+  - "mechanism design"
+  - "private information"
+  - "credible commitment"
+  - "voting rules"
+  - "verification"

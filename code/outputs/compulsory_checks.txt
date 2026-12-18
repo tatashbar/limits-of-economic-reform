@@ -1,0 +1,48 @@
+n=3 q=1: no-test value 3/2 (formula 3/2)
+   I=(), a_I=0: value 3/2, expected 3/2, max total passage 4
+   I=(0,), a_I=0: value 3/2, expected 3/2, max total passage 4
+   I=(0,), a_I=1/2: value 3/2, expected 3/2, max total passage 4
+   I=(0, 1), a_I=0: value 0, expected 0, max total passage 0
+   I=(0, 1), a_I=1/2: value 0, expected 0, max total passage 0
+   I=(0, 1, 2), a_I=0: value 0, expected 0, max total passage 0
+   I=(0, 1, 2), a_I=1/2: value 0, expected 0, max total passage 0
+n=3 q=2: no-test value 7/8 (formula 7/8)
+   I=(), a_I=0: value 7/8, expected 7/8, max total passage 2
+   I=(0,), a_I=0: value 7/8, expected 7/8, max total passage 2
+   I=(0,), a_I=1/2: value 7/8, expected 7/8, max total passage 2
+   I=(0, 1), a_I=0: value 7/8, expected 7/8, max total passage 2
+   I=(0, 1), a_I=1/2: value 7/8, expected 7/8, max total passage 2
+   I=(0, 1, 2), a_I=0: value 0, expected 0, max total passage 0
+   I=(0, 1, 2), a_I=1/2: value 0, expected 0, max total passage 0
+n=4 q=1: no-test value 7/4 (formula 7/4)
+   I=(), a_I=0: value 7/4, expected 7/4, max total passage 8
+   I=(0,), a_I=0: value 7/4, expected 7/4, max total passage 8
+   I=(0,), a_I=1/2: value 7/4, expected 7/4, max total passage 8
+   I=(0, 1), a_I=0: value 0, expected 0, max total passage 0
+   I=(0, 1), a_I=1/2: value 0, expected 0, max total passage 0
+   I=(0, 1, 2), a_I=0: value 0, expected 0, max total passage 0
+   I=(0, 1, 2), a_I=1/2: value 0, expected 0, max total passage 0
+   I=(0, 1, 2, 3), a_I=0: value 0, expected 0, max total passage 0
+   I=(0, 1, 2, 3), a_I=1/2: value 0, expected 0, max total passage 0
+n=4 q=2: no-test value 1 (formula 1)
+   I=(), a_I=0: value 1, expected 1, max total passage 4
+   I=(0,), a_I=0: value 1, expected 1, max total passage 4
+   I=(0,), a_I=1/2: value 1, expected 1, max total passage 4
+   I=(0, 1), a_I=0: value 1, expected 1, max total passage 4
+   I=(0, 1), a_I=1/2: value 1, expected 1, max total passage 4
+   I=(0, 1, 2), a_I=0: value 0, expected 0, max total passage 0
+   I=(0, 1, 2), a_I=1/2: value 0, expected 0, max total passage 0
+   I=(0, 1, 2, 3), a_I=0: value 0, expected 0, max total passage 0
+   I=(0, 1, 2, 3), a_I=1/2: value 0, expected 0, max total passage 0
+n=4 q=3: no-test value 9/16 (formula 9/16)
+   I=(), a_I=0: value 9/16, expected 9/16, max total passage 2
+   I=(0,), a_I=0: value 9/16, expected 9/16, max total passage 2
+   I=(0,), a_I=1/2: value 9/16, expected 9/16, max total passage 2
+   I=(0, 1), a_I=0: value 9/16, expected 9/16, max total passage 2
+   I=(0, 1), a_I=1/2: value 9/16, expected 9/16, max total passage 2
+   I=(0, 1, 2), a_I=0: value 9/16, expected 9/16, max total passage 2
+   I=(0, 1, 2), a_I=1/2: value 9/16, expected 9/16, max total passage 2
+   I=(0, 1, 2, 3), a_I=0: value 0, expected 0, max total passage 0
+   I=(0, 1, 2, 3), a_I=1/2: value 0, expected 0, max total passage 0
+cases: 123
+RESULT: PASS

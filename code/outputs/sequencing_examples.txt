@@ -1,0 +1,11 @@
+K = 1: some passage possible: False ; K = 4: passage in every profile possible: True
+bridge flows by realization: ['-1', '-2', '-3']  mean -2 ; final reform mean 5
+optimal values: Z_s = 74/5, Z_t = 21, Z_g = 20; passage sets (1, 1, 1, 1), (1, 1, 1, 1)
+Bellman margins (pass minus stay) at t: ['26/5', '21/5', '21/5', '16/5']  at s: ['99/25', '74/25', '74/25', '49/25']
+most costly bridge realization: -3 + (4/5)21 = 69/5  versus (4/5)(74/5) = 296/25  margin 49/25
+direct route at K = 4: 21 > 74/5: True
+stationary passage probabilities of B at t consistent with best response (grid of 101): ['0']
+then A's value at s: 0 (staying)
+F = 0: K = 1 delta, retention by state [True, False], two low losses cost 1 delta
+F = 2: K = 1 delta, retention by state [True, True], two low losses cost 2 delta
+RESULT: PASS

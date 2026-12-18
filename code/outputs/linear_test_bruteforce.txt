@@ -1,0 +1,13 @@
+2-of-3 majority            K=5 a=1: necessity violations 0, sufficiency violations 0, LP values ['50']
+unanimity of 3             K=6 a=1: necessity violations 0, sufficiency violations 0, LP values ['39']
+2-of-3 plus public voter   K=5 a=1: necessity violations 0, sufficiency violations 0, LP values ['34']
+2-of-3 majority            K=4 a=1/2: necessity violations 0, sufficiency violations 0, LP values ['2974/95']
+unanimity of 3             K=5 a=1/2: necessity violations 0, sufficiency violations 0, LP values ['24']
+2-of-3 plus public voter   K=4 a=1/2: necessity violations 0, sufficiency violations 0, LP values ['14944/483']
+2-of-3 majority            K=7/2 a=0: necessity violations 0, sufficiency violations 0, LP values ['317/10']
+unanimity of 3             K=9/2 a=0: necessity violations 0, sufficiency violations 0, LP values ['10']
+2-of-3 plus public voter   K=7/2 a=0: necessity violations 0, sufficiency violations 0, LP values ['34']
+2-of-3 majority            K=9/2 a=1/3: necessity violations 0, sufficiency violations 0, LP values ['501/13']
+unanimity of 3             K=11/2 a=1/3: necessity violations 0, sufficiency violations 0, LP values ['42']
+2-of-3 plus public voter   K=9/2 a=1/3: necessity violations 0, sufficiency violations 0, LP values ['239/5']
+RESULT: PASS
