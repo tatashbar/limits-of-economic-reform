@@ -1,5 +1,9 @@
 # Changes
 
+## Version 2.1, 19 December 2026
+
+- Series: Paper VIII of the series is named in the first-page footnote and in the paragraph on the series, and the abstract now counts eight papers; the paragraph on the series also gives the DOIs of Papers IV to VIII. No result changed.
+
 ## Version 2.0, 18 December 2026
 
 - New material from the author's revised text: the end of Section 2 (Theorems 2.4 and 2.5), Section 4 (continuous losses with checks), Section 5 (Bayesian incentives in large electorates), Section 6 (arbitrary joint laws and many priors), Section 7 (financing a reform in every state), new parts of Section 8 (quota votes with costly and imperfect checks), Section 9 (equilibrium selection), Section 10 (coalitions), new parts of Section 12 (successive votes with debt and persistent losses) and Section 13 (general political games and computation); a two-voter example in the introduction (Table 2, Figure 1); Figures 3, 4 and 5.

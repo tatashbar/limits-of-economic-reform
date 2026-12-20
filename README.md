@@ -2,7 +2,7 @@
 
 **Work in progress.** This text is still being revised. The latest version is always in this repository: check here for updates.
 
-The Limits of Economic Policy — Research Series, Paper I. The series has seven papers, all work in progress; for the most recent version of each, check its GitHub repository:
+The Limits of Economic Policy — Research Series, Paper I. The series has eight papers, all work in progress; for the most recent version of each, check its GitHub repository:
 
 - Paper I (this repository): [The Limits of Economic Reform: Political Implementability, Private Information, and Credible Compensation](https://github.com/tatashbar/limits-of-economic-reform), DOI 10.5281/zenodo.25374272
 - Paper II: [The Limits of Rational Expectations: Belief Misspecification, Equilibrium Robustness, Learning, and Welfare](https://github.com/tatashbar/limits-of-rational-expectations), DOI 10.5281/zenodo.25374124
@@ -11,13 +11,20 @@ The Limits of Economic Policy — Research Series, Paper I. The series has seven
 - Paper V: [The Predictive Limits of Nash Equilibrium: Learning, Information, and Equilibrium Selection](https://github.com/tatashbar/predictive-limits-of-nash-equilibrium), DOI 10.5281/zenodo.25400049
 - Paper VI: [The Limits of Market Stability: General Equilibrium and Optimal Price Adjustment under Information Delays](https://github.com/tatashbar/limits-of-market-stability), DOI 10.5281/zenodo.25400051
 - Paper VII: [The Limits of Mechanism Design: Communication Constraints, Payment Caps, and Welfare in Multi-Item Auctions](https://github.com/tatashbar/limits-of-mechanism-design), DOI 10.5281/zenodo.25400054
+- Paper VIII: [The Limits of AI and the Value of Human Judgment in Economic Policy](https://github.com/tatashbar/limits-of-ai-and-the-value-of-human-judgment), DOI 10.5281/zenodo.25435012
 
-Tohid Atashbar. Version 2.0, 18 December 2026. Not yet peer reviewed.
-DOI: https://doi.org/10.5281/zenodo.25374272 (all versions). Version 2.0: https://doi.org/10.5281/zenodo.25399944
+Tohid Atashbar. Version 2.1, 19 December 2026. Not yet peer reviewed.
+DOI: https://doi.org/10.5281/zenodo.25374272 (all versions). Version 2.1: (added after the release)
 
 ## What this is
 
 A paper (`paper/limits_of_economic_reform.pdf`, with its LaTeX source `paper/limits_of_economic_reform.tex`, one file with the reference list inside, and the five figures `paper/consent_regions.pdf`, `paper/retained_share.pdf`, `paper/minimax_share.pdf`, `paper/financing_frontier.pdf` and `paper/history_thresholds.pdf` that it includes), thirty-seven programs that recompute the numbers of the paper and test its theorems on examples, with one helper module (`code/`), and their saved outputs (`code/outputs/`). `CHANGES.md` lists the changes between versions.
+
+## Changes in version 2.1
+
+Paper VIII of the series is named in the first-page footnote and in the paragraph on the series, and the abstract now counts eight papers; the paragraph on the series also gives the DOIs of Papers IV to VIII. No result changed.
+
+Version 2.0 remains available under the DOI https://doi.org/10.5281/zenodo.25399944.
 
 ## Changes in version 2.0
 
