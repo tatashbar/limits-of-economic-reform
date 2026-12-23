@@ -1,5 +1,9 @@
 # Changes
 
+## Version 2.2, 23 December 2026
+
+- Series: the series footnote and the series paragraph list Papers IX, X and XI.
+
 ## Version 2.1, 19 December 2026
 
 - Series: Paper VIII of the series is named in the first-page footnote and in the paragraph on the series, and the abstract now counts eight papers; the paragraph on the series also gives the DOIs of Papers IV to VIII. No result changed.

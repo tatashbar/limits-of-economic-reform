@@ -5,16 +5,15 @@ authors:
   - family-names: "Atashbar"
     given-names: "Tohid"
     orcid: "https://orcid.org/0009-0006-9907-2777"
-version: "2.1"
-doi: "10.5281/zenodo.25435413"
-date-released: "2026-12-19"
+version: "2.2"
+date-released: "2026-12-23"
 license: CC-BY-4.0
 repository-code: "https://github.com/tatashbar/limits-of-economic-reform"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.25374272"
     description: "All versions"
-abstract: "The Limits of Economic Policy — Research Series, Paper I. A government able to compensate every reform loser may still fail to win consent when voters know their own losses: an offer winning a high-loss voter invites a low-loss voter to exaggerate. Compensation is paid on adoption, capped on every accepted draw by what successors will credibly pay, and can be refused. When truth must be optimal at every profile and every voter can veto, we give a linear implementability test and sharp worst-case shares for binary losses with a common gap and test, and for interval losses with exponentially precise checks. With Bayesian reporting and uniform costs conditioned on a total-loss ceiling, payments can finance the optimal cutoff on every accepted draw, so a hard spending limit gives the welfare of an average one; this extends to power laws with a common exponent but fails in a two-voter example with analytic positive densities. For these laws, one mechanism with a countable extra message per voter attains the optimum in every mixed Bayesian reporting equilibrium with sincere ballots. We also treat quota votes with imperfect checks, coalitions, and repeated votes with debt and persistent losses. Implementation is decidable for finite semialgebraic game trees but not by one algorithm for all games with countably many public states. Results assume the stated equilibrium selection and risk neutrality. This is Paper I of the series 'The Limits of Economic Policy', which has eight papers; the footnote on page 1 lists them with their repositories. The paper has not yet been peer reviewed."
+abstract: "The Limits of Economic Policy — Research Series, Paper I. A government able to compensate every reform loser may still fail to win consent when voters know their own losses: an offer winning a high-loss voter invites a low-loss voter to exaggerate. Compensation is paid on adoption, capped on every accepted draw by what successors will credibly pay, and can be refused. When truth must be optimal at every profile and every voter can veto, we give a linear implementability test and sharp worst-case shares for binary losses with a common gap and test, and for interval losses with exponentially precise checks. With Bayesian reporting and uniform costs conditioned on a total-loss ceiling, payments can finance the optimal cutoff on every accepted draw, so a hard spending limit gives the welfare of an average one; this extends to power laws with a common exponent but fails in a two-voter example with analytic positive densities. For these laws, one mechanism with a countable extra message per voter attains the optimum in every mixed Bayesian reporting equilibrium with sincere ballots. We also treat quota votes with imperfect checks, coalitions, and repeated votes with debt and persistent losses. Implementation is decidable for finite semialgebraic game trees but not by one algorithm for all games with countably many public states. Results assume the stated equilibrium selection and risk neutrality. This is Paper I of the series 'The Limits of Economic Policy', which has eleven papers; the footnote on page 1 lists them with their repositories. The paper has not yet been peer reviewed."
 keywords:
   - "economic reform"
   - "compensation of losers"
