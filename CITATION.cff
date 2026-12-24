@@ -6,6 +6,7 @@ authors:
     given-names: "Tohid"
     orcid: "https://orcid.org/0009-0006-9907-2777"
 version: "2.2"
+doi: "10.5281/zenodo.25614742"
 date-released: "2026-12-23"
 license: CC-BY-4.0
 repository-code: "https://github.com/tatashbar/limits-of-economic-reform"
